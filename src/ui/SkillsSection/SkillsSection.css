@@ -18,6 +18,22 @@
     color: var(--muted);
 }
 
+.skills__items {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.skills__items li {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    gap: 1rem;
+}
+
+.skills__items strong {
+    color: var(--text);
+    font-weight: 500;
+}
+
 @media (max-width: 56rem) {
     .skills > div {
         grid-template-columns: 1fr;
@@ -26,5 +42,10 @@
 
     .skills dd {
         grid-column: 1;
+    }
+
+    .skills__items li {
+        grid-template-columns: 1fr;
+        gap: 0;
     }
 }

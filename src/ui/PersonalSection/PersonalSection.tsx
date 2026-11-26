@@ -11,7 +11,7 @@ export function PersonalSection() {
                 {cv.personal.map((p) => (
                     <div key={p.label}>
                         <dt>{p.label}</dt>
-                        <dd>{p.value}</dd>
+                        <dd>{p.href ? <a href={p.href}>{p.value}</a> : p.value}</dd>
                     </div>
                 ))}
             </dl>

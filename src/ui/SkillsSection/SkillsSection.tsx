@@ -12,9 +12,12 @@ export function SkillsSection() {
                     <div key={s.group}>
                         <dt>{s.group}</dt>
                         <dd>
-                            <ul className="tags">
+                            <ul className="skills__items">
                                 {s.items.map((i) => (
-                                    <li key={i}>{i}</li>
+                                    <li key={i.name}>
+                                        <strong>{i.name}</strong>
+                                        <span>{i.detail}</span>
+                                    </li>
                                 ))}
                             </ul>
                         </dd>

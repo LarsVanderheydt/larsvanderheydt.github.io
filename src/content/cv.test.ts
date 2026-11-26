@@ -12,6 +12,10 @@ describe.each(languages)('cv content (%s)', (_, cv) => {
         expect(new Set(titles).size).toBe(titles.length);
     });
 
+    it('backs every strength with how and proof', () => {
+        expect(cv.strengths.filter((s) => s.how.length === 0 || s.proof === '')).toEqual([]);
+    });
+
     it('gives every work item something to expand', () => {
         expect(cv.work.filter((w) => w.details.length === 0)).toEqual([]);
     });
@@ -22,8 +26,12 @@ describe.each(languages)('cv content (%s)', (_, cv) => {
     });
 
     it('links only to https or mailto', () => {
-        expect(cv.links.filter((l) => !l.href.startsWith('https://'))).toEqual([]);
+        expect([...cv.links, ...cv.company.sources].filter((l) => !l.href.startsWith('https://'))).toEqual([]);
         expect(cv.email).toMatch(/^[^@\s]+@[^@\s]+\.[a-z]+$/);
+    });
+
+    it('links the company page from a word that is in the intro', () => {
+        expect(cv.intro).toContain(cv.company.linkText);
     });
 
     it('uses no em dashes', () => {
@@ -37,6 +45,12 @@ const shape = (cv: Cv): unknown => ({
     work: cv.work.map((w) => [sameYears(w.period), w.details.length, w.tags.length]),
     roles: cv.roles.map((r) => [r.company, sameYears(r.period), r.details.length]),
     focus: cv.focus.length,
+    company: [
+        cv.company.stats.length,
+        cv.company.sections.map((sec) => sec.stats.length),
+        cv.company.sources.map((so) => so.href),
+    ],
+    strengths: cv.strengths.map((s) => s.how.length),
     practices: cv.ai.practices.length,
     skills: cv.skills.map((s) => s.items.length),
     education: cv.education.length,

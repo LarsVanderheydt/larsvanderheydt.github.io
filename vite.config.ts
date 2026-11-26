@@ -9,6 +9,12 @@ export default defineConfig({
     build: {
         // The lazy shader chunk is large by nature and loads after first paint.
         chunkSizeWarningLimit: 3000,
+        rollupOptions: {
+            input: {
+                main: 'index.html',
+                tripletex: 'tripletex/index.html',
+            },
+        },
     },
     test: {
         projects: [

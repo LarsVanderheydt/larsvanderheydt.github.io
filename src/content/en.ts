@@ -14,6 +14,7 @@ export const en: Cv = {
         lightMode: 'Light mode',
     },
     sections: {
+        strengths: { nav: 'Strengths', title: 'What I am good at' },
         work: { nav: 'Work', title: 'Selected work' },
         experience: { nav: 'Experience', title: 'Experience' },
         ai: { nav: 'AI', title: 'How I work with AI' },
@@ -21,10 +22,66 @@ export const en: Cv = {
         personal: { nav: 'Personal', title: 'Personal' },
     },
     name: 'Lars Vanderheydt',
-    role: 'Frontend Platform Engineer',
+    role: 'Platform Engineer',
     location: 'Oslo, Norway',
     pitch: 'I make large frontend codebases safer and easier to work in, so product teams ship faster with fewer surprises.',
-    intro: 'Eight years building for the web, the last four at Tripletex, where I went from developer to tech lead in 2023. First for the bank team, now in a platform team where every member is one. I set the frontend baseline there: shared config, pipelines and tests.',
+    intro: 'Eight years building for the web, the last four at Tripletex, where I went from developer to tech lead of the bank team in 2023. I’m now a Platform Engineer and look after the frontend setup every team builds on: shared config, pipelines and tests.',
+    company: {
+        linkText: 'Tripletex',
+        back: 'Back to the CV',
+        title: 'Tripletex',
+        lead: 'One of Norway’s leading cloud accounting systems, used by 150,000 businesses. Part of the Visma group, and where I have worked since 2022.',
+        stats: [
+            { value: '150,000', label: 'Norwegian businesses use it (2025)' },
+            { value: '€140M', label: 'revenue in 2025, up 19% on the year before' },
+            { value: '~300', label: 'employees, 135+ of them in product and development' },
+            { value: '2002', label: 'founded; part of Visma since 2016' },
+        ],
+        sections: [
+            {
+                title: 'What it does',
+                body: 'Small and medium-sized businesses and their accountants use Tripletex for bookkeeping, invoicing, payroll, bank, VAT and year-end. It talks directly to Norwegian banks and to the tax authorities. When Visma bought it in 2016 it had about 10,000 customers; now it has fifteen times as many.',
+                stats: [],
+            },
+            {
+                title: 'Engineering',
+                body: 'A Java core app, with newer parts of the product built as React micro-frontends owned by product teams. Code ships to production many times a day.',
+                stats: [
+                    { value: '90+', label: 'developers merging code every quarter' },
+                    { value: '2,000+', label: 'pull requests merged a month in the two main codebases' },
+                    { value: '29', label: 'micro-frontends in one frontend monorepo' },
+                    { value: '~10', label: 'frontend production deploys a day' },
+                ],
+            },
+            {
+                title: 'Seen from Belgium',
+                body: 'Visma, Tripletex’s parent, is one of Europe’s largest software groups, with €2.8 billion in revenue in 2025. In Belgium it is behind names like Yuki, Silverfin and Teamleader. Tripletex plays a similar role in Norway to Yuki here: online accounting for small businesses and the people who keep their books.',
+                stats: [],
+            },
+        ],
+        sourcesTitle: 'Sources',
+        sourcesNote:
+            'Company figures come from the public sources below. The engineering numbers are my own rounded counts from the company’s GitHub, in November 2026.',
+        sources: [
+            {
+                label: 'Brønnøysund Register Centre: annual accounts',
+                href: 'https://data.brreg.no/regnskapsregisteret/regnskap/914286018',
+            },
+            {
+                label: 'Brønnøysund Register Centre: company details',
+                href: 'https://data.brreg.no/enhetsregisteret/api/enheter/914286018',
+            },
+            {
+                label: 'Visma press release, 150,000 customers (November 2025)',
+                href: 'https://publish.ne.cision.com/Release/ViewReleaseHtml/82E61C8B666E36B0',
+            },
+            { label: 'kode24: Tripletex as an employer', href: 'https://partner.kode24.no/tripletex' },
+            {
+                label: 'Visma annual report 2025',
+                href: 'https://www.visma.com/newsroom/visma-releases-annual-and-sustainability-reports-for-2025-4f71e',
+            },
+        ],
+    },
     email: 'lars.vanderheydt@hotmail.com',
     links: [
         { label: 'LinkedIn', href: 'https://www.linkedin.com/in/lars-vanderheydt/' },
@@ -35,17 +92,59 @@ export const en: Cv = {
         { title: 'Quality at speed', body: 'Fast, deterministic tests and CI that catches problems before review.' },
         { title: 'AI with due diligence', body: 'Using AI to move faster while staying in control of my work.' },
     ],
+    strengths: [
+        {
+            title: 'One shared setup instead of copy-paste',
+            body: 'When every team solves the same problem on its own, I turn it into one shared setup. Config, the pipeline and lint rules live in one place, and CI checks them so reviewers don’t have to.',
+            how: [
+                'Every app extends the same TypeScript, ESLint, Prettier, Stylelint and Storybook packages. A fix lands once.',
+                'CI caps lint warnings, so the count can only go down.',
+                'I review dependency updates every week, so versions stay in line.',
+            ],
+            proof: 'Adding a new app now means registering it, nothing more. Of the first 81 dependency updates in the monorepo, I reviewed and merged 71.',
+        },
+        {
+            title: 'Tests you can rely on',
+            body: 'I like tests that are fast and give the same answer every time. When one fails, I look at what actually happened before I touch the code.',
+            how: [
+                'Playwright traces from the main branch are published, so anyone can open the failure instead of guessing.',
+                'Native locators and waiting on state instead of fixed timeouts.',
+                'External systems are mocked, so a test doesn’t fail because someone else’s sandbox is down.',
+            ],
+            proof: 'The core app’s end-to-end suite now runs almost twice as fast. Three out of four skipped tests are fixed and running again, and none were deleted.',
+        },
+        {
+            title: 'Strong React, and a critical eye',
+            body: 'I know React and its best practices very well, and that is what I bring to a review. I can tell when a PR or an AI suggestion goes against them, and I push back until it’s right.',
+            how: [
+                'In review I look for the usual React mistakes: effects that aren’t needed, state that should be derived, rendering and keys.',
+                'When an AI suggests why something fails, I check it against the trace and the docs, and overrule it when it’s wrong.',
+                'Agents get a clear brief with acceptance criteria, and their code goes through the same lint, type and test checks as mine.',
+            ],
+            proof: 'With agents doing the first pass, I merge about three times as many test fixes and dependency updates a month. I still review every one.',
+        },
+        {
+            title: 'Building what teams actually use',
+            body: 'Product teams are the people I build for. I start from what slows them down, back the proposal with data, and only call it done once they use it.',
+            how: [
+                'I pitched the monorepo by showing what the old setup cost us: duplicated config, drifting versions and the same fix in every repo. Then we moved one team at a time.',
+                'I track which parts of the company’s design system are used where, including old versions and deprecated components, to decide what to fix first.',
+                'I teach it too, for example in a two-day frontend course for developers from several offices.',
+            ],
+            proof: 'In two quarters every micro-frontend moved into one monorepo and onto the shared config, even after the deadline was pulled forward a quarter.',
+        },
+    ],
     work: [
         {
             title: 'One frontend monorepo',
-            period: '2024–2026',
+            period: '2025–2026',
             summary:
-                'Proposed, got approval for and helped deliver the move of every micro-frontend into one monorepo, ahead of a deadline that was pulled forward.',
+                'Proposed, got approval for and helped deliver the move of every micro-frontend into one monorepo in two quarters, on a deadline that was pulled forward.',
             details: [
                 'Pitched the problem to the CTO panel: separate pipelines per team, duplicated config, drifting versions and the same fix made in every repo. Approved.',
                 'Scoped it down on purpose: no big bang, one team at a time, short-term wins first.',
-                '25 apps and 14 packages migrated with their git history; nine of the migrations were mine, the largest at 1,400+ files.',
-                'Leadership moved the deadline forward a full quarter, and we met it.',
+                '25 micro-frontends and 14 shared packages migrated with their git history; nine of the migrations were mine, the largest at 1,400+ files.',
+                'Leadership pulled the deadline forward a full quarter. We still made it, with every app moved in two quarters.',
                 'Before it: one shared TypeScript, Vite, Vitest, ESLint and Playwright config library every micro-frontend extended, 11 versioned releases.',
                 'After it: ESLint, Prettier, TypeScript, Storybook and Stylelint packages adopted by every app, with dependency updates reviewed weekly.',
             ],
@@ -60,7 +159,7 @@ export const en: Cv = {
                 'Every PR: lint, stylelint, Storybook build, unit and browser tests, coverage, a branch deploy and the tagged end-to-end tests.',
                 'Production deploys only what a merge changed and reports it to Slack automatically.',
                 'Seven per-app production workflows deleted; deploy notifications now say exactly what shipped.',
-                'One PR label spins up a test instance running that PR’s build.',
+                'One PR label spins up a full test environment running that PR’s build.',
             ],
             tags: ['GitHub Actions', 'CI/CD', 'DX'],
         },
@@ -68,27 +167,14 @@ export const en: Cv = {
             title: 'End-to-end suite twice as fast',
             period: '2026',
             summary:
-                'Took the main app’s Playwright suite from slow and flaky to fast and boring, without deleting tests.',
+                'Took the core accounting app’s Playwright suite from slow and flaky to fast and boring, without deleting tests.',
             details: [
-                'Median run time on main 6.6 → 3.6 minutes.',
-                'Skipped tests 36 → 9; the rest fixed and switched back on.',
+                'Median run time almost halved.',
+                'Three in four skipped tests fixed and switched back on.',
                 'Native locators and state-based waits instead of custom wrappers and timeouts.',
-                'Traces from main published so anyone checks the evidence before guessing at a fix.',
+                'Traces from every main-branch run published so anyone checks the evidence before guessing at a fix.',
             ],
             tags: ['Playwright', 'Testing', 'CI'],
-        },
-        {
-            title: 'An AI engineering crew',
-            period: '2026–now',
-            summary:
-                'A personal Claude Code setup that drafts dependency-update reviews and flaky-test fixes from their traces. I review, decide and merge.',
-            details: [
-                'Separate agents for planning, implementation and testing, held to the same lint, type and test rules as my own code.',
-                'Starts from evidence (the Playwright trace, the changelog, the actual usage), not from a guess.',
-                'Merged end-to-end test PRs went from about 20 a month to 63 in October.',
-                'Every run leaves a retrospective that improves the next one.',
-            ],
-            tags: ['Claude Code', 'Agents', 'Automation'],
         },
         {
             title: 'Deterministic bank testing',
@@ -98,7 +184,7 @@ export const en: Cv = {
             details: [
                 'Mocks per bank, payment provider, FX payments and reconciliation, in one Docker image.',
                 'Special payment references pick the outcome, booked or rejected, so tests never flake on a sandbox.',
-                'The main app’s end-to-end suite runs against any micro-frontend branch, full stack in Docker.',
+                'The core app’s end-to-end suite runs against any micro-frontend’s branch, full stack in Docker.',
             ],
             tags: ['Mocking', 'Docker', 'E2E'],
         },
@@ -110,7 +196,6 @@ export const en: Cv = {
             details: [
                 'Ten topics: TypeScript, CSS, React, i18n, data fetching, Storybook, Playwright, micro-frontends, accessibility and shared utilities.',
                 'Technical interviews for the frontend platform team, leading to one hire.',
-                'Member of the Frontend Council since 2024, the cross-team group that sets frontend standards; I co-facilitate its meetings.',
             ],
             tags: ['Enablement', 'Mentoring'],
         },
@@ -136,14 +221,14 @@ export const en: Cv = {
         {
             company: 'Tripletex',
             location: 'Oslo, Norway',
-            title: 'Tech Lead, Platform Frontend',
+            title: 'Platform Engineer',
             period: '2026–now',
             summary:
-                'Tripletex (Visma group) is a Norwegian cloud accounting platform used by 150,000+ businesses. A team of tech leads with shared ownership of the frontend baseline: the main app and a monorepo that has since grown to 29 apps and 15 packages.',
+                'Tripletex (Visma group) is a Norwegian cloud accounting platform used by 150,000+ businesses: a Java core app, with newer parts of the product built as React micro-frontends owned by product teams. A platform team with shared ownership of the frontend baseline: the core app’s frontend and a monorepo that has since grown to 29 micro-frontends and 15 shared packages.',
             details: [
                 'Dependencies and security updates, lint and type rules, and a stable, continuously deployed pipeline. No sprints.',
-                'Speed up the frontend part of the main app’s pipeline and remove frontend legacy.',
-                'Support domain teams with the shared UI library.',
+                'Speed up the frontend part of the core app’s pipeline and remove frontend legacy.',
+                'Support product teams with the company’s design system.',
             ],
         },
         {
@@ -154,9 +239,9 @@ export const en: Cv = {
             summary:
                 'The bank team’s tech lead. Led the move from legacy JSP to React and Java, built for long-term maintenance.',
             details: [
-                'Added features to the PSD2 integration with ZTL, including moving automatic payments onto it.',
-                'Maintained and moved forward the file-based Autopay system.',
-                'Rebuilt bank reconciliation on the design system.',
+                'Added features to the open-banking (PSD2) bank integration.',
+                'Maintained and extended Autopay, the file-based bank integration Norwegian banks use for payments and statements.',
+                'Rebuilt bank reconciliation (matching bank transactions to the bookkeeping) on the company’s design system.',
                 'Set up the banking micro-frontend from scratch: build, deploy, linting, Storybook, Playwright and error handling.',
                 'Made effort and impact explicit so product could decide on tech priorities.',
                 'Introduced AI in the team, with guardrails.',
@@ -188,13 +273,59 @@ export const en: Cv = {
         },
     ],
     skills: [
-        { group: 'Core', items: ['TypeScript', 'React', 'HTML & CSS', 'Accessibility'] },
+        {
+            group: 'Core',
+            items: [
+                {
+                    name: 'TypeScript',
+                    detail: 'Strict mode in every app, from one shared config.',
+                },
+                {
+                    name: 'React',
+                    detail: 'A very good understanding of React and its best practices, which I lean on in every review.',
+                },
+                { name: 'HTML & CSS', detail: 'Semantic markup, design tokens and shared Stylelint rules.' },
+                { name: 'Accessibility', detail: 'Taught it in the frontend course and check for it in reviews.' },
+            ],
+        },
         {
             group: 'Platform & quality',
-            items: ['GitHub Actions', 'pnpm & Turborepo', 'Playwright', 'Storybook', 'Vite', 'Vitest'],
+            items: [
+                {
+                    name: 'GitHub Actions',
+                    detail: 'Built the shared PR and production pipeline for 29 micro-frontends. It only deploys what changed.',
+                },
+                {
+                    name: 'pnpm & Turborepo',
+                    detail: 'Helped set up the monorepo, now 29 micro-frontends and 15 shared packages.',
+                },
+                { name: 'Playwright', detail: 'Debugging from traces, native locators, waiting on state.' },
+                { name: 'Storybook', detail: 'Component docs and interaction tests, built on every PR.' },
+                {
+                    name: 'Vite & Vitest',
+                    detail: 'One shared build and test config, with unit and browser tests in CI.',
+                },
+            ],
         },
-        { group: 'AI-assisted engineering', items: ['Claude Code', 'Agents & skills', 'Hooks', 'MCP'] },
-        { group: 'Also', items: ['Java & Spring Boot', 'Docker'] },
+        {
+            group: 'AI-assisted engineering',
+            items: [
+                { name: 'Claude Code', detail: 'Every day, with my own agents, skills and hooks.' },
+                { name: 'Agents & skills', detail: 'Each agent has its own role, a brief and acceptance criteria.' },
+                { name: 'Hooks', detail: 'Checks that run while an agent works.' },
+                { name: 'MCP', detail: 'Tools that give agents real data to work from.' },
+            ],
+        },
+        {
+            group: 'Also',
+            items: [
+                {
+                    name: 'Java & Spring Boot',
+                    detail: 'Comfortable adding features to an existing backend; my depth and best-practice knowledge are in frontend.',
+                },
+                { name: 'Docker', detail: 'Full-stack end-to-end runs and mocked bank integrations.' },
+            ],
+        },
     ],
     education: [
         { school: 'Howest', degree: 'Bachelor, Digital Design & Development (Devine)', period: '2015–2018' },
@@ -206,6 +337,11 @@ export const en: Cv = {
     languages: ['Dutch (native)', 'English (fluent)', 'Norwegian (working)'],
     personal: [
         { label: 'Home', value: 'Grew up in Ostend, Belgium. Living in Oslo since 2022.' },
-        { label: 'Outside work', value: 'CrossFit and board games.' },
+        { label: 'Sport', value: 'CrossFit since 2024, to stay active.' },
+        {
+            label: 'Board games',
+            value: 'My collection on BoardGameGeek',
+            href: 'https://boardgamegeek.com/collection/user/Lsvt?subtype=boardgame&own=1&ff=1',
+        },
     ],
 };

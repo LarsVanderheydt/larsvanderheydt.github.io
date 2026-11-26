@@ -1,4 +1,6 @@
 .hero {
+    /* Held still while the main column cross-fades between pages. */
+    view-transition-name: hero;
     position: relative;
     padding-block: 9rem 5rem;
 }

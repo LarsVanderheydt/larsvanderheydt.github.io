@@ -1,4 +1,6 @@
 .side-nav {
+    /* Held still while the main column cross-fades between pages. */
+    view-transition-name: side-nav;
     position: sticky;
     top: 2rem;
     align-self: start;
@@ -9,6 +11,16 @@
 .side-nav__intro {
     color: var(--muted);
     font-size: 0.9375rem;
+}
+
+.side-nav__company {
+    color: inherit;
+    text-decoration: underline dotted;
+    text-decoration-color: var(--accent);
+}
+
+.side-nav__company:hover {
+    color: var(--text);
 }
 
 .side-nav__links {
