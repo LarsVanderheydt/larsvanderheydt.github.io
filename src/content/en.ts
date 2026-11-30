@@ -12,6 +12,7 @@ export const en: Cv = {
         languages: 'Languages',
         darkMode: 'Dark mode',
         lightMode: 'Light mode',
+        downloadCv: 'Download CV (PDF)',
     },
     sections: {
         strengths: { nav: 'Strengths', title: 'What I am good at' },
@@ -25,7 +26,7 @@ export const en: Cv = {
     role: 'Platform Engineer',
     location: 'Oslo, Norway',
     pitch: 'I make large frontend codebases safer and easier to work in, so product teams ship faster with fewer surprises.',
-    intro: 'Eight years building for the web, the last four at Tripletex, where I went from developer to tech lead of the bank team in 2023. I’m now a Platform Engineer and look after the frontend setup every team builds on: shared config, pipelines and tests.',
+    intro: 'Eight years building for the web, the last four at Tripletex. Most of them I spent on the bank team building product features, first as a developer and from 2023 as its tech lead. I’m now a Platform Engineer and look after the frontend setup every team builds on: shared config, pipelines and tests.',
     company: {
         linkText: 'Tripletex',
         back: 'Back to the CV',
@@ -90,7 +91,10 @@ export const en: Cv = {
     focus: [
         { title: 'Frontend platform', body: 'Monorepos, shared config and one pipeline every team can rely on.' },
         { title: 'Quality at speed', body: 'Fast, deterministic tests and CI that catches problems before review.' },
-        { title: 'AI with due diligence', body: 'Using AI to move faster while staying in control of my work.' },
+        {
+            title: 'AI with due diligence',
+            body: 'AI that works through my own tools and real data, with me in control of the result.',
+        },
     ],
     strengths: [
         {
@@ -177,6 +181,20 @@ export const en: Cv = {
             tags: ['Playwright', 'Testing', 'CI'],
         },
         {
+            title: 'Product features for the bank team',
+            period: '2022–2026',
+            summary:
+                'Built user-facing bank features end to end in React and Java, first as a developer and then as the team’s tech lead.',
+            details: [
+                'Rebuilt bank reconciliation, matching bank transactions to the bookkeeping, on the company’s design system.',
+                'Added features to the open-banking (PSD2) bank integration, and maintained and extended Autopay, the file-based integration Norwegian banks use for payments and statements.',
+                'Replaced legacy JSP pages with React and Java, built for long-term maintenance.',
+                'Set up the banking micro-frontend the new bank features are built in, from scratch.',
+                'Made effort and impact explicit, so product could decide on tech priorities.',
+            ],
+            tags: ['React', 'Java', 'Product', 'Design system'],
+        },
+        {
             title: 'Deterministic bank testing',
             period: '2024–2025',
             summary:
@@ -201,19 +219,15 @@ export const en: Cv = {
         },
     ],
     ai: {
-        intro: 'I use Claude Code every day to explore ideas faster and take on repetitive work, so my time goes to the decisions. What it produces is my work: I review it, and I am responsible and accountable for it.',
+        intro: 'I use Claude Code every day to explore ideas faster and take on repetitive work, so my time goes to the decisions.',
         practices: [
             {
-                title: 'I review my own work',
-                body: 'Every change gets the same review whether I typed it or not. My name is on it.',
+                title: 'Deterministic data first',
+                body: 'The AI works through tools I build, which give it real data such as test traces and design system usage. What it suggests is backed by those numbers and checked against them, never taken on trust.',
             },
             {
-                title: 'Evidence before a fix',
-                body: 'Traces, logs and data first. A suggested diagnosis is checked against them, never taken on trust.',
-            },
-            {
-                title: 'A tool, not a replacement',
-                body: 'AI speeds up the work. The design, the trade-offs and the judgement stay with the developer.',
+                title: 'Not AI on everything',
+                body: 'Where a script or a query gives the answer, that is what runs. The aim is tooling that stays cost-efficient, lasts, and scales without adding more resources.',
             },
         ],
     },
@@ -226,9 +240,9 @@ export const en: Cv = {
             summary:
                 'Tripletex (Visma group) is a Norwegian cloud accounting platform used by 150,000+ businesses: a Java core app, with newer parts of the product built as React micro-frontends owned by product teams. A platform team with shared ownership of the frontend baseline: the core app’s frontend and a monorepo that has since grown to 29 micro-frontends and 15 shared packages.',
             details: [
-                'Dependencies and security updates, lint and type rules, and a stable, continuously deployed pipeline. No sprints.',
-                'Speed up the frontend part of the core app’s pipeline and remove frontend legacy.',
-                'Support product teams with the company’s design system.',
+                'Dependency and security updates, lint and type rules, one continuously deployed pipeline',
+                'Speeding up the core app’s frontend pipeline and removing frontend legacy',
+                'Product teams supported on the company’s design system',
             ],
         },
         {
@@ -237,14 +251,14 @@ export const en: Cv = {
             title: 'Tech Lead, Bank',
             period: '2023–2026',
             summary:
-                'The bank team’s tech lead. Led the move from legacy JSP to React and Java, built for long-term maintenance.',
+                'The bank team’s tech lead, shipping product features end to end in React and Java. Led the move from legacy JSP to React and Java, built for long-term maintenance.',
             details: [
-                'Added features to the open-banking (PSD2) bank integration.',
-                'Maintained and extended Autopay, the file-based bank integration Norwegian banks use for payments and statements.',
-                'Rebuilt bank reconciliation (matching bank transactions to the bookkeeping) on the company’s design system.',
-                'Set up the banking micro-frontend from scratch: build, deploy, linting, Storybook, Playwright and error handling.',
-                'Made effort and impact explicit so product could decide on tech priorities.',
-                'Introduced AI in the team, with guardrails.',
+                'Features added to the open-banking (PSD2) bank integration',
+                'Autopay maintained and extended: the file-based integration Norwegian banks use for payments and statements',
+                'Bank reconciliation rebuilt on the company’s design system',
+                'Banking micro-frontend set up from scratch, from build to error handling',
+                'Effort and impact made explicit, so product could set tech priorities',
+                'AI introduced in the team, with guardrails',
             ],
         },
         {
@@ -252,7 +266,8 @@ export const en: Cv = {
             location: 'Oslo, Norway',
             title: 'Developer, Bank',
             period: '2022–2023',
-            summary: 'React and Java, replacing legacy JSP with maintainable, tested code.',
+            summary:
+                'Product features for the bank team in React and Java, replacing legacy JSP with maintainable, tested code.',
             details: [],
         },
         {
@@ -260,7 +275,7 @@ export const en: Cv = {
             location: 'Meetkerke, Belgium',
             title: 'Web App Developer',
             period: '2019–2022',
-            summary: 'Features and maintenance in an Ionic Angular app.',
+            summary: 'Product features and maintenance in an Ionic Angular app.',
             details: [],
         },
         {
@@ -313,7 +328,7 @@ export const en: Cv = {
                 { name: 'Claude Code', detail: 'Every day, with my own agents, skills and hooks.' },
                 { name: 'Agents & skills', detail: 'Each agent has its own role, a brief and acceptance criteria.' },
                 { name: 'Hooks', detail: 'Checks that run while an agent works.' },
-                { name: 'MCP', detail: 'Tools that give agents real data to work from.' },
+                { name: 'MCP', detail: 'Tools I build that give the AI deterministic data, instead of guesses.' },
             ],
         },
         {

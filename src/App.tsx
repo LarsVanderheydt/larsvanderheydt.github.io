@@ -19,6 +19,9 @@ import { ThemeToggle } from './ui/ThemeToggle/ThemeToggle';
 import { WorkSection } from './ui/WorkSection/WorkSection';
 import './App.css';
 
+// Rendered by pdf/render.js from pdf/cv.en.html; English only, so the Dutch label says so.
+const cvPdf = '/lars-vanderheydt-cv.pdf';
+
 export function App() {
     const { theme, toggle: toggleTheme } = useTheme();
     const { lang, toggle: toggleLang } = useLang();
@@ -43,6 +46,9 @@ export function App() {
                 theme={theme}
                 actions={
                     <>
+                        <a className="pill-button" href={cvPdf} download data-print="hide">
+                            {cv.labels.downloadCv}
+                        </a>
                         <LanguageToggle lang={lang} onToggle={toggleLang} />
                         <ThemeToggle theme={theme} onToggle={toggleTheme} />
                     </>

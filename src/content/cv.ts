@@ -57,6 +57,7 @@ export type Cv = {
         languages: string;
         darkMode: string;
         lightMode: string;
+        downloadCv: string;
     };
     sections: Record<SectionId, { nav: string; title: string }>;
     name: string;

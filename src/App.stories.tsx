@@ -14,6 +14,10 @@ export const Default: StoryObj<typeof App> = {
     play: async ({ canvas, userEvent }) => {
         await expect(canvas.getByRole('main')).toBeVisible();
         await expect(canvas.getByRole('navigation', { name: 'Sections' })).toBeVisible();
+        await expect(canvas.getByRole('link', { name: 'Download CV (PDF)' })).toHaveAttribute(
+            'href',
+            '/lars-vanderheydt-cv.pdf',
+        );
 
         const before = document.documentElement.dataset.theme;
         await userEvent.click(canvas.getByRole('button', { name: /^(Dark|Light) mode$/ }));

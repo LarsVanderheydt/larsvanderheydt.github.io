@@ -12,6 +12,7 @@ export const nl: Cv = {
         languages: 'Talen',
         darkMode: 'Donkere modus',
         lightMode: 'Lichte modus',
+        downloadCv: 'Cv downloaden (pdf, Engels)',
     },
     sections: {
         strengths: { nav: 'Sterktes', title: 'Waar ik goed in ben' },
@@ -25,7 +26,7 @@ export const nl: Cv = {
     role: 'Platform Engineer',
     location: 'Oslo, Noorwegen',
     pitch: 'Ik maak grote frontend-codebases veiliger en prettiger om in te werken, zodat productteams sneller opleveren, met minder verrassingen.',
-    intro: 'Acht jaar bouwen voor het web, de laatste vier bij Tripletex, waar ik in 2023 van developer tech lead van het bankteam werd. Nu ben ik Platform Engineer en zorg ik voor de frontend-setup waarop elk team bouwt: gedeelde configuratie, pipelines en tests.',
+    intro: 'Acht jaar bouwen voor het web, de laatste vier bij Tripletex. Het grootste deel daarvan bouwde ik productfeatures in het bankteam, eerst als developer en vanaf 2023 als tech lead. Nu ben ik Platform Engineer en zorg ik voor de frontend-setup waarop elk team bouwt: gedeelde configuratie, pipelines en tests.',
     company: {
         linkText: 'Tripletex',
         back: 'Terug naar het cv',
@@ -98,7 +99,7 @@ export const nl: Cv = {
         },
         {
             title: 'AI met zorgvuldigheid',
-            body: 'AI gebruiken om sneller te werken, terwijl ik de controle over mijn werk houd.',
+            body: 'AI die werkt via mijn eigen tools en echte data, met mij in controle over het resultaat.',
         },
     ],
     strengths: [
@@ -186,6 +187,20 @@ export const nl: Cv = {
             tags: ['Playwright', 'Testing', 'CI'],
         },
         {
+            title: 'Productfeatures voor het bankteam',
+            period: '2022–2026',
+            summary:
+                'Bankfeatures voor gebruikers end-to-end gebouwd in React en Java, eerst als developer en daarna als tech lead van het team.',
+            details: [
+                'Bankreconciliatie (banktransacties koppelen aan de boekhouding) herbouwd op het design system van het bedrijf.',
+                'Features toegevoegd aan de open-banking-integratie (PSD2), en Autopay onderhouden en verder ontwikkeld, de bestandsgebaseerde integratie die Noorse banken gebruiken voor betalingen en afschriften.',
+                'Legacy JSP-pagina’s vervangen door React en Java, gebouwd voor onderhoud op lange termijn.',
+                'De bank-micro-frontend waarin de nieuwe bankfeatures gebouwd worden, van nul opgezet.',
+                'Inspanning en impact zichtbaar gemaakt, zodat product kon beslissen over technische prioriteiten.',
+            ],
+            tags: ['React', 'Java', 'Product', 'Design system'],
+        },
+        {
             title: 'Deterministisch testen van bankkoppelingen',
             period: '2024–2025',
             summary:
@@ -210,19 +225,15 @@ export const nl: Cv = {
         },
     ],
     ai: {
-        intro: 'Ik gebruik Claude Code elke dag om ideeën sneller te verkennen en repetitief werk over te nemen, zodat mijn tijd naar de beslissingen gaat. Wat het oplevert, is mijn werk: ik review het, en ik ben er verantwoordelijk en aanspreekbaar voor.',
+        intro: 'Ik gebruik Claude Code elke dag om ideeën sneller te verkennen en repetitief werk over te nemen, zodat mijn tijd naar de beslissingen gaat.',
         practices: [
             {
-                title: 'Ik review mijn eigen werk',
-                body: 'Elke wijziging krijgt dezelfde review, of ik ze nu zelf typte of niet. Mijn naam staat erop.',
+                title: 'Eerst deterministische data',
+                body: 'De AI werkt via tools die ik bouw en die hem echte data geven, zoals testtraces en het gebruik van het design system. Wat hij voorstelt, steunt op die cijfers en wordt eraan getoetst, nooit blind vertrouwd.',
             },
             {
-                title: 'Eerst bewijs, dan een fix',
-                body: 'Eerst traces, logs en data. Een voorgestelde diagnose wordt daaraan getoetst, nooit blind vertrouwd.',
-            },
-            {
-                title: 'Een tool, geen vervanging',
-                body: 'AI versnelt het werk. Het ontwerp, de afwegingen en het oordeel blijven bij de developer.',
+                title: 'Geen AI op alles',
+                body: 'Waar een script of een query het antwoord geeft, draait dat. Het doel is tooling die kostenefficiënt blijft, lang meegaat en meegroeit zonder er meer middelen tegenaan te gooien.',
             },
         ],
     },
@@ -235,9 +246,9 @@ export const nl: Cv = {
             summary:
                 'Tripletex (Visma-groep) is een Noors cloudboekhoudplatform met meer dan 150.000 klanten: een Java-kernapp, met nieuwere delen van het product gebouwd als React-micro-frontends van de productteams. Een platformteam met gedeeld eigenaarschap over de basis van de frontend: de frontend van de kernapp en een monorepo die intussen gegroeid is tot 29 micro-frontends en 15 gedeelde packages.',
             details: [
-                'Dependency- en security-updates, lint- en typeregels, en een stabiele, continu gedeployde pipeline. Geen sprints.',
-                'Het frontendgedeelte van de pipeline van de kernapp versnellen en frontend-legacy opruimen.',
-                'Productteams ondersteunen met het design system van het bedrijf.',
+                'Dependency- en security-updates, lint- en typeregels, één continu gedeployde pipeline',
+                'De frontendpipeline van de kernapp versnellen en frontend-legacy opruimen',
+                'Productteams ondersteund met het design system van het bedrijf',
             ],
         },
         {
@@ -246,14 +257,14 @@ export const nl: Cv = {
             title: 'Tech Lead, Bank',
             period: '2023–2026',
             summary:
-                'Tech lead van het bankteam. Leidde de overstap van legacy JSP naar React en Java, gebouwd voor onderhoud op lange termijn.',
+                'Tech lead van het bankteam, met productfeatures die we end-to-end opleverden in React en Java. Leidde de overstap van legacy JSP naar React en Java, gebouwd voor onderhoud op lange termijn.',
             details: [
-                'Features toegevoegd aan de open-banking-integratie (PSD2).',
-                'Autopay onderhouden en verder ontwikkeld, de bestandsgebaseerde bankintegratie die Noorse banken gebruiken voor betalingen en afschriften.',
-                'Bankreconciliatie (banktransacties koppelen aan de boekhouding) herbouwd op het design system van het bedrijf.',
-                'De bank-micro-frontend van nul opgezet: build, deploy, linting, Storybook, Playwright en foutafhandeling.',
-                'Inspanning en impact zichtbaar gemaakt, zodat product kon beslissen over technische prioriteiten.',
-                'AI in het team geïntroduceerd, met duidelijke afspraken.',
+                'Features toegevoegd aan de open-banking-integratie (PSD2)',
+                'Autopay onderhouden en uitgebreid: de bestandsgebaseerde integratie die Noorse banken gebruiken voor betalingen en afschriften',
+                'Bankreconciliatie herbouwd op het design system van het bedrijf',
+                'Bank-micro-frontend van nul opgezet, van build tot foutafhandeling',
+                'Inspanning en impact zichtbaar gemaakt, zodat product technische prioriteiten kon bepalen',
+                'AI in het team geïntroduceerd, met duidelijke afspraken',
             ],
         },
         {
@@ -261,7 +272,8 @@ export const nl: Cv = {
             location: 'Oslo, Noorwegen',
             title: 'Developer, Bank',
             period: '2022–2023',
-            summary: 'React en Java, legacy JSP vervangen door onderhoudbare, geteste code.',
+            summary:
+                'Productfeatures voor het bankteam in React en Java, legacy JSP vervangen door onderhoudbare, geteste code.',
             details: [],
         },
         {
@@ -269,7 +281,7 @@ export const nl: Cv = {
             location: 'Meetkerke, België',
             title: 'Web App Developer',
             period: '2019–2022',
-            summary: 'Features en onderhoud in een Ionic Angular-app.',
+            summary: 'Productfeatures en onderhoud in een Ionic Angular-app.',
             details: [],
         },
         {
@@ -328,7 +340,10 @@ export const nl: Cv = {
                     detail: 'Elke agent heeft zijn eigen rol, een briefing en acceptatiecriteria.',
                 },
                 { name: 'Hooks', detail: 'Checks die lopen terwijl een agent werkt.' },
-                { name: 'MCP', detail: 'Tools die agents echte data geven om mee te werken.' },
+                {
+                    name: 'MCP',
+                    detail: 'Tools die ik bouw en die de AI deterministische data geven, in plaats van gokwerk.',
+                },
             ],
         },
         {
