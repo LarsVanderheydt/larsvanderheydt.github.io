@@ -15,6 +15,7 @@
         "test:storybook": "vitest run --project storybook",
         "storybook": "storybook dev -p 6006",
         "build:storybook": "storybook build",
+        "pdf": "node pdf/render.js",
         "check": "pnpm typescript && pnpm lint && pnpm format:check && pnpm test && pnpm test:storybook"
     },
     "dependencies": {
@@ -25,6 +26,8 @@
         "shaders": "4.0.4"
     },
     "devDependencies": {
+        "@fontsource/fraunces": "5.3.0",
+        "@fontsource/inter": "5.3.0",
         "@storybook/addon-a11y": "10.6.2",
         "@storybook/addon-docs": "10.6.2",
         "@storybook/addon-vitest": "10.6.2",

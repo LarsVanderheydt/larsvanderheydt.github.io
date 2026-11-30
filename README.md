@@ -10,6 +10,7 @@ pnpm dev              # http://localhost:5173
 pnpm check            # typescript, lint, format, unit + Storybook tests — what CI runs
 pnpm format           # fix formatting
 pnpm storybook        # component workbench on :6006
+pnpm pdf              # render pdf/cv.en.html to public/lars-vanderheydt-cv.pdf (committed, not built in CI)
 ```
 
 ## Adding an entry
