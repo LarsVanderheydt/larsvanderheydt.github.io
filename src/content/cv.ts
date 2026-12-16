@@ -43,7 +43,7 @@ export type Role = {
     details: string[];
 };
 
-export type SectionId = 'strengths' | 'work' | 'ai' | 'experience' | 'skills' | 'personal';
+export type SectionId = 'experience' | 'work' | 'strengths' | 'skills' | 'ai' | 'personal';
 
 export type Cv = {
     languageName: string;
@@ -51,25 +51,29 @@ export type Cv = {
         skipLink: string;
         introduction: string;
         sections: string;
-        focusAreas: string;
         topics: string;
         education: string;
         languages: string;
         darkMode: string;
         lightMode: string;
         downloadCv: string;
+        // Written in the other language, since it points at the PDF in that language.
+        otherLanguageCv: string;
+        contact: string;
     };
+    // The side nav lists sections in key order, so keep the keys in page order.
     sections: Record<SectionId, { nav: string; title: string }>;
     name: string;
     role: string;
+    status: { employer: string; move: string };
     location: string;
     pitch: string;
     intro: string;
     company: CompanyPage;
     email: string;
     links: { label: string; href: string }[];
-    focus: { title: string; body: string }[];
     strengths: Strength[];
+    workStats: Stat[];
     work: Work[];
     ai: { intro: string; practices: { title: string; body: string }[] };
     roles: Role[];

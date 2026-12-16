@@ -37,6 +37,12 @@ describe.each(languages)('cv content (%s)', (_, cv) => {
     it('uses no em dashes', () => {
         expect(JSON.stringify(cv)).not.toContain('—');
     });
+
+    it('never says "at a glance", in either language', () => {
+        const text = JSON.stringify(cv).toLowerCase();
+        expect(text).not.toContain('at a glance');
+        expect(text).not.toContain('in één oogopslag');
+    });
 });
 
 const sameYears = (value: string): string => value.replace('nu', 'now');
@@ -44,7 +50,7 @@ const sameYears = (value: string): string => value.replace('nu', 'now');
 const shape = (cv: Cv): unknown => ({
     work: cv.work.map((w) => [sameYears(w.period), w.details.length, w.tags.length]),
     roles: cv.roles.map((r) => [r.company, sameYears(r.period), r.details.length]),
-    focus: cv.focus.length,
+    workStats: cv.workStats.length,
     company: [
         cv.company.stats.length,
         cv.company.sections.map((sec) => sec.stats.length),

@@ -6,27 +6,29 @@ export const en: Cv = {
         skipLink: 'Skip to content',
         introduction: 'Introduction',
         sections: 'Sections',
-        focusAreas: 'Focus areas',
         topics: 'Topics',
         education: 'Education',
         languages: 'Languages',
         darkMode: 'Dark mode',
         lightMode: 'Light mode',
         downloadCv: 'Download CV (PDF)',
+        otherLanguageCv: 'Nederlandstalig cv (PDF)',
+        contact: 'Contact',
     },
     sections: {
-        strengths: { nav: 'Strengths', title: 'What I am good at' },
-        work: { nav: 'Work', title: 'Selected work' },
         experience: { nav: 'Experience', title: 'Experience' },
-        ai: { nav: 'AI', title: 'How I work with AI' },
+        work: { nav: 'Work', title: 'Selected work' },
+        strengths: { nav: 'Strengths', title: 'What I am good at' },
         skills: { nav: 'Skills', title: 'Skills' },
+        ai: { nav: 'AI', title: 'How I work with AI' },
         personal: { nav: 'Personal', title: 'Personal' },
     },
     name: 'Lars Vanderheydt',
-    role: 'Platform Engineer',
+    role: 'Frontend Engineer, platform and CI',
+    status: { employer: 'Visma group', move: 'moving to Flanders' },
     location: 'Oslo, Norway',
     pitch: 'I make large frontend codebases safer and easier to work in, so product teams ship faster with fewer surprises.',
-    intro: 'Eight years building for the web, the last four at Tripletex. Most of them I spent on the bank team building product features, first as a developer and from 2023 as its tech lead. I’m now a Platform Engineer and look after the frontend setup every team builds on: shared config, pipelines and tests.',
+    intro: 'Eight years building for the web, the last four at Tripletex, part of the Visma group. Tech lead of the bank team first; now I look after the frontend setup every team builds on.',
     company: {
         linkText: 'Tripletex',
         back: 'Back to the CV',
@@ -88,17 +90,6 @@ export const en: Cv = {
         { label: 'LinkedIn', href: 'https://www.linkedin.com/in/lars-vanderheydt/' },
         { label: 'GitHub', href: 'https://github.com/LarsVanderheydt' },
     ],
-    focus: [
-        {
-            title: 'A pipeline you can trust',
-            body: 'Required checks on every PR, a merge queue before main, and tests that give the same answer every time.',
-        },
-        { title: 'Frontend platform', body: 'Monorepos and shared config every team builds on.' },
-        {
-            title: 'AI with due diligence',
-            body: 'AI that works through my own tools and real data, with me in control of the result.',
-        },
-    ],
     strengths: [
         {
             title: 'Tests you can rely on',
@@ -108,7 +99,7 @@ export const en: Cv = {
                 'Native locators and waiting on state instead of fixed timeouts.',
                 'External systems are mocked, so a test doesn’t fail because someone else’s sandbox is down.',
             ],
-            proof: 'The core app’s end-to-end suite went from 6.6 to 3.6 minutes. Skipped tests went from 36 to 9: most fixed and running again, a few retired with the team that owns them.',
+            proof: 'The core app’s Playwright suite went from 6.6 to 3.6 minutes. Skipped tests went from 36 to 9: most fixed and running again, a few retired with the team that owns them.',
         },
         {
             title: 'One shared setup instead of copy-paste',
@@ -118,7 +109,7 @@ export const en: Cv = {
                 'CI caps lint warnings, so the count can only go down.',
                 'I review dependency updates every week, so versions stay in line.',
             ],
-            proof: 'Adding a new app now means registering it, nothing more. Of the first 81 dependency updates in the monorepo, I reviewed and merged 71.',
+            proof: 'Adding a new app now means registering it, nothing more.',
         },
         {
             title: 'Strong React, and a critical eye',
@@ -130,16 +121,15 @@ export const en: Cv = {
             ],
             proof: 'I use agents for a first draft and review every change myself; that let me merge 60 end-to-end PRs in the first three weeks of October 2026, against 19 in all of August.',
         },
+    ],
+    workStats: [
         {
-            title: 'Building what teams actually use',
-            body: 'Product teams are the people I build for. I start from what slows them down, back the proposal with data, and only call it done once they use it.',
-            how: [
-                'I pitched the monorepo by showing what the old setup cost us: duplicated config, drifting versions and the same fix in every repo. Then we moved one team at a time.',
-                'I track which parts of the company’s design system are used where, including old versions and deprecated components, to decide what to fix first.',
-                'I teach it too, for example in a two-day frontend course for developers from several offices.',
-            ],
-            proof: 'In two quarters every micro-frontend moved into one monorepo and onto the shared config, even after the deadline was pulled forward a quarter.',
+            value: '3.6 min',
+            label: 'median main-branch run of the core app’s Playwright suite, from 6.6 (Aug → Oct 2026)',
         },
+        { value: '9', label: 'skipped tests, from 36; most fixed and running again' },
+        { value: '3', label: 'packages type-checked per PR, median, of 47' },
+        { value: '29', label: 'micro-frontends tested and deployed by one pipeline' },
     ],
     work: [
         {
@@ -159,7 +149,7 @@ export const en: Cv = {
             tags: ['GitHub Actions', 'CI/CD', 'DX'],
         },
         {
-            title: 'End-to-end suite from 6.6 to 3.6 minutes',
+            title: 'Core app’s Playwright suite from 6.6 to 3.6 minutes',
             period: '2026',
             summary:
                 'Took the core accounting app’s Playwright suite from slow and flaky to fast and predictable by fixing the tests themselves.',
@@ -187,20 +177,6 @@ export const en: Cv = {
             tags: ['Monorepo', 'pnpm', 'Turborepo', 'Tooling'],
         },
         {
-            title: 'Product features for the bank team',
-            period: '2022–2026',
-            summary:
-                'Built user-facing bank features end to end in React and Java, first as a developer and then as the team’s tech lead.',
-            details: [
-                'Rebuilt bank reconciliation, matching bank transactions to the bookkeeping, on the company’s design system.',
-                'Added features to the open-banking (PSD2) bank integration, and maintained and extended Autopay, the file-based integration Norwegian banks use for payments and statements.',
-                'Replaced legacy JSP pages with React and Java, built for long-term maintenance.',
-                'Set up the banking micro-frontend the new bank features are built in, from scratch.',
-                'Made effort and impact explicit, so product could decide on tech priorities.',
-            ],
-            tags: ['React', 'Java', 'Product', 'Design system'],
-        },
-        {
             title: 'Deterministic bank testing',
             period: '2024–2025',
             summary:
@@ -225,15 +201,15 @@ export const en: Cv = {
         },
     ],
     ai: {
-        intro: 'I use Claude Code every day to explore ideas faster and take on repetitive work, so my time goes to the decisions.',
+        intro: 'I use Claude Code every day to explore ideas faster and take on repetitive work, so my time goes to the decisions. I review every change and own the result.',
         practices: [
             {
                 title: 'Deterministic data first',
-                body: 'The AI works through tools I build, which give it real data such as test traces and design system usage. What it suggests is backed by those numbers and checked against them, never taken on trust.',
+                body: 'The AI works through tools I build, which give it real data such as test traces and design system usage, never guesses.',
             },
             {
                 title: 'Not AI on everything',
-                body: 'Where a script or a query gives the answer, that is what runs. The aim is tooling that stays cost-efficient, lasts, and scales without adding more resources.',
+                body: 'Where a script or a query gives the answer, that is what runs. The aim is tooling that stays cost-efficient and lasts.',
             },
         ],
     },
@@ -244,11 +220,12 @@ export const en: Cv = {
             title: 'Platform Engineer',
             period: '2026–now',
             summary:
-                'Tripletex (Visma group) is a Norwegian cloud accounting platform used by 150,000+ businesses: a Java core app and React micro-frontends owned by product teams. The platform team owns the frontend baseline those teams build on, and I raise its standard.',
+                'The platform team owns the frontend baseline every product team builds on. I raise its standard and keep the pipeline behind it secure and reliable.',
             details: [
                 'Raise the frontend standard across teams: one shared setup for TypeScript, linting, testing and builds',
                 'Keep the PR and production pipeline secure and reliable, so every team can merge and deploy with confidence',
-                'Build the tooling that helps teams move off legacy code and keep dependencies current',
+                'Build the tooling that helps teams move off legacy code',
+                'Dependency and security updates across npm packages and CI actions',
                 'Support product teams on the company’s design system',
             ],
         },
@@ -258,10 +235,10 @@ export const en: Cv = {
             title: 'Tech Lead, Bank',
             period: '2023–2026',
             summary:
-                'Tech lead of the bank team, which owns the bank integrations and bank reconciliation. I helped shape the roadmap so cleanup and innovation were planned next to new product features, and helped the team build them.',
+                'Tech lead of the bank team, which owns the bank integrations: open banking (PSD2) through ZTL and file-based Autopay, from setup to onboarding, consents and reconciliation. I helped shape the roadmap so cleanup and innovation were planned next to new product features, and helped the team build them.',
             details: [
                 'Help define the roadmap with product: cleanup, innovation and new features planned side by side',
-                'Make effort and impact explicit, so product could weigh technical work against features',
+                'Scope features with the product manager and team lead, weighing build time against customer value',
                 'Build new bank features with the team, end to end in React and Java',
                 'Lead the move from legacy JSP to React and Java, built for long-term maintenance',
                 'Introduce AI in the team, with guardrails',
@@ -281,7 +258,7 @@ export const en: Cv = {
             title: 'Web App Developer',
             period: '2019–2022',
             summary:
-                'One of three frontend developers responsible for the accounting part of the product, on mobile and web, in Ionic Angular and TypeScript.',
+                'Web team of three frontend developers for the company’s accounting software: moved features from the on-premise app to the web and mobile, in Ionic Angular and TypeScript.',
             details: [],
         },
         {
@@ -305,6 +282,7 @@ export const en: Cv = {
                     name: 'React',
                     detail: 'A very good understanding of React and its best practices, which I lean on in every review.',
                 },
+                { name: 'Angular (before)', detail: 'Ionic Angular and TypeScript at Bouwsoft, for web and mobile.' },
                 { name: 'HTML & CSS', detail: 'Semantic markup, design tokens and shared Stylelint rules.' },
                 { name: 'Accessibility', detail: 'Taught it in the frontend course and check for it in reviews.' },
             ],

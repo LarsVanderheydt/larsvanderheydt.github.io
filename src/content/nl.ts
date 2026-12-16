@@ -6,27 +6,29 @@ export const nl: Cv = {
         skipLink: 'Naar de inhoud',
         introduction: 'Introductie',
         sections: 'Secties',
-        focusAreas: 'Focusgebieden',
         topics: 'Onderwerpen',
         education: 'Opleiding',
         languages: 'Talen',
         darkMode: 'Donkere modus',
         lightMode: 'Lichte modus',
-        downloadCv: 'Cv downloaden (pdf, Engels)',
+        downloadCv: 'Cv downloaden (pdf)',
+        otherLanguageCv: 'English CV (PDF)',
+        contact: 'Contact',
     },
     sections: {
-        strengths: { nav: 'Sterktes', title: 'Waar ik goed in ben' },
-        work: { nav: 'Realisaties', title: 'Realisaties' },
         experience: { nav: 'Werkervaring', title: 'Werkervaring' },
-        ai: { nav: 'AI', title: 'Hoe ik met AI werk' },
+        work: { nav: 'Realisaties', title: 'Realisaties' },
+        strengths: { nav: 'Sterktes', title: 'Waar ik goed in ben' },
         skills: { nav: 'Vaardigheden', title: 'Vaardigheden' },
+        ai: { nav: 'AI', title: 'Hoe ik met AI werk' },
         personal: { nav: 'Persoonlijk', title: 'Persoonlijk' },
     },
     name: 'Lars Vanderheydt',
-    role: 'Platform Engineer',
+    role: 'Frontend Engineer, platform en CI',
+    status: { employer: 'Visma-groep', move: 'ik verhuis naar Vlaanderen' },
     location: 'Oslo, Noorwegen',
     pitch: 'Ik maak grote frontend-codebases veiliger en prettiger om in te werken, zodat productteams sneller opleveren, met minder verrassingen.',
-    intro: 'Acht jaar bouwen voor het web, de laatste vier bij Tripletex. Het grootste deel daarvan bouwde ik productfeatures in het bankteam, eerst als developer en vanaf 2023 als tech lead. Nu ben ik Platform Engineer en zorg ik voor de frontend-setup waarop elk team bouwt: gedeelde configuratie, pipelines en tests.',
+    intro: 'Acht jaar bouwen voor het web, de laatste vier bij Tripletex, onderdeel van de Visma-groep. Eerst tech lead van het bankteam; nu zorg ik voor de frontend-setup waarop elk team bouwt.',
     company: {
         linkText: 'Tripletex',
         back: 'Terug naar het cv',
@@ -88,20 +90,6 @@ export const nl: Cv = {
         { label: 'LinkedIn', href: 'https://www.linkedin.com/in/lars-vanderheydt/' },
         { label: 'GitHub', href: 'https://github.com/LarsVanderheydt' },
     ],
-    focus: [
-        {
-            title: 'Een pipeline die je kunt vertrouwen',
-            body: 'Verplichte checks op elke PR, een merge queue vóór main en tests die elke keer hetzelfde antwoord geven.',
-        },
-        {
-            title: 'Frontend-platform',
-            body: 'Monorepo’s en gedeelde configuratie waarop elk team bouwt.',
-        },
-        {
-            title: 'AI met zorgvuldigheid',
-            body: 'AI die werkt via mijn eigen tools en echte data, met mij in controle over het resultaat.',
-        },
-    ],
     strengths: [
         {
             title: 'Tests waar je op kunt rekenen',
@@ -111,7 +99,7 @@ export const nl: Cv = {
                 'Native locators en wachten op toestand in plaats van vaste timeouts.',
                 'Externe systemen zijn gemockt, zodat een test niet faalt omdat andermans sandbox plat ligt.',
             ],
-            proof: 'De end-to-end-suite van de kernapp ging van 6,6 naar 3,6 minuten. Het aantal overgeslagen tests daalde van 36 naar 9: de meeste zijn gerepareerd en draaien weer, enkele zijn in overleg met het eigen team geschrapt.',
+            proof: 'De Playwright-suite van de kernapp ging van 6,6 naar 3,6 minuten. Het aantal overgeslagen tests daalde van 36 naar 9: de meeste zijn gerepareerd en draaien weer, enkele zijn in overleg met het eigen team geschrapt.',
         },
         {
             title: 'Eén gedeelde setup in plaats van copy-paste',
@@ -121,7 +109,7 @@ export const nl: Cv = {
                 'CI begrenst het aantal lintwaarschuwingen, dus dat kan alleen maar dalen.',
                 'Ik review elke week de dependency-updates, zodat versies gelijk blijven.',
             ],
-            proof: 'Een nieuwe app toevoegen is nu gewoon hem registreren. Van de eerste 81 dependency-updates in de monorepo heb ik er 71 gereviewd en gemerged.',
+            proof: 'Een nieuwe app toevoegen is nu enkel een kwestie van registreren.',
         },
         {
             title: 'Sterk in React, en kritisch',
@@ -133,16 +121,15 @@ export const nl: Cv = {
             ],
             proof: 'Ik gebruik agents voor een eerste versie en review elke wijziging zelf. Zo mergede ik in de eerste drie weken van oktober 2026 60 end-to-end-PR’s, tegenover 19 in heel augustus.',
         },
+    ],
+    workStats: [
         {
-            title: 'Bouwen wat teams echt gebruiken',
-            body: 'Productteams zijn de mensen voor wie ik bouw. Ik vertrek van wat hen vertraagt, onderbouw het voorstel met data, en noem het pas af als ze het gebruiken.',
-            how: [
-                'Ik stelde de monorepo voor door te tonen wat de oude setup ons kostte: dubbele configuratie, uiteenlopende versies en dezelfde fix in elke repo. Daarna verhuisden we team per team.',
-                'Ik volg welke delen van het design system van het bedrijf waar gebruikt worden, ook oude versies en verouderde componenten, om te beslissen wat eerst moet.',
-                'Ik leer het ook aan, bijvoorbeeld in een tweedaagse frontendcursus voor developers van verschillende kantoren.',
-            ],
-            proof: 'In twee kwartalen verhuisde elke micro-frontend naar één monorepo en de gedeelde configuratie, ook al werd de deadline een kwartaal vervroegd.',
+            value: '3,6 min',
+            label: 'mediane run op de main-branch van de Playwright-suite van de kernapp, van 6,6 (aug → okt 2026)',
         },
+        { value: '9', label: 'overgeslagen tests, van 36; de meeste gerepareerd en draaien weer' },
+        { value: '3', label: 'packages met een typecheck per PR, mediaan, van de 47' },
+        { value: '29', label: 'micro-frontends getest en uitgerold door één pipeline' },
     ],
     work: [
         {
@@ -162,7 +149,7 @@ export const nl: Cv = {
             tags: ['GitHub Actions', 'CI/CD', 'DX'],
         },
         {
-            title: 'End-to-end-suite van 6,6 naar 3,6 minuten',
+            title: 'Playwright-suite van de kernapp van 6,6 naar 3,6 minuten',
             period: '2026',
             summary:
                 'De Playwright-suite van de kernapp voor boekhouding van traag en onbetrouwbaar naar snel en voorspelbaar gebracht door de tests zelf te repareren.',
@@ -190,20 +177,6 @@ export const nl: Cv = {
             tags: ['Monorepo', 'pnpm', 'Turborepo', 'Tooling'],
         },
         {
-            title: 'Productfeatures voor het bankteam',
-            period: '2022–2026',
-            summary:
-                'Bankfeatures voor gebruikers end-to-end gebouwd in React en Java, eerst als developer en daarna als tech lead van het team.',
-            details: [
-                'Bankreconciliatie (banktransacties koppelen aan de boekhouding) herbouwd op het design system van het bedrijf.',
-                'Features toegevoegd aan de open-banking-integratie (PSD2), en Autopay onderhouden en verder ontwikkeld, de bestandsgebaseerde integratie die Noorse banken gebruiken voor betalingen en afschriften.',
-                'Legacy JSP-pagina’s vervangen door React en Java, gebouwd voor onderhoud op lange termijn.',
-                'De bank-micro-frontend waarin de nieuwe bankfeatures gebouwd worden, van nul opgezet.',
-                'Inspanning en impact zichtbaar gemaakt, zodat product kon beslissen over technische prioriteiten.',
-            ],
-            tags: ['React', 'Java', 'Product', 'Design system'],
-        },
-        {
             title: 'Deterministisch testen van bankkoppelingen',
             period: '2024–2025',
             summary:
@@ -228,15 +201,15 @@ export const nl: Cv = {
         },
     ],
     ai: {
-        intro: 'Ik gebruik Claude Code elke dag om ideeën sneller te verkennen en repetitief werk over te nemen, zodat mijn tijd naar de beslissingen gaat.',
+        intro: 'Ik gebruik Claude Code elke dag om ideeën sneller te verkennen en repetitief werk over te nemen, zodat mijn tijd naar de beslissingen gaat. Ik review elke wijziging en sta in voor het resultaat.',
         practices: [
             {
                 title: 'Eerst deterministische data',
-                body: 'De AI werkt via tools die ik bouw en die hem echte data geven, zoals testtraces en het gebruik van het design system. Wat hij voorstelt, steunt op die cijfers en wordt eraan getoetst, nooit blind vertrouwd.',
+                body: 'De AI werkt via tools die ik bouw en die hem echte data geven, zoals testtraces en het gebruik van het design system, geen gokwerk.',
             },
             {
                 title: 'Geen AI op alles',
-                body: 'Waar een script of een query het antwoord geeft, draait dat. Het doel is tooling die kostenefficiënt blijft, lang meegaat en meegroeit zonder er meer middelen tegenaan te gooien.',
+                body: 'Waar een script of een query het antwoord geeft, draait dat. Het doel is tooling die kostenefficiënt blijft en lang meegaat.',
             },
         ],
     },
@@ -247,11 +220,12 @@ export const nl: Cv = {
             title: 'Platform Engineer',
             period: '2026–nu',
             summary:
-                'Tripletex (Visma-groep) is een Noors cloudboekhoudplatform met meer dan 150.000 klanten: een Java-kernapp en React-micro-frontends van de productteams. Het platformteam is eigenaar van de frontendbasis waarop die teams bouwen, en ik trek de lat daarvan hoger.',
+                'Het platformteam is eigenaar van de frontendbasis waarop elk productteam bouwt. Ik trek de lat daarvan hoger en hou de pipeline erachter veilig en betrouwbaar.',
             details: [
                 'De frontendstandaard over de teams heen hoger leggen: één gedeelde setup voor TypeScript, linting, testen en builds',
                 'De PR- en productiepipeline veilig en betrouwbaar houden, zodat elk team met vertrouwen kan mergen en deployen',
-                'Tooling bouwen waarmee teams van legacycode af raken en dependencies up-to-date houden',
+                'Tooling bouwen waarmee teams van legacycode af raken',
+                'Dependency- en security-updates voor npm-packages en CI-actions opvolgen',
                 'Productteams ondersteunen met het design system van het bedrijf',
             ],
         },
@@ -261,10 +235,10 @@ export const nl: Cv = {
             title: 'Tech Lead, Bank',
             period: '2023–2026',
             summary:
-                'Tech lead van het bankteam, dat de bankintegraties en de bankreconciliatie beheert. Ik hielp de roadmap mee vormgeven, zodat opruimwerk en innovatie naast nieuwe productfeatures gepland werden, en hielp het team die features bouwen.',
+                'Tech lead van het bankteam, dat de bankintegraties beheert: open banking (PSD2) via ZTL en het bestandsgebaseerde Autopay, van opzet tot onboarding, toestemmingen en reconciliatie. Ik hielp de roadmap mee vormgeven, zodat opruimwerk en innovatie naast nieuwe productfeatures gepland werden, en hielp het team die features bouwen.',
             details: [
                 'De roadmap mee bepalen met product: opruimwerk, innovatie en nieuwe features naast elkaar gepland',
-                'Inspanning en impact zichtbaar maken, zodat product technisch werk kon afwegen tegen features',
+                'Features afbakenen met de productmanager en de teamlead, met de bouwtijd afgewogen tegen de waarde voor de klant',
                 'Nieuwe bankfeatures mee bouwen met het team, end-to-end in React en Java',
                 'De overstap van legacy JSP naar React en Java leiden, gebouwd voor onderhoud op lange termijn',
                 'AI in het team introduceren, met duidelijke afspraken',
@@ -284,7 +258,7 @@ export const nl: Cv = {
             title: 'Web App Developer',
             period: '2019–2022',
             summary:
-                'Een van drie frontendontwikkelaars, verantwoordelijk voor het boekhouddeel van het product, op mobiel en web, in Ionic Angular en TypeScript.',
+                'Webteam van drie frontendontwikkelaars voor de boekhoudsoftware van het bedrijf: features van de on-premise-app naar web en mobiel gebracht, in Ionic Angular en TypeScript.',
             details: [],
         },
         {
@@ -308,6 +282,7 @@ export const nl: Cv = {
                     name: 'React',
                     detail: 'Een zeer goed begrip van React en zijn best practices, waarop ik in elke review terugval.',
                 },
+                { name: 'Angular (vroeger)', detail: 'Ionic Angular en TypeScript bij Bouwsoft, voor web en mobiel.' },
                 {
                     name: 'HTML & CSS',
                     detail: 'Semantische markup, design tokens en gedeelde Stylelint-regels.',
