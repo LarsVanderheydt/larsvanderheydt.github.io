@@ -1,0 +1,16 @@
+.projects__intro {
+    max-width: 40rem;
+    font-size: 1.125rem;
+}
+
+.projects {
+    display: grid;
+    gap: 3rem;
+    margin-top: 2.5rem;
+}
+
+.projects > li {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 2rem;
+}

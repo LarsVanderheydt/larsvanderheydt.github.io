@@ -20,7 +20,8 @@ export const usePage = (): Page => {
                 flushSync(() => setPage(next));
                 const target = hash ? document.getElementById(hash.slice(1)) : null;
                 if (target) target.scrollIntoView({ behavior: 'instant' });
-                else if (next === 'cv') window.scrollTo({ top: cvScroll.current, behavior: 'instant' });
+                // A sub-page opens at its top, even when its link sat far down the page before it.
+                else window.scrollTo({ top: next === 'cv' ? cvScroll.current : 0, behavior: 'instant' });
             };
             if (document.startViewTransition && !prefersReducedMotion()) document.startViewTransition(apply);
             else apply();

@@ -1,0 +1,26 @@
+.project-page__more {
+    display: grid;
+    gap: 0.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+}
+
+.project-page__more h2 {
+    font: 600 1rem / 1.4 var(--font-sans);
+}
+
+.project-page__more ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2.5rem;
+}
+
+.project-page__more a {
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.project-page__more span {
+    color: var(--muted);
+    font-weight: 400;
+}

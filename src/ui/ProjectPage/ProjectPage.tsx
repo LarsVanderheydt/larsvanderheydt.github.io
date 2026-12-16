@@ -1,0 +1,53 @@
+import { useCv } from '../../i18n/CvContext';
+import { pagePaths } from '../../routing/page';
+import type { ProjectId } from '../../routing/page';
+import { ProjectEntry } from '../ProjectEntry/ProjectEntry';
+import '../CompanyPage/CompanyPage.css';
+import './ProjectPage.css';
+
+type Props = { id: ProjectId };
+
+// Built on the company page's intro, so both sub-pages open the same way.
+export function ProjectPage({ id }: Props) {
+    const cv = useCv();
+    const project = cv.projects.items.find((p) => p.id === id);
+    if (!project) return null;
+    const others = cv.projects.items.filter((p) => p.id !== id);
+
+    return (
+        <main id="main" className="layout__main company">
+            <section aria-labelledby="project-title" className="company__intro">
+                <a className="company__back" href="/#projects">
+                    ← {cv.company.back}
+                </a>
+                <h2 id="project-title" className="company__title">
+                    {project.name}
+                </h2>
+                <p className="project-meta">
+                    {project.kind} · {project.period}
+                </p>
+                <p className="company__lead">{project.what}</p>
+                {project.link && (
+                    <p>
+                        <a className="project-link" href={project.link.href}>
+                            {project.link.label} <span aria-hidden="true">→</span>
+                        </a>
+                    </p>
+                )}
+            </section>
+            <ProjectEntry project={project} />
+            <nav className="project-page__more" aria-labelledby="project-more-title">
+                <h2 id="project-more-title">{cv.labels.otherProjects}</h2>
+                <ul>
+                    {others.map((p) => (
+                        <li key={p.id}>
+                            <a href={pagePaths[`project:${p.id}`]}>
+                                {p.name} <span>· {p.kind}</span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </nav>
+        </main>
+    );
+}

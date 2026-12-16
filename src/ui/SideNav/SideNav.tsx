@@ -1,4 +1,5 @@
 import { useCv } from '../../i18n/CvContext';
+import type { Page } from '../../routing/page';
 import './SideNav.css';
 
 const splitOnce = (text: string, word: string): [string, string] => {
@@ -6,18 +7,23 @@ const splitOnce = (text: string, word: string): [string, string] => {
     return [text.slice(0, i), text.slice(i + word.length)];
 };
 
-// On the company page the section links point back into the CV, so the sidebar reads the same on both pages.
-type Props = { onCompanyPage?: boolean };
+// On a sub-page the section links point back into the CV, so the sidebar reads the same on every page.
+type Props = { page?: Page };
 
-export function SideNav({ onCompanyPage = false }: Props) {
+export function SideNav({ page = 'cv' }: Props) {
     const cv = useCv();
+    const onSubPage = page !== 'cv';
     const [before, after] = splitOnce(cv.intro, cv.company.linkText);
 
     return (
         <aside className="side-nav" aria-label={cv.labels.introduction}>
             <p className="side-nav__intro">
                 {before}
-                <a className="side-nav__company" href="/tripletex/" aria-current={onCompanyPage ? 'page' : undefined}>
+                <a
+                    className="side-nav__company"
+                    href="/tripletex/"
+                    aria-current={page === 'company' ? 'page' : undefined}
+                >
                     {cv.company.linkText}
                 </a>
                 {after}
@@ -26,7 +32,7 @@ export function SideNav({ onCompanyPage = false }: Props) {
                 <ul className="side-nav__links">
                     {Object.entries(cv.sections).map(([id, s]) => (
                         <li key={id}>
-                            <a href={`${onCompanyPage ? '/' : ''}#${id}`}>{s.nav}</a>
+                            <a href={`${onSubPage ? '/' : ''}#${id}`}>{s.nav}</a>
                         </li>
                     ))}
                 </ul>

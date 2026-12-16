@@ -1,0 +1,49 @@
+.screenshot {
+    margin: 0;
+}
+
+.screenshot__frame {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--line) 60%, var(--bg));
+}
+
+.screenshot__image {
+    display: block;
+    padding: 0;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px var(--line);
+}
+
+.screenshot__label {
+    max-width: 30ch;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    text-align: center;
+}
+
+.screenshot figcaption {
+    max-width: 44rem;
+    margin-top: 0.625rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.screenshot--small .screenshot__frame {
+    padding: 1rem;
+}
+
+.screenshot--small .screenshot__label {
+    font-size: 0.8125rem;
+}
+
+@media (max-width: 56rem) {
+    .screenshot__frame {
+        padding: 1rem;
+    }
+}
