@@ -247,12 +247,12 @@ export const nl: Cv = {
             title: 'Platform Engineer',
             period: '2026–nu',
             summary:
-                'Tripletex (Visma-groep) is een Noors cloudboekhoudplatform met meer dan 150.000 klanten: een Java-kernapp, met nieuwere delen van het product gebouwd als React-micro-frontends van de productteams. Een platformteam met gedeeld eigenaarschap over de basis van de frontend: de frontend van de kernapp en een monorepo die intussen gegroeid is tot 29 micro-frontends en 15 gedeelde packages.',
+                'Tripletex (Visma-groep) is een Noors cloudboekhoudplatform met meer dan 150.000 klanten: een Java-kernapp en React-micro-frontends van de productteams. Het platformteam is eigenaar van de frontendbasis waarop die teams bouwen, en ik trek de lat daarvan hoger.',
             details: [
-                'Verplichte checks en een merge queue op elke PR: typecheck, lint, unit-, browser- en end-to-end-tests',
-                'End-to-end-suite van de kernapp van 6,6 naar 3,6 minuten; overgeslagen tests van 36 naar 9',
-                'Dependency- en security-updates; elke externe CI-action vastgepind op een commit',
-                'Productteams ondersteund met het design system van het bedrijf',
+                'De frontendstandaard over de teams heen hoger leggen: één gedeelde setup voor TypeScript, linting, testen en builds',
+                'De PR- en productiepipeline veilig en betrouwbaar houden, zodat elk team met vertrouwen kan mergen en deployen',
+                'Tooling bouwen waarmee teams van legacycode af raken en dependencies up-to-date houden',
+                'Productteams ondersteunen met het design system van het bedrijf',
             ],
         },
         {
@@ -261,14 +261,13 @@ export const nl: Cv = {
             title: 'Tech Lead, Bank',
             period: '2023–2026',
             summary:
-                'Tech lead van het bankteam, met productfeatures die we end-to-end opleverden in React en Java. Leidde de overstap van legacy JSP naar React en Java, gebouwd voor onderhoud op lange termijn.',
+                'Tech lead van het bankteam, dat de bankintegraties en de bankreconciliatie beheert. Ik hielp de roadmap mee vormgeven, zodat opruimwerk en innovatie naast nieuwe productfeatures gepland werden, en bouwde die features zelf mee.',
             details: [
-                'Features toegevoegd aan de open-banking-integratie (PSD2)',
-                'Autopay onderhouden en uitgebreid: de bestandsgebaseerde integratie die Noorse banken gebruiken voor betalingen en afschriften',
-                'Bankreconciliatie herbouwd op het design system van het bedrijf',
-                'Bank-micro-frontend van nul opgezet, van build tot foutafhandeling',
-                'Inspanning en impact zichtbaar gemaakt, zodat product technische prioriteiten kon bepalen',
-                'AI in het team geïntroduceerd, met duidelijke afspraken',
+                'De roadmap mee bepalen met product: opruimwerk, innovatie en nieuwe features naast elkaar gepland',
+                'Inspanning en impact zichtbaar maken, zodat product technisch werk kon afwegen tegen features',
+                'Nieuwe bankfeatures end-to-end bouwen in React en Java',
+                'De overstap van legacy JSP naar React en Java leiden, gebouwd voor onderhoud op lange termijn',
+                'AI in het team introduceren, met duidelijke afspraken',
             ],
         },
         {
@@ -276,8 +275,7 @@ export const nl: Cv = {
             location: 'Oslo, Noorwegen',
             title: 'Developer, Bank',
             period: '2022–2023',
-            summary:
-                'Productfeatures voor het bankteam in React en Java, legacy JSP vervangen door onderhoudbare, geteste code.',
+            summary: 'Nieuwe bankfeatures gebouwd in React en Java voor het bankteam.',
             details: [],
         },
         {
@@ -285,7 +283,8 @@ export const nl: Cv = {
             location: 'Meetkerke, België',
             title: 'Web App Developer',
             period: '2019–2022',
-            summary: 'Productfeatures en onderhoud in een Ionic Angular-app.',
+            summary:
+                'Een van drie frontendontwikkelaars, verantwoordelijk voor het boekhouddeel van het product, op mobiel en web, in Ionic Angular en TypeScript.',
             details: [],
         },
         {

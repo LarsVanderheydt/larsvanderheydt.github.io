@@ -244,12 +244,12 @@ export const en: Cv = {
             title: 'Platform Engineer',
             period: '2026–now',
             summary:
-                'Tripletex (Visma group) is a Norwegian cloud accounting platform used by 150,000+ businesses: a Java core app, with newer parts of the product built as React micro-frontends owned by product teams. A platform team with shared ownership of the frontend baseline: the core app’s frontend and a monorepo that has since grown to 29 micro-frontends and 15 shared packages.',
+                'Tripletex (Visma group) is a Norwegian cloud accounting platform used by 150,000+ businesses: a Java core app and React micro-frontends owned by product teams. The platform team owns the frontend baseline those teams build on, and I raise its standard.',
             details: [
-                'Required checks and a merge queue on every PR: type-check, lint, unit, browser and end-to-end tests',
-                'Core app’s end-to-end suite 6.6 → 3.6 minutes; skipped tests 36 → 9',
-                'Dependency and security updates; every third-party CI action pinned to a commit',
-                'Product teams supported on the company’s design system',
+                'Raise the frontend standard across teams: one shared setup for TypeScript, linting, testing and builds',
+                'Keep the PR and production pipeline secure and reliable, so every team can merge and deploy with confidence',
+                'Build the tooling that helps teams move off legacy code and keep dependencies current',
+                'Support product teams on the company’s design system',
             ],
         },
         {
@@ -258,14 +258,13 @@ export const en: Cv = {
             title: 'Tech Lead, Bank',
             period: '2023–2026',
             summary:
-                'The bank team’s tech lead, shipping product features end to end in React and Java. Led the move from legacy JSP to React and Java, built for long-term maintenance.',
+                'Tech lead of the bank team, which owns the bank integrations and bank reconciliation. I helped shape the roadmap so cleanup and innovation were planned next to new product features, and built those features myself.',
             details: [
-                'Features added to the open-banking (PSD2) bank integration',
-                'Autopay maintained and extended: the file-based integration Norwegian banks use for payments and statements',
-                'Bank reconciliation rebuilt on the company’s design system',
-                'Banking micro-frontend set up from scratch, from build to error handling',
-                'Effort and impact made explicit, so product could set tech priorities',
-                'AI introduced in the team, with guardrails',
+                'Help define the roadmap with product: cleanup, innovation and new features planned side by side',
+                'Make effort and impact explicit, so product could weigh technical work against features',
+                'Implement new bank features end to end in React and Java',
+                'Lead the move from legacy JSP to React and Java, built for long-term maintenance',
+                'Introduce AI in the team, with guardrails',
             ],
         },
         {
@@ -273,8 +272,7 @@ export const en: Cv = {
             location: 'Oslo, Norway',
             title: 'Developer, Bank',
             period: '2022–2023',
-            summary:
-                'Product features for the bank team in React and Java, replacing legacy JSP with maintainable, tested code.',
+            summary: 'Implemented new banking features in React and Java for the bank team.',
             details: [],
         },
         {
@@ -282,7 +280,8 @@ export const en: Cv = {
             location: 'Meetkerke, Belgium',
             title: 'Web App Developer',
             period: '2019–2022',
-            summary: 'Product features and maintenance in an Ionic Angular app.',
+            summary:
+                'One of three frontend developers responsible for the accounting part of the product, on mobile and web, in Ionic Angular and TypeScript.',
             details: [],
         },
         {
