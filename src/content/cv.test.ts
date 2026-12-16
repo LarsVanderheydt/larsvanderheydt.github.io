@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { cvs } from './cv';
+import { projectIds } from '../routing/page';
+import { cvs, unfilledPrompts } from './cv';
 import type { Cv } from './cv';
 
 const period = /^\d{4}(–(\d{4}|now|nu))?$/;
@@ -29,18 +30,33 @@ describe.each(languages)('cv content (%s)', (_, cv) => {
     });
 
     it('writes every period as "YYYY", "YYYY–YYYY" or "YYYY–now"', () => {
-        const periods = [...cv.work, ...cv.roles, ...cv.education].map((item) => item.period);
+        const periods = [...cv.work, ...cv.roles, ...cv.education, ...cv.projects.items].map((item) => item.period);
         expect(periods.filter((p) => !period.test(p))).toEqual([]);
     });
 
     it('links only to https or mailto', () => {
-        expect([...cv.links, ...cv.company.sources].filter((l) => !l.href.startsWith('https://'))).toEqual([]);
+        const projectLinks = cv.projects.items.flatMap((p) => (p.link ? [p.link] : []));
+        expect(
+            [...cv.links, ...cv.company.sources, ...projectLinks].filter((l) => !l.href.startsWith('https://')),
+        ).toEqual([]);
         expect(cv.pdf.siteUrl).toMatch(/^https:\/\//);
         expect(cv.email).toMatch(/^[^@\s]+@[^@\s]+\.[a-z]+$/);
     });
 
     it('links the company page from a word that is in the intro', () => {
         expect(cv.intro).toContain(cv.company.linkText);
+    });
+
+    it('lists every project page, in display order', () => {
+        expect(cv.projects.items.map((p) => p.id)).toEqual([...projectIds]);
+    });
+
+    it('gives every project 2 to 4 points on how it works', () => {
+        expect(cv.projects.items.filter((p) => p.how.length < 2 || p.how.length > 4)).toEqual([]);
+    });
+
+    it('gives every project either a public link or a note on why there is none', () => {
+        expect(cv.projects.items.filter((p) => (p.link === undefined) === (p.note === undefined))).toEqual([]);
     });
 
     it('uses no em dashes', () => {
@@ -67,6 +83,18 @@ const shape = (cv: Cv): unknown => ({
     ],
     strengths: cv.strengths.map((s) => s.how.length),
     practices: cv.ai.practices.length,
+    projects: cv.projects.items.map((p) => [
+        p.id,
+        p.name,
+        p.period,
+        p.how.length,
+        p.fact.value,
+        p.tags.length,
+        p.screenshot.src,
+        p.screenshot.caption !== undefined,
+        p.link?.href,
+        p.note !== undefined,
+    ]),
     skills: cv.skills.map((s) => [s.items.length, s.pdfLine !== '']),
     education: cv.education.length,
     languages: cv.languages.length,
@@ -79,6 +107,7 @@ const shape = (cv: Cv): unknown => ({
         coreSkills: cv.pdf.coreSkills.length,
         employer: cv.pdf.employer.company,
         siteUrl: cv.pdf.siteUrl,
+        projects: Object.values(cv.pdf.projects).map((v) => v !== ''),
     },
 });
 
@@ -86,5 +115,28 @@ const shape = (cv: Cv): unknown => ({
 describe('translations', () => {
     it('keeps Dutch in step with English', () => {
         expect(shape(cvs.nl)).toEqual(shape(cvs.en));
+    });
+});
+
+describe('unfilledPrompts', () => {
+    it('finds every bracketed writing prompt, however deep it sits', () => {
+        const cv = {
+            intro: 'Tools I built. [Intro: why you build tools.]',
+            items: [{ why: '[Why: the problem.]', fact: { label: '[Fact: one number]', value: '[n]' } }],
+            caption: ['[Caption: one line.]'],
+        };
+        expect(unfilledPrompts(cv)).toEqual([
+            'Tools I built. [Intro: why you build tools.]',
+            '[Why: the problem.]',
+            '[Fact: one number]',
+            '[Caption: one line.]',
+        ]);
+    });
+
+    it('lets written copy and other brackets through', () => {
+        expect(unfilledPrompts({ why: 'I wanted rules an editor can check.', value: '[n]', note: '[Draft]' })).toEqual(
+            [],
+        );
+        expect(unfilledPrompts({ why: 'Why: a reason', count: 18, link: undefined })).toEqual([]);
     });
 });

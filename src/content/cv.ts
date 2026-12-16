@@ -1,6 +1,10 @@
 import type { Lang } from '../i18n/lang';
+import type { ProjectId } from '../routing/page';
 import { en } from './en';
 import { nl } from './nl';
+
+// Bracketed writing prompts in the copy that still wait for Lars's own words.
+const promptPattern = /\[(Why|Intro|Caption|Fact):/;
 
 export type Work = {
     title: string;
@@ -36,6 +40,25 @@ export type CompanyPage = {
     sources: { label: string; href: string }[];
 };
 
+// No src renders a labelled placeholder frame in its place.
+export type ScreenshotContent = { src?: string; alt: string; placeholder: string; caption?: string };
+
+export type Project = {
+    id: ProjectId;
+    name: string;
+    kind: string;
+    period: string;
+    what: string;
+    why: string;
+    how: { title: string; body: string }[];
+    fact: Stat;
+    tags: string[];
+    screenshot: ScreenshotContent;
+    // A public link, or a note on why there is none.
+    link?: { label: string; href: string };
+    note?: string;
+};
+
 export type Role = {
     company: string;
     location: string;
@@ -55,9 +78,11 @@ export type CvPdf = {
     // The PDF names the current employer once, above its roles, with this context.
     employer: { company: string; group: string; note: string };
     siteUrl: string;
+    // The PDF prints the line followed by a link to the site's Projects section.
+    projects: { label: string; line: string };
 };
 
-export type SectionId = 'experience' | 'work' | 'strengths' | 'skills' | 'ai' | 'personal';
+export type SectionId = 'experience' | 'work' | 'projects' | 'strengths' | 'skills' | 'ai' | 'personal';
 
 export type Cv = {
     languageName: string;
@@ -74,6 +99,12 @@ export type Cv = {
         // Written in the other language, since it points at the PDF in that language.
         otherLanguageCv: string;
         contact: string;
+        projectWhy: string;
+        projectHow: string;
+        builtWith: string;
+        // Followed by the project's name.
+        readMore: string;
+        otherProjects: string;
     };
     // The side nav lists sections in key order, so keep the keys in page order.
     sections: Record<SectionId, { nav: string; title: string }>;
@@ -89,6 +120,7 @@ export type Cv = {
     strengths: Strength[];
     workStats: Stat[];
     work: Work[];
+    projects: { intro: string; items: Project[] };
     ai: { intro: string; practices: { title: string; body: string }[] };
     roles: Role[];
     // pdfLine is the group's one-line summary on the PDF.
@@ -101,3 +133,13 @@ export type Cv = {
 };
 
 export const cvs: Record<Lang, Cv> = { en, nl };
+
+const stringsIn = (value: unknown): string[] => {
+    if (typeof value === 'string') return [value];
+    if (Array.isArray(value)) return value.flatMap(stringsIn);
+    if (typeof value === 'object' && value !== null) return Object.values(value).flatMap(stringsIn);
+    return [];
+};
+
+/** Every string in {@link Cv} copy that still holds a writing prompt; pdf/render.js refuses to render while any do. */
+export const unfilledPrompts = (cv: unknown): string[] => stringsIn(cv).filter((s) => promptPattern.test(s));

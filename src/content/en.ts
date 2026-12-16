@@ -14,10 +14,16 @@ export const en: Cv = {
         downloadCv: 'Download CV (PDF)',
         otherLanguageCv: 'Nederlandstalig cv (PDF)',
         contact: 'Contact',
+        projectWhy: 'Why I built it',
+        projectHow: 'How it works',
+        builtWith: 'Built with',
+        readMore: 'Read more about',
+        otherProjects: 'Other projects',
     },
     sections: {
         experience: { nav: 'Experience', title: 'Experience' },
         work: { nav: 'Work', title: 'Selected work' },
+        projects: { nav: 'Projects', title: 'Projects' },
         strengths: { nav: 'Strengths', title: 'What I am good at' },
         skills: { nav: 'Skills', title: 'Skills' },
         ai: { nav: 'AI', title: 'How I work with AI' },
@@ -228,6 +234,118 @@ export const en: Cv = {
             },
         },
     ],
+    projects: {
+        intro: 'Three tools I built and use myself: a design system, and two trackers that show how a design system and UI text are used across a large codebase. [Intro: one sentence on why you build your own tools, in your words.]',
+        items: [
+            {
+                id: 'crew-ui',
+                name: '@crew/ui',
+                kind: 'Design system',
+                period: '2026',
+                what: 'A React component library with its own Storybook, tests and a rules page for every component, released as a versioned package.',
+                why: '[Why: the problem you saw. What did you want from a component library that you could not try at work? What does an AI assistant need from a design system that a person gets by asking a colleague?]',
+                how: [
+                    {
+                        title: 'One rules page per component',
+                        body: 'Each page says when to use the component, when not to, and how to label it. The rules ship with every release, so an app reads the rules for the version it installed.',
+                    },
+                    {
+                        title: 'Rules a linter enforces',
+                        body: 'Most rules come with an ESLint or Stylelint check, so breaking one shows up in the editor instead of in review.',
+                    },
+                    {
+                        title: 'Stories that test themselves',
+                        body: 'Every state is a Storybook story with an interaction test that runs in a real browser, so a broken state fails the build.',
+                    },
+                    {
+                        title: 'Contrast measured, not guessed',
+                        body: 'Each docs page lists the contrast of the component’s text on its fill in every theme, computed from the theme tokens.',
+                    },
+                ],
+                fact: { value: '18', label: 'components, each with stories, tests and a rules page' },
+                tags: [
+                    'React',
+                    'TypeScript',
+                    'Storybook',
+                    'Vitest',
+                    'ESLint and Stylelint plugins',
+                    'CSS custom properties',
+                ],
+                screenshot: {
+                    alt: 'One @crew/ui component’s rules page in Storybook',
+                    placeholder: 'Screenshot: @crew/ui in Storybook, one component’s rules page',
+                    caption: '[Caption: what the screenshot shows, one line.]',
+                },
+                link: {
+                    label: 'Browse the components in Storybook',
+                    href: 'https://larsvanderheydt.github.io/storybook/',
+                },
+            },
+            {
+                id: 'ds-pulse',
+                name: 'ds-pulse',
+                kind: 'Design-system analytics',
+                period: '2026',
+                what: 'Measures how a design system is adopted across a company’s git history, commit by commit, so you can see where adoption grows, stalls or gets worked around.',
+                why: '[Why: the question nobody could answer. Who asked how the design system is used, and what did they decide on a guess before? Why the whole git history and not one snapshot?]',
+                how: [
+                    {
+                        title: 'Built from git history',
+                        body: 'It walks the main branch commit by commit and records every use of a design-system component: its props, file, app and pull request. Renamed files keep their history.',
+                    },
+                    {
+                        title: 'Four signals',
+                        body: 'Adoption ratio against home-made components, version drift behind the latest release, use of deprecated parts, and hack signals such as style overrides and local copies.',
+                    },
+                    {
+                        title: 'Deterministic numbers',
+                        body: 'Every number is a query on stored data. No AI model computes or scores anything, so the same history always gives the same answer.',
+                    },
+                    {
+                        title: 'One store, many ways in',
+                        body: 'A web console, a JSON API, SQL and an MCP server read the same data, so an editor or an AI assistant can ask it questions too. Another company or design system is one config file.',
+                    },
+                ],
+                fact: {
+                    value: '[n]',
+                    label: '[Fact: one number on demo data, for example the commits one scan walks through, or how many questions the MCP server answers]',
+                },
+                tags: ['TypeScript', 'Bun', 'Postgres', 'MCP', 'Git'],
+                screenshot: {
+                    alt: 'The ds-pulse adoption view, with demo data',
+                    placeholder: 'Screenshot: ds-pulse adoption view, demo data',
+                    caption: '[Caption: what the screenshot shows, one line.]',
+                },
+                note: 'The code is private; the screenshot shows demo data.',
+            },
+            {
+                id: 'text-pulse',
+                name: 'text-pulse',
+                kind: 'UI text analytics',
+                period: '2026',
+                what: 'The sibling of ds-pulse for UI text: shows where each text key is used, imported or built, and which keys nothing uses any more.',
+                why: '[Why: what made unused text keys worth a tool. What happens today when someone wants to delete a key? Why a sibling of ds-pulse and not part of it?]',
+                how: [
+                    {
+                        title: 'Reads code like a compiler',
+                        body: 'It parses TypeScript, Java and JSP, and follows a key built from parts through its types, so a key made from a known set of values still counts as used.',
+                    },
+                    {
+                        title: 'A verdict with its confidence',
+                        body: 'Each key is used, built from parts, stored in a database column, or unused. Every project also gets a count of the places no tool can read, so an unused verdict says how far to trust it.',
+                    },
+                ],
+                fact: { value: '[n]', label: '[Fact: one number on demo data]' },
+                tags: ['TypeScript', 'Bun', 'Postgres', 'TypeScript compiler API', 'tree-sitter'],
+                screenshot: {
+                    alt: 'The text-pulse key usage view, with demo data',
+                    placeholder: 'Screenshot: text-pulse key usage view, demo data',
+                    caption: '[Caption: what the screenshot shows, one line.]',
+                },
+                note: 'The code is private; the screenshot shows demo data.',
+            },
+        ],
+    },
     ai: {
         intro: 'I use Claude Code every day to explore ideas faster and take on repetitive work, so my time goes to the decisions. I review every change and own the result.',
         practices: [
@@ -405,5 +523,9 @@ export const en: Cv = {
             note: 'Cloud accounting for 150,000+ businesses: a Java core app, with 29 React micro-frontends in a separate frontend monorepo.',
         },
         siteUrl: 'https://larsvanderheydt.github.io/',
+        projects: {
+            label: 'Projects',
+            line: 'A design system (@crew/ui), a design-system adoption tracker (ds-pulse) and a UI text usage tracker (text-pulse). More on',
+        },
     },
 };

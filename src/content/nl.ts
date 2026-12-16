@@ -14,10 +14,16 @@ export const nl: Cv = {
         downloadCv: 'Cv downloaden (pdf)',
         otherLanguageCv: 'English CV (PDF)',
         contact: 'Contact',
+        projectWhy: 'Waarom ik het bouwde',
+        projectHow: 'Hoe het werkt',
+        builtWith: 'Gebouwd met',
+        readMore: 'Meer over',
+        otherProjects: 'Andere projecten',
     },
     sections: {
         experience: { nav: 'Werkervaring', title: 'Werkervaring' },
         work: { nav: 'Realisaties', title: 'Realisaties' },
+        projects: { nav: 'Projecten', title: 'Projecten' },
         strengths: { nav: 'Sterktes', title: 'Waar ik goed in ben' },
         skills: { nav: 'Vaardigheden', title: 'Vaardigheden' },
         ai: { nav: 'AI', title: 'Hoe ik met AI werk' },
@@ -230,6 +236,118 @@ export const nl: Cv = {
             },
         },
     ],
+    projects: {
+        intro: 'Drie tools die ik zelf bouwde en gebruik: een design system, en twee trackers die tonen hoe een design system en UI-teksten gebruikt worden in een grote codebase. [Intro: one sentence on why you build your own tools, in your words.]',
+        items: [
+            {
+                id: 'crew-ui',
+                name: '@crew/ui',
+                kind: 'Design system',
+                period: '2026',
+                what: 'Een React-componentenbibliotheek met een eigen Storybook, tests en een regelpagina voor elke component, uitgebracht als package met een versienummer.',
+                why: '[Why: the problem you saw. What did you want from a component library that you could not try at work? What does an AI assistant need from a design system that a person gets by asking a colleague?]',
+                how: [
+                    {
+                        title: 'Eén regelpagina per component',
+                        body: 'Elke pagina zegt wanneer je de component gebruikt, wanneer niet, en welk label hij krijgt. De regels zitten in elke release, dus een app leest de regels van de versie die ze installeerde.',
+                    },
+                    {
+                        title: 'Regels die een linter afdwingt',
+                        body: 'De meeste regels hebben een ESLint- of Stylelint-check, zodat een overtreding al in de editor opvalt en niet pas in de review.',
+                    },
+                    {
+                        title: 'Stories die zichzelf testen',
+                        body: 'Elke toestand is een Storybook-story met een interactietest die in een echte browser draait, zodat een kapotte toestand de build doet falen.',
+                    },
+                    {
+                        title: 'Contrast gemeten, niet geschat',
+                        body: 'Elke docspagina toont het contrast van de tekst van de component op zijn achtergrond, in elk thema, berekend uit de thematokens.',
+                    },
+                ],
+                fact: { value: '18', label: 'componenten, elk met stories, tests en een regelpagina' },
+                tags: [
+                    'React',
+                    'TypeScript',
+                    'Storybook',
+                    'Vitest',
+                    'ESLint- en Stylelint-plugins',
+                    'CSS custom properties',
+                ],
+                screenshot: {
+                    alt: 'De regelpagina van een @crew/ui-component in Storybook',
+                    placeholder: 'Screenshot: @crew/ui in Storybook, de regelpagina van één component',
+                    caption: '[Caption: what the screenshot shows, one line.]',
+                },
+                link: {
+                    label: 'Blader door de componenten in Storybook',
+                    href: 'https://larsvanderheydt.github.io/storybook/',
+                },
+            },
+            {
+                id: 'ds-pulse',
+                name: 'ds-pulse',
+                kind: 'Analyse van design systems',
+                period: '2026',
+                what: 'Meet hoe een design system ingang vindt doorheen de git-geschiedenis van een bedrijf, commit per commit, zodat je ziet waar het gebruik groeit, stilvalt of omzeild wordt.',
+                why: '[Why: the question nobody could answer. Who asked how the design system is used, and what did they decide on a guess before? Why the whole git history and not one snapshot?]',
+                how: [
+                    {
+                        title: 'Gebouwd uit de git-geschiedenis',
+                        body: 'Het overloopt de main branch commit per commit en noteert elk gebruik van een design-system-component: de props, het bestand, de app en de pull request. Hernoemde bestanden houden hun geschiedenis.',
+                    },
+                    {
+                        title: 'Vier signalen',
+                        body: 'De adoptiegraad tegenover zelfgemaakte componenten, de achterstand op de laatste release, het gebruik van verouderde onderdelen, en hacksignalen zoals overschreven stijlen en lokale kopieën.',
+                    },
+                    {
+                        title: 'Deterministische cijfers',
+                        body: 'Elk cijfer is een query op opgeslagen data. Geen enkel AI-model berekent of scoort iets, dus dezelfde geschiedenis geeft altijd hetzelfde antwoord.',
+                    },
+                    {
+                        title: 'Eén databank, veel ingangen',
+                        body: 'Een webconsole, een JSON-API, SQL en een MCP-server lezen dezelfde data, zodat ook een editor of een AI-assistent er vragen aan kan stellen. Een ander bedrijf of design system vraagt één configuratiebestand.',
+                    },
+                ],
+                fact: {
+                    value: '[n]',
+                    label: '[Fact: one number on demo data, for example the commits one scan walks through, or how many questions the MCP server answers]',
+                },
+                tags: ['TypeScript', 'Bun', 'Postgres', 'MCP', 'Git'],
+                screenshot: {
+                    alt: 'De adoptieweergave van ds-pulse, met demodata',
+                    placeholder: 'Screenshot: adoptieweergave van ds-pulse, demodata',
+                    caption: '[Caption: what the screenshot shows, one line.]',
+                },
+                note: 'De code is privé; de screenshot toont demodata.',
+            },
+            {
+                id: 'text-pulse',
+                name: 'text-pulse',
+                kind: 'Analyse van UI-teksten',
+                period: '2026',
+                what: 'De tegenhanger van ds-pulse voor UI-teksten: toont waar elke tekstsleutel gebruikt, geïmporteerd of samengesteld wordt, en welke sleutels nergens meer gebruikt worden.',
+                why: '[Why: what made unused text keys worth a tool. What happens today when someone wants to delete a key? Why a sibling of ds-pulse and not part of it?]',
+                how: [
+                    {
+                        title: 'Leest code zoals een compiler',
+                        body: 'Het parset TypeScript, Java en JSP, en volgt een sleutel die uit stukken wordt samengesteld via zijn types, zodat een sleutel uit een gekende reeks waarden toch als gebruikt telt.',
+                    },
+                    {
+                        title: 'Een oordeel met zijn betrouwbaarheid',
+                        body: 'Elke sleutel is gebruikt, samengesteld, opgeslagen in een databankkolom of ongebruikt. Elk project krijgt ook een telling van de plaatsen die geen enkele tool kan lezen, zodat het oordeel ongebruikt zegt hoeveel je erop kunt bouwen.',
+                    },
+                ],
+                fact: { value: '[n]', label: '[Fact: one number on demo data]' },
+                tags: ['TypeScript', 'Bun', 'Postgres', 'TypeScript-compiler-API', 'tree-sitter'],
+                screenshot: {
+                    alt: 'Het sleutelgebruik in text-pulse, met demodata',
+                    placeholder: 'Screenshot: sleutelgebruik in text-pulse, demodata',
+                    caption: '[Caption: what the screenshot shows, one line.]',
+                },
+                note: 'De code is privé; de screenshot toont demodata.',
+            },
+        ],
+    },
     ai: {
         intro: 'Ik gebruik Claude Code elke dag om ideeën sneller te verkennen en repetitief werk over te nemen, zodat mijn tijd naar de beslissingen gaat. Ik review elke wijziging en sta in voor het resultaat.',
         practices: [
@@ -420,5 +538,9 @@ export const nl: Cv = {
             note: 'Online boekhouding voor meer dan 150.000 bedrijven: een Java-kernapp, met 29 React-micro-frontends in een aparte frontend-monorepo.',
         },
         siteUrl: 'https://larsvanderheydt.github.io/',
+        projects: {
+            label: 'Projecten',
+            line: 'Een design system (@crew/ui), een tracker voor de adoptie van een design system (ds-pulse) en een tracker voor het gebruik van UI-teksten (text-pulse). Meer op',
+        },
     },
 };

@@ -4,6 +4,8 @@ import { playwright } from '@vitest/browser-playwright';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
+import { projectIds } from './src/routing/page';
+
 export default defineConfig({
     plugins: [react()],
     build: {
@@ -13,6 +15,7 @@ export default defineConfig({
             input: {
                 main: 'index.html',
                 tripletex: 'tripletex/index.html',
+                ...Object.fromEntries(projectIds.map((id) => [`project-${id}`, `projects/${id}/index.html`])),
             },
         },
     },

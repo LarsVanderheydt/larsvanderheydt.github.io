@@ -36,6 +36,14 @@ describe('renderCvHtml', () => {
         expect(en).not.toContain('Teaching and hiring');
     });
 
+    it('ends the skills with one projects row that links to the site section, without screenshots', () => {
+        expect(en).toContain(
+            '<dt>Projects</dt><dd>A design system (@crew/ui), a design-system adoption tracker (ds-pulse) and a UI text usage tracker (text-pulse). More on <a href="https://larsvanderheydt.github.io/#projects">larsvanderheydt.github.io/#projects</a></dd></dl>',
+        );
+        expect(nl).toContain('<dt>Projecten</dt><dd>Een design system (@crew/ui)');
+        expect(en).not.toContain('<img');
+    });
+
     it('names each employer once, the current one with its group', () => {
         expect(en.match(/<h3 class="company">Tripletex /g)).toHaveLength(1);
         expect(en).toContain('Tripletex <span>· Oslo, Norway · part of the Visma group</span>');

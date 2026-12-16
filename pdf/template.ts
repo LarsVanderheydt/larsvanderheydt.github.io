@@ -112,7 +112,11 @@ export const renderCvHtml = (cv: Cv, lang: Lang, fonts: PdfFonts): string => {
               ]
             : [],
     );
-    const skills = cv.skills.map((s) => `<dt>${escapeHtml(s.group)}</dt><dd>${escapeHtml(s.pdfLine)}</dd>`);
+    const projectsUrl = `${pdf.siteUrl}#projects`;
+    const skills = [
+        ...cv.skills.map((s) => `<dt>${escapeHtml(s.group)}</dt><dd>${escapeHtml(s.pdfLine)}</dd>`),
+        `<dt>${escapeHtml(pdf.projects.label)}</dt><dd>${escapeHtml(pdf.projects.line)} ${link(projectsUrl, shortUrl(projectsUrl))}</dd>`,
+    ];
     const education = cv.education.map(
         (e) =>
             `<dt>${escapeHtml(e.period)}</dt><dd>${escapeHtml(e.school ? `${e.degree}, ${e.school}` : e.degree)}</dd>`,
