@@ -258,11 +258,11 @@ export const en: Cv = {
             title: 'Tech Lead, Bank',
             period: '2023–2026',
             summary:
-                'Tech lead of the bank team, which owns the bank integrations and bank reconciliation. I helped shape the roadmap so cleanup and innovation were planned next to new product features, and built those features myself.',
+                'Tech lead of the bank team, which owns the bank integrations and bank reconciliation. I helped shape the roadmap so cleanup and innovation were planned next to new product features, and helped the team build them.',
             details: [
                 'Help define the roadmap with product: cleanup, innovation and new features planned side by side',
                 'Make effort and impact explicit, so product could weigh technical work against features',
-                'Implement new bank features end to end in React and Java',
+                'Build new bank features with the team, end to end in React and Java',
                 'Lead the move from legacy JSP to React and Java, built for long-term maintenance',
                 'Introduce AI in the team, with guardrails',
             ],

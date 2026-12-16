@@ -261,11 +261,11 @@ export const nl: Cv = {
             title: 'Tech Lead, Bank',
             period: '2023–2026',
             summary:
-                'Tech lead van het bankteam, dat de bankintegraties en de bankreconciliatie beheert. Ik hielp de roadmap mee vormgeven, zodat opruimwerk en innovatie naast nieuwe productfeatures gepland werden, en bouwde die features zelf mee.',
+                'Tech lead van het bankteam, dat de bankintegraties en de bankreconciliatie beheert. Ik hielp de roadmap mee vormgeven, zodat opruimwerk en innovatie naast nieuwe productfeatures gepland werden, en hielp het team die features bouwen.',
             details: [
                 'De roadmap mee bepalen met product: opruimwerk, innovatie en nieuwe features naast elkaar gepland',
                 'Inspanning en impact zichtbaar maken, zodat product technisch werk kon afwegen tegen features',
-                'Nieuwe bankfeatures end-to-end bouwen in React en Java',
+                'Nieuwe bankfeatures mee bouwen met het team, end-to-end in React en Java',
                 'De overstap van legacy JSP naar React en Java leiden, gebouwd voor onderhoud op lange termijn',
                 'AI in het team introduceren, met duidelijke afspraken',
             ],
