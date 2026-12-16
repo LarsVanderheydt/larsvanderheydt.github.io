@@ -31,16 +31,18 @@
 
 .side-nav__links a {
     display: block;
-    margin-left: -1px;
     padding: 0.25rem 1rem;
-    border-left: 1px solid transparent;
     color: var(--muted);
     text-decoration: none;
 }
 
-.side-nav__links a:hover {
-    border-color: var(--accent);
+.side-nav__links a:hover,
+.side-nav__links a[aria-current] {
     color: var(--text);
+}
+
+.side-nav__links a[aria-current] {
+    font-weight: 500;
 }
 
 @media (max-width: 56rem) {

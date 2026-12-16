@@ -1,4 +1,3 @@
-import '@fontsource-variable/fraunces/opsz.css';
 import '@fontsource-variable/inter';
 import type { Preview } from '@storybook/react-vite';
 

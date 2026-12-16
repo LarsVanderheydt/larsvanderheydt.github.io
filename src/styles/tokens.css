@@ -1,6 +1,5 @@
 :root {
     --font-sans: 'Inter Variable', system-ui, sans-serif;
-    --font-serif: 'Fraunces Variable', Georgia, serif;
     --radius: 0.875rem;
     --page: min(100% - 2.5rem, 72rem);
 }
@@ -19,12 +18,12 @@
 
 :root[data-theme='light'] {
     color-scheme: light;
-    --bg: #faf7f1;
+    --bg: #f7f8fa;
     --surface: #fff;
-    --line: #e2dccf;
-    --text: #1d1c1a;
-    --muted: #5c5850;
+    --line: #e1e5ec;
+    --text: #12161f;
+    --muted: #545b68;
     --accent: #2f45b5;
     --tag: rgb(47 69 181 / 8%);
-    --hero-fallback: radial-gradient(80% 60% at 50% 0%, #dfe7f5, #faf7f1);
+    --hero-fallback: linear-gradient(#eef2f9, #f7f8fa);
 }

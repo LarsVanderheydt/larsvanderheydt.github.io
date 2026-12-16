@@ -13,7 +13,7 @@
 
 .ai__practices li {
     padding-top: 1rem;
-    border-top: 2px solid var(--accent);
+    border-top: 1px solid var(--line);
     counter-increment: practice;
 }
 
