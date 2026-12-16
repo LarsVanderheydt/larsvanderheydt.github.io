@@ -10,7 +10,7 @@ pnpm dev              # http://localhost:5173
 pnpm check            # typescript, lint, format, unit + Storybook tests — what CI runs
 pnpm format           # fix formatting
 pnpm storybook        # component workbench on :6006
-pnpm pdf              # render pdf/cv.en.html to public/lars-vanderheydt-cv.pdf (committed, not built in CI)
+pnpm pdf              # render pdf/template.ts from src/content to the EN and NL PDFs in public/ (committed, not built in CI)
 ```
 
 ## Adding an entry
@@ -18,6 +18,7 @@ pnpm pdf              # render pdf/cv.en.html to public/lars-vanderheydt-cv.pdf 
 All copy lives in one file per language, [`src/content/en.ts`](src/content/en.ts) and [`src/content/nl.ts`](src/content/nl.ts), both typed by `Cv` in [`src/content/cv.ts`](src/content/cv.ts). Add every entry to both: `src/content/cv.test.ts` fails when the two drift apart.
 
 - New piece of work: add an object to `work` (`title`, `period`, `summary`, `details`, `tags`). Order is display order.
+- The PDF prints a work entry only when it has `pdf: { title, bullets }`. Copy only the PDF uses (profile, core skills, headings) lives under `pdf`. Run `pnpm pdf` after a content change and commit both PDFs.
 - New role: add to the top of `roles`. Leave `details` empty for a role that should not expand.
 - Periods are `YYYY`, `YYYY–YYYY` or `YYYY–now` (`YYYY–nu` in Dutch); `src/content/cv.test.ts` enforces this and unique titles.
 
