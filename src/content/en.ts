@@ -143,7 +143,7 @@ export const en: Cv = {
     ],
     work: [
         {
-            title: 'A pipeline teams can trust',
+            title: 'Checks that block a bad merge',
             period: '2026',
             summary:
                 'One shared PR and production pipeline for every app in the monorepo, with checks that block a merge instead of only warning.',
@@ -162,7 +162,7 @@ export const en: Cv = {
             title: 'End-to-end suite from 6.6 to 3.6 minutes',
             period: '2026',
             summary:
-                'Took the core accounting app’s Playwright suite from slow and flaky to fast and predictable by fixing tests, not by switching them off.',
+                'Took the core accounting app’s Playwright suite from slow and flaky to fast and predictable by fixing the tests themselves.',
             details: [
                 'Median main-branch run 6.6 → 3.6 minutes (Aug → Oct 2026).',
                 'Skipped tests 36 → 9: most fixed and switched back on, a few retired with the owning team’s agreement.',

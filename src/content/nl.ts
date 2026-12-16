@@ -90,7 +90,7 @@ export const nl: Cv = {
     ],
     focus: [
         {
-            title: 'Een pipeline waarop je kunt rekenen',
+            title: 'Een pipeline die je kunt vertrouwen',
             body: 'Verplichte checks op elke PR, een merge queue vóór main en tests die elke keer hetzelfde antwoord geven.',
         },
         {
@@ -129,7 +129,7 @@ export const nl: Cv = {
             how: [
                 'In reviews let ik op de gebruikelijke React-fouten: effects die niet nodig zijn, state die afgeleid moet worden, rendering en keys.',
                 'Als een AI uitlegt waarom iets faalt, toets ik dat aan de trace en de documentatie, en ik ga ertegenin als het niet klopt.',
-                'Ik geef agents een duidelijke briefing met acceptatiecriteria, en code die ik met hen opstel, gaat door dezelfde lint-, type- en testchecks als al de rest die ik merge.',
+                'Ik geef agents een duidelijke briefing met acceptatiecriteria, en code die ik met hen opstel gaat door dezelfde lint-, type- en testchecks als al de rest die ik merge.',
             ],
             proof: 'Ik gebruik agents voor een eerste versie en review elke wijziging zelf. Zo mergede ik in de eerste drie weken van oktober 2026 60 end-to-end-PR’s, tegenover 19 in heel augustus.',
         },
@@ -146,7 +146,7 @@ export const nl: Cv = {
     ],
     work: [
         {
-            title: 'Een pipeline waar teams op kunnen rekenen',
+            title: 'Checks die een slechte merge tegenhouden',
             period: '2026',
             summary:
                 'Eén gedeelde PR- en productiepipeline voor elke app in de monorepo, met checks die een merge tegenhouden in plaats van enkel te waarschuwen.',
@@ -165,7 +165,7 @@ export const nl: Cv = {
             title: 'End-to-end-suite van 6,6 naar 3,6 minuten',
             period: '2026',
             summary:
-                'De Playwright-suite van de kernapp voor boekhouding van traag en onbetrouwbaar naar snel en voorspelbaar gebracht, door tests te repareren in plaats van ze uit te zetten.',
+                'De Playwright-suite van de kernapp voor boekhouding van traag en onbetrouwbaar naar snel en voorspelbaar gebracht door de tests zelf te repareren.',
             details: [
                 'Mediane run op de main-branch van 6,6 naar 3,6 minuten (aug → okt 2026).',
                 'Overgeslagen tests van 36 naar 9: de meeste gerepareerd en weer aangezet, enkele geschrapt in overleg met het team dat ze beheert.',
