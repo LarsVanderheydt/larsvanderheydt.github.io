@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { projectIds } from '../routing/page';
-import { cvs, unfilledPrompts } from './cv';
+import { cvs, unfilledPrompts, unfilledPromptsMessage } from './cv';
 import type { Cv } from './cv';
 
 const period = /^\d{4}(–(\d{4}|now|nu))?$/;
@@ -129,14 +129,49 @@ describe('unfilledPrompts', () => {
             'Tools I built. [Intro: why you build tools.]',
             '[Why: the problem.]',
             '[Fact: one number]',
+            '[n]',
             '[Caption: one line.]',
         ]);
     });
 
+    it('catches a prompt in any language and case, and a bare [n] number', () => {
+        const cv = {
+            why: '[Waarom: het probleem dat je zag.]',
+            caption: 'Shown here. [bijschrift: één regel]',
+            projects: [{ how: [{ body: '[Detail: one step]' }] }],
+            fact: { value: '[n]', label: 'commits' },
+            stat: { value: ' [N] ' },
+        };
+        expect(unfilledPrompts(cv)).toEqual([
+            '[Waarom: het probleem dat je zag.]',
+            'Shown here. [bijschrift: één regel]',
+            '[Detail: one step]',
+            '[n]',
+            ' [N] ',
+        ]);
+    });
+
     it('lets written copy and other brackets through', () => {
-        expect(unfilledPrompts({ why: 'I wanted rules an editor can check.', value: '[n]', note: '[Draft]' })).toEqual(
-            [],
-        );
+        expect(
+            unfilledPrompts({
+                why: 'I wanted rules an editor can check.',
+                value: '18 [n]',
+                note: '[Draft]',
+                t: '[1, 2]',
+            }),
+        ).toEqual([]);
         expect(unfilledPrompts({ why: 'Why: a reason', count: 18, link: undefined })).toEqual([]);
+    });
+});
+
+describe('unfilledPromptsMessage', () => {
+    it('lists each prompt under its language', () => {
+        expect(unfilledPromptsMessage({ en: { why: '[Why: x]' }, nl: { fact: '[n]' } })).toBe(
+            'Refusing to render: 2 writing prompts are still in src/content:\n  en: [Why: x]\n  nl: [n]',
+        );
+    });
+
+    it('is null once every prompt is filled in', () => {
+        expect(unfilledPromptsMessage({ en: { why: 'Written.' }, nl: { why: 'Geschreven.' } })).toBeNull();
     });
 });

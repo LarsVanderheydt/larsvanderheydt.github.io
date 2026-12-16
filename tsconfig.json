@@ -12,6 +12,7 @@
         "skipLibCheck": true,
         "types": ["vite/client"],
         "noEmit": true,
+        "allowImportingTsExtensions": true,
         "allowJs": true
     },
     "include": ["src", "pdf/**/*.ts", ".storybook", "vite.config.ts", "eslint.config.js"]

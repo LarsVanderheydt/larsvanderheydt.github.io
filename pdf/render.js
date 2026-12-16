@@ -11,13 +11,9 @@ const { module: content } = await runnerImport('/src/content/cv.ts', { configFil
 const { module: template } = await runnerImport('/pdf/template.ts', { configFile: false });
 
 // Writing prompts left in the copy would print on a CV a recruiter reads, so render nothing until they are filled in.
-const unfilled = Object.entries(content.cvs).flatMap(([lang, cv]) =>
-    content.unfilledPrompts(cv).map((prompt) => `  ${lang}: ${prompt}`),
-);
-if (unfilled.length > 0) {
-    console.error(
-        `Refusing to render: ${unfilled.length} writing prompts are still in src/content:\n${unfilled.join('\n')}`,
-    );
+const unfilled = content.unfilledPromptsMessage(content.cvs);
+if (unfilled) {
+    console.error(unfilled);
     process.exit(1);
 }
 
