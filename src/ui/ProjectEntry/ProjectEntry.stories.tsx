@@ -9,7 +9,7 @@ const [crewUi, , textPulse] = cvs.en.projects.items;
 const meta: Meta<typeof ProjectEntry> = { title: 'UI/ProjectEntry', component: ProjectEntry };
 export default meta;
 
-export const WithPublicLink: StoryObj<typeof ProjectEntry> = {
+export const WithoutNote: StoryObj<typeof ProjectEntry> = {
     args: { project: crewUi },
     play: async ({ canvas }) => {
         await expect(canvas.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
@@ -21,7 +21,7 @@ export const WithPublicLink: StoryObj<typeof ProjectEntry> = {
             ...crewUi.how.map((p) => p.title),
         ]);
         await expect(canvas.getByRole('list', { name: 'Built with' })).toBeVisible();
-        await expect(canvas.getByRole('link', { name: crewUi.link?.label })).toHaveAttribute('href', crewUi.link?.href);
+        await expect(canvas.queryByRole('link')).toBeNull();
     },
 };
 

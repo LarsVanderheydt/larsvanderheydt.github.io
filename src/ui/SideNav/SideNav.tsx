@@ -1,4 +1,5 @@
 import { useCv } from '../../i18n/CvContext';
+import type { SectionId } from '../../content/cv';
 import type { Page } from '../../routing/page';
 import './SideNav.css';
 
@@ -13,6 +14,7 @@ type Props = { page?: Page };
 export function SideNav({ page = 'cv' }: Props) {
     const cv = useCv();
     const onSubPage = page !== 'cv';
+    const currentSection: SectionId | null = page.startsWith('project:') ? 'projects' : null;
     const [before, after] = splitOnce(cv.intro, cv.company.linkText);
 
     return (
@@ -32,7 +34,12 @@ export function SideNav({ page = 'cv' }: Props) {
                 <ul className="side-nav__links">
                     {Object.entries(cv.sections).map(([id, s]) => (
                         <li key={id}>
-                            <a href={`${onSubPage ? '/' : ''}#${id}`}>{s.nav}</a>
+                            <a
+                                href={`${onSubPage ? '/' : ''}#${id}`}
+                                aria-current={id === currentSection ? 'true' : undefined}
+                            >
+                                {s.nav}
+                            </a>
                         </li>
                     ))}
                 </ul>

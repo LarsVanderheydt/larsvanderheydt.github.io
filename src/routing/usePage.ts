@@ -15,13 +15,15 @@ export const usePage = (): Page => {
     const cvScroll = useRef(0);
 
     useEffect(() => {
-        const show = (next: Page, hash: string): void => {
+        // `fromLink` is false on Back/Forward, where the browser has already restored the scroll position.
+        const show = (next: Page, hash: string, fromLink: boolean): void => {
             const apply = (): void => {
                 flushSync(() => setPage(next));
                 const target = hash ? document.getElementById(hash.slice(1)) : null;
                 if (target) target.scrollIntoView({ behavior: 'instant' });
+                else if (next === 'cv') window.scrollTo({ top: cvScroll.current, behavior: 'instant' });
                 // A sub-page opens at its top, even when its link sat far down the page before it.
-                else window.scrollTo({ top: next === 'cv' ? cvScroll.current : 0, behavior: 'instant' });
+                else if (fromLink) window.scrollTo({ top: 0, behavior: 'instant' });
             };
             if (document.startViewTransition && !prefersReducedMotion()) document.startViewTransition(apply);
             else apply();
@@ -36,10 +38,10 @@ export const usePage = (): Page => {
             e.preventDefault();
             if (pageFromPath(location.pathname) === 'cv') cvScroll.current = scrollY;
             history.pushState(null, '', url.pathname + location.search + url.hash);
-            show(next, url.hash);
+            show(next, url.hash, true);
         };
 
-        const onPop = (): void => show(pageFromPath(location.pathname) ?? 'cv', location.hash);
+        const onPop = (): void => show(pageFromPath(location.pathname) ?? 'cv', location.hash, false);
 
         document.addEventListener('click', onClick);
         window.addEventListener('popstate', onPop);

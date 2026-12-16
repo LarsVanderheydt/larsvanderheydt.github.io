@@ -11,7 +11,7 @@ export const CrewUi: StoryObj<typeof ProjectPage> = {
     play: async ({ canvas }) => {
         await expect(canvas.getByRole('heading', { level: 2, name: '@crew/ui' })).toBeVisible();
         await expect(canvas.getByRole('link', { name: '← Back to the CV' })).toHaveAttribute('href', '/#projects');
-        await expect(canvas.getAllByRole('link', { name: 'Browse the components in Storybook' })).toHaveLength(2);
+        await expect(canvas.getAllByRole('link', { name: 'Browse the components in Storybook' })).toHaveLength(1);
     },
 };
 

@@ -6,7 +6,7 @@ import './ProjectEntry.css';
 
 type Props = { project: Project };
 
-// The full entry under a project page's intro, which already shows the name, kind and what it is.
+// The full entry under a project page's intro, which already shows the name, kind, what it is and any public link.
 export function ProjectEntry({ project }: Props) {
     const { labels } = useCv();
 
@@ -37,13 +37,7 @@ export function ProjectEntry({ project }: Props) {
                         <li key={t}>{t}</li>
                     ))}
                 </ul>
-                {project.link ? (
-                    <a className="project-link" href={project.link.href}>
-                        {project.link.label} <span aria-hidden="true">→</span>
-                    </a>
-                ) : (
-                    <p className="project-note">{project.note}</p>
-                )}
+                {project.note && <p className="project-note">{project.note}</p>}
             </div>
         </article>
     );
