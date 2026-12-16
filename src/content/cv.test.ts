@@ -20,6 +20,14 @@ describe.each(languages)('cv content (%s)', (_, cv) => {
         expect(cv.work.filter((w) => w.details.length === 0)).toEqual([]);
     });
 
+    it('gives every work item on the PDF at least one bullet', () => {
+        expect(cv.work.filter((w) => w.pdf?.bullets.length === 0)).toEqual([]);
+    });
+
+    it('names an employer on the PDF that has roles', () => {
+        expect(cv.roles.map((r) => r.company)).toContain(cv.pdf.employer.company);
+    });
+
     it('writes every period as "YYYY", "YYYY–YYYY" or "YYYY–now"', () => {
         const periods = [...cv.work, ...cv.roles, ...cv.education].map((item) => item.period);
         expect(periods.filter((p) => !period.test(p))).toEqual([]);
@@ -27,6 +35,7 @@ describe.each(languages)('cv content (%s)', (_, cv) => {
 
     it('links only to https or mailto', () => {
         expect([...cv.links, ...cv.company.sources].filter((l) => !l.href.startsWith('https://'))).toEqual([]);
+        expect(cv.pdf.siteUrl).toMatch(/^https:\/\//);
         expect(cv.email).toMatch(/^[^@\s]+@[^@\s]+\.[a-z]+$/);
     });
 
@@ -48,7 +57,7 @@ describe.each(languages)('cv content (%s)', (_, cv) => {
 const sameYears = (value: string): string => value.replace('nu', 'now');
 
 const shape = (cv: Cv): unknown => ({
-    work: cv.work.map((w) => [sameYears(w.period), w.details.length, w.tags.length]),
+    work: cv.work.map((w) => [sameYears(w.period), w.details.length, w.tags.length, w.pdf?.bullets.length]),
     roles: cv.roles.map((r) => [r.company, sameYears(r.period), r.details.length]),
     workStats: cv.workStats.length,
     company: [
@@ -58,12 +67,19 @@ const shape = (cv: Cv): unknown => ({
     ],
     strengths: cv.strengths.map((s) => s.how.length),
     practices: cv.ai.practices.length,
-    skills: cv.skills.map((s) => s.items.length),
+    skills: cv.skills.map((s) => [s.items.length, s.pdfLine !== '']),
     education: cv.education.length,
     languages: cv.languages.length,
     personal: cv.personal.length,
     links: cv.links,
     email: cv.email,
+    pdf: {
+        headings: Object.values(cv.pdf.headings).map((h) => h !== ''),
+        lineLabels: Object.values(cv.pdf.lineLabels).map((l) => l !== ''),
+        coreSkills: cv.pdf.coreSkills.length,
+        employer: cv.pdf.employer.company,
+        siteUrl: cv.pdf.siteUrl,
+    },
 });
 
 // A translation that drifts (an entry added to one language only) fails here instead of on the live site.

@@ -147,6 +147,15 @@ export const nl: Cv = {
                 'Eén PR-label start een testomgeving met de build van die PR.',
             ],
             tags: ['GitHub Actions', 'CI/CD', 'DX'],
+            pdf: {
+                title: 'Checks die een slechte merge tegenhouden',
+                bullets: [
+                    'Verplicht op elke PR: typecheck, ESLint, Stylelint, unit- en browsertests, Storybook-build en de end-to-end-tests van de gewijzigde app; een merge queue draait ze opnieuw vóór main',
+                    'Checks draaien alleen voor wat een wijziging raakt: per PR een typecheck op een mediaan van 3 van de 47 packages',
+                    'Valt een PR uit de merge queue, dan krijgt de auteur meteen een bericht met de mislukte run',
+                    'Elke pagina-app heeft een end-to-end-test die de pagina laadt; een unittest laat de build falen als een nieuwe app er geen heeft',
+                ],
+            },
         },
         {
             title: 'Playwright-suite van de kernapp van 6,6 naar 3,6 minuten',
@@ -160,6 +169,14 @@ export const nl: Cv = {
                 'Traces van elke run op de main-branch gepubliceerd, zodat iedereen eerst het bewijs bekijkt in plaats van naar een fix te gokken.',
             ],
             tags: ['Playwright', 'Testing', 'CI'],
+            pdf: {
+                title: 'Browsertests van de kernapp: van 6,6 naar 3,6 minuten per run',
+                bullets: [
+                    'Playwright-suite van de kernapp voor boekhouding: mediane run op de main-branch van 6,6 naar 3,6 minuten (aug tot okt 2026)',
+                    'Overgeslagen tests van 36 naar 9: de meeste gerepareerd en weer aangezet, enkele geschrapt in overleg met het team dat ze beheert',
+                    'Ook de testcode zelf wordt gecontroleerd: TypeScript, Prettier en ESLint bij elke wijziging, met de riskante Playwright-regels op error',
+                ],
+            },
         },
         {
             title: 'Eén frontend-monorepo',
@@ -175,6 +192,13 @@ export const nl: Cv = {
                 'Daarna: packages voor ESLint, Prettier, TypeScript, Storybook en Stylelint, gebruikt door elke app, met wekelijks gereviewde dependency-updates.',
             ],
             tags: ['Monorepo', 'pnpm', 'Turborepo', 'Tooling'],
+            pdf: {
+                title: 'Eén frontend-monorepo',
+                bullets: [
+                    'Zelf voorgesteld en goedgekeurd gekregen; elke micro-frontend verhuisde in twee kwartalen, binnen een deadline die werd vervroegd',
+                    'Nu 29 micro-frontends en 15 gedeelde packages op één gedeelde setup en pipeline',
+                ],
+            },
         },
         {
             title: 'Deterministisch testen van bankkoppelingen',
@@ -198,6 +222,12 @@ export const nl: Cv = {
                 'Technische interviews voor het frontend-platformteam, met één aanwerving als resultaat.',
             ],
             tags: ['Enablement', 'Mentoring'],
+            pdf: {
+                title: 'Lesgeven',
+                bullets: [
+                    'Een tweedaagse frontendcursus mee opgezet en gegeven voor developers van verschillende kantoren',
+                ],
+            },
         },
     ],
     ai: {
@@ -273,6 +303,7 @@ export const nl: Cv = {
     skills: [
         {
             group: 'Kern',
+            pdfLine: 'TypeScript (strict, één gedeelde configuratie) · React · HTML & CSS · Toegankelijkheid',
             items: [
                 {
                     name: 'TypeScript',
@@ -292,6 +323,7 @@ export const nl: Cv = {
         },
         {
             group: 'Platform & kwaliteit',
+            pdfLine: 'GitHub Actions · pnpm & Turborepo · Playwright · Storybook · Vite & Vitest',
             items: [
                 {
                     name: 'GitHub Actions',
@@ -311,6 +343,8 @@ export const nl: Cv = {
         },
         {
             group: 'AI-ondersteunde engineering',
+            pdfLine:
+                'Claude Code elke dag, met mijn eigen agents, skills en hooks; ik review elke wijziging en sta in voor het resultaat',
             items: [
                 { name: 'Claude Code', detail: 'Elke dag, met mijn eigen agents, skills en hooks.' },
                 {
@@ -326,6 +360,7 @@ export const nl: Cv = {
         },
         {
             group: 'Ook',
+            pdfLine: 'Java & Spring Boot · Docker · Angular (Ionic)',
             items: [
                 {
                     name: 'Java & Spring Boot',
@@ -356,4 +391,34 @@ export const nl: Cv = {
             href: 'https://boardgamegeek.com/collection/user/Lsvt?subtype=boardgame&own=1&ff=1',
         },
     ],
+    pdf: {
+        headings: {
+            profile: 'Profiel',
+            experience: 'Werkervaring',
+            work: 'Geselecteerd werk',
+            skills: 'Vaardigheden',
+            education: 'Opleiding',
+        },
+        lineLabels: { contact: 'Contact', languages: 'Talen', coreSkills: 'Kernvaardigheden' },
+        status: 'Visma-groep (Tripletex, Oslo) · verhuist naar Vlaanderen',
+        profile:
+            'Frontend engineer met acht jaar ervaring op het web. Bij Tripletex leg ik de lat hoger voor de frontendbasis waarop elk productteam bouwt, en hou ik de pipeline die hun werk controleert veilig en betrouwbaar, zodat teams met vertrouwen opleveren. Daarvoor was ik tech lead van het bankteam: ik plande opruimwerk en innovatie naast nieuwe features en hielp het team die te bouwen in React en Java. TypeScript eerst: vandaag React, vroeger Angular.',
+        coreSkills: [
+            'TypeScript',
+            'React',
+            'Angular',
+            'GitHub Actions',
+            'Playwright',
+            'pnpm & Turborepo',
+            'Vite & Vitest',
+            'Storybook',
+            'Java & Spring Boot',
+        ],
+        employer: {
+            company: 'Tripletex',
+            group: 'onderdeel van de Visma-groep',
+            note: 'Online boekhouding voor meer dan 150.000 bedrijven: een Java-kernapp, met 29 React-micro-frontends in een aparte frontend-monorepo.',
+        },
+        siteUrl: 'https://larsvanderheydt.github.io/',
+    },
 };

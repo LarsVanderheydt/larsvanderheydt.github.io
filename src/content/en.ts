@@ -147,6 +147,15 @@ export const en: Cv = {
                 'One PR label spins up a full test environment running that PR’s build.',
             ],
             tags: ['GitHub Actions', 'CI/CD', 'DX'],
+            pdf: {
+                title: 'Checks that block a bad merge',
+                bullets: [
+                    'Required on every PR: type-check, ESLint, Stylelint, unit and browser tests, Storybook build and the end-to-end tests for the changed app; a merge queue runs them again before main',
+                    'Checks run only for what a change touches: a median of 3 of 47 packages type-checked per PR',
+                    'When the merge queue drops a PR, its author gets a direct message with the failing run',
+                    'Every page app has a page-load end-to-end test; a unit test fails the build when a new app has none',
+                ],
+            },
         },
         {
             title: 'Core app’s Playwright suite from 6.6 to 3.6 minutes',
@@ -160,6 +169,14 @@ export const en: Cv = {
                 'Traces from every main-branch run published so anyone checks the evidence before guessing at a fix.',
             ],
             tags: ['Playwright', 'Testing', 'CI'],
+            pdf: {
+                title: 'Browser tests of the core app: 6.6 to 3.6 minutes per run',
+                bullets: [
+                    'Playwright suite for the core accounting app: median main-branch run from 6.6 to 3.6 minutes (Aug to Oct 2026)',
+                    'Skipped tests from 36 to 9: most fixed and switched back on, a few retired with the owning team’s agreement',
+                    'The test code itself is checked: TypeScript, Prettier and ESLint on every change, with the risky Playwright rules as errors',
+                ],
+            },
         },
         {
             title: 'One frontend monorepo',
@@ -175,6 +192,13 @@ export const en: Cv = {
                 'After it: ESLint, Prettier, TypeScript, Storybook and Stylelint packages adopted by every app, with dependency updates reviewed weekly.',
             ],
             tags: ['Monorepo', 'pnpm', 'Turborepo', 'Tooling'],
+            pdf: {
+                title: 'One frontend monorepo',
+                bullets: [
+                    'Proposed it and got it approved; every micro-frontend moved in two quarters, on a deadline that was pulled forward',
+                    'Now 29 micro-frontends and 15 shared packages on one shared setup and pipeline',
+                ],
+            },
         },
         {
             title: 'Deterministic bank testing',
@@ -198,6 +222,10 @@ export const en: Cv = {
                 'Technical interviews for the frontend platform team, leading to one hire.',
             ],
             tags: ['Enablement', 'Mentoring'],
+            pdf: {
+                title: 'Teaching',
+                bullets: ['Co-created and ran a two-day frontend course for developers across offices'],
+            },
         },
     ],
     ai: {
@@ -273,6 +301,7 @@ export const en: Cv = {
     skills: [
         {
             group: 'Core',
+            pdfLine: 'TypeScript (strict, one shared config) · React · HTML & CSS · Accessibility',
             items: [
                 {
                     name: 'TypeScript',
@@ -289,6 +318,7 @@ export const en: Cv = {
         },
         {
             group: 'Platform & quality',
+            pdfLine: 'GitHub Actions · pnpm & Turborepo · Playwright · Storybook · Vite & Vitest',
             items: [
                 {
                     name: 'GitHub Actions',
@@ -308,6 +338,8 @@ export const en: Cv = {
         },
         {
             group: 'AI-assisted engineering',
+            pdfLine:
+                'Claude Code daily, with my own agents, skills and hooks; I review every change and own the result',
             items: [
                 { name: 'Claude Code', detail: 'Every day, with my own agents, skills and hooks.' },
                 { name: 'Agents & skills', detail: 'Each agent has its own role, a brief and acceptance criteria.' },
@@ -317,6 +349,7 @@ export const en: Cv = {
         },
         {
             group: 'Also',
+            pdfLine: 'Java & Spring Boot · Docker · Angular (Ionic)',
             items: [
                 {
                     name: 'Java & Spring Boot',
@@ -343,4 +376,34 @@ export const en: Cv = {
             href: 'https://boardgamegeek.com/collection/user/Lsvt?subtype=boardgame&own=1&ff=1',
         },
     ],
+    pdf: {
+        headings: {
+            profile: 'Profile',
+            experience: 'Experience',
+            work: 'Selected work',
+            skills: 'Skills',
+            education: 'Education',
+        },
+        lineLabels: { contact: 'Contact', languages: 'Languages', coreSkills: 'Core skills' },
+        status: 'Visma group (Tripletex, Oslo) · moving to Flanders',
+        profile:
+            'Frontend engineer with eight years on the web. At Tripletex I raise the frontend standard every product team builds on and keep the pipeline that checks their work secure and reliable, so teams ship with confidence. Before that I was tech lead of the bank team, planning cleanup and innovation next to new features and helping the team build them in React and Java. TypeScript first: React today, Angular before.',
+        coreSkills: [
+            'TypeScript',
+            'React',
+            'Angular',
+            'GitHub Actions',
+            'Playwright',
+            'pnpm & Turborepo',
+            'Vite & Vitest',
+            'Storybook',
+            'Java & Spring Boot',
+        ],
+        employer: {
+            company: 'Tripletex',
+            group: 'part of the Visma group',
+            note: 'Cloud accounting for 150,000+ businesses: a Java core app, with 29 React micro-frontends in a separate frontend monorepo.',
+        },
+        siteUrl: 'https://larsvanderheydt.github.io/',
+    },
 };
