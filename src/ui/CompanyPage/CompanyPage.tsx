@@ -1,19 +1,6 @@
-import type { Stat } from '../../content/cv';
 import { useCv } from '../../i18n/CvContext';
+import { StatList } from '../StatList/StatList';
 import './CompanyPage.css';
-
-function Stats({ stats }: { stats: Stat[] }) {
-    return (
-        <dl className="company__stats">
-            {stats.map((s) => (
-                <div key={s.label}>
-                    <dt>{s.label}</dt>
-                    <dd>{s.value}</dd>
-                </div>
-            ))}
-        </dl>
-    );
-}
 
 export function CompanyPage() {
     const { company } = useCv();
@@ -28,13 +15,13 @@ export function CompanyPage() {
                     {company.title}
                 </h2>
                 <p className="company__lead">{company.lead}</p>
-                <Stats stats={company.stats} />
+                <StatList stats={company.stats} />
             </section>
             {company.sections.map((s) => (
                 <section key={s.title} className="company__section">
                     <h2>{s.title}</h2>
                     <p>{s.body}</p>
-                    {s.stats.length > 0 && <Stats stats={s.stats} />}
+                    {s.stats.length > 0 && <StatList stats={s.stats} />}
                 </section>
             ))}
             <section className="company__section company__sources">

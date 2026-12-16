@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 
 import { cvs } from './content/cv';
 import { CvContext } from './i18n/CvContext';
+import type { Lang } from './i18n/lang';
+import { otherLang } from './i18n/lang';
 import { useLang } from './i18n/useLang';
 import { usePage } from './routing/usePage';
 import { useTheme } from './theme/useTheme';
@@ -19,8 +21,8 @@ import { ThemeToggle } from './ui/ThemeToggle/ThemeToggle';
 import { WorkSection } from './ui/WorkSection/WorkSection';
 import './App.css';
 
-// Rendered by pdf/render.js from pdf/cv.en.html; English only, so the Dutch label says so.
-const cvPdf = '/lars-vanderheydt-cv.pdf';
+// Rendered by pdf/render.js, one per language; English keeps the unsuffixed path so links already shared still work.
+const cvPdfs: Record<Lang, string> = { en: '/lars-vanderheydt-cv.pdf', nl: '/lars-vanderheydt-cv-nl.pdf' };
 
 export function App() {
     const { theme, toggle: toggleTheme } = useTheme();
@@ -44,11 +46,10 @@ export function App() {
             </a>
             <Hero
                 theme={theme}
+                cvPdf={cvPdfs[lang]}
+                otherCvPdf={{ href: cvPdfs[otherLang(lang)], lang: otherLang(lang) }}
                 actions={
                     <>
-                        <a className="pill-button" href={cvPdf} download data-print="hide">
-                            {cv.labels.downloadCv}
-                        </a>
                         <LanguageToggle lang={lang} onToggle={toggleLang} />
                         <ThemeToggle theme={theme} onToggle={toggleTheme} />
                     </>
@@ -60,11 +61,11 @@ export function App() {
                     <CompanyPage />
                 ) : (
                     <main id="main" className="layout__main">
-                        <StrengthsSection />
-                        <WorkSection />
                         <ExperienceSection />
-                        <AiSection />
+                        <WorkSection />
+                        <StrengthsSection />
                         <SkillsSection />
+                        <AiSection />
                         <PersonalSection />
                     </main>
                 )}

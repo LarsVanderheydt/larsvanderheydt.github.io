@@ -11,7 +11,12 @@ export default meta;
 
 export const Default: StoryObj<typeof SkillsSection> = {
     play: async ({ canvas }) => {
-        await expect(canvas.getByText('Claude Code')).toBeVisible();
+        await expect(canvas.getAllByRole('term').map((t) => t.textContent)).toEqual([
+            ...cv.skills.map((s) => s.group),
+            cv.labels.languages,
+            cv.labels.education,
+        ]);
+        await expect(canvas.getByText(/^TypeScript · React · Angular \(before\)/)).toBeVisible();
         await expect(canvas.getByText(cv.languages.join(' · '))).toBeVisible();
     },
 };

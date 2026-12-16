@@ -1,0 +1,10 @@
+.work {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+}
+
+.work > li + li {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+}

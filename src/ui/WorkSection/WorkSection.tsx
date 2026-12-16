@@ -1,18 +1,18 @@
 import { useCv } from '../../i18n/CvContext';
 import { Disclosure } from '../Disclosure/Disclosure';
 import { Section } from '../Section/Section';
-import { Timeline } from '../Timeline/Timeline';
+import { StatList } from '../StatList/StatList';
+import './WorkSection.css';
 
 export function WorkSection() {
     const cv = useCv();
 
     return (
         <Section id="work" title={cv.sections.work.title}>
-            <Timeline
-                entries={cv.work.map((w) => ({
-                    key: w.title,
-                    period: w.period,
-                    content: (
+            <StatList stats={cv.workStats} />
+            <ul className="work">
+                {cv.work.map((w) => (
+                    <li key={w.title}>
                         <Disclosure title={w.title} meta={w.period} summary={w.summary}>
                             <ul>
                                 {w.details.map((d) => (
@@ -25,9 +25,9 @@ export function WorkSection() {
                                 ))}
                             </ul>
                         </Disclosure>
-                    ),
-                }))}
-            />
+                    </li>
+                ))}
+            </ul>
         </Section>
     );
 }

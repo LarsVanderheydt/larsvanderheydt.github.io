@@ -11,27 +11,18 @@ export function SkillsSection() {
                 {cv.skills.map((s) => (
                     <div key={s.group}>
                         <dt>{s.group}</dt>
-                        <dd>
-                            <ul className="skills__items">
-                                {s.items.map((i) => (
-                                    <li key={i.name}>
-                                        <strong>{i.name}</strong>
-                                        <span>{i.detail}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </dd>
+                        <dd>{s.items.map((i) => i.name).join(' · ')}</dd>
                     </div>
                 ))}
                 <div>
-                    <dt>{cv.labels.education}</dt>
-                    {cv.education.map((e) => (
-                        <dd key={e.degree}>{e.school ? `${e.degree}, ${e.school}` : e.degree}</dd>
-                    ))}
-                </div>
-                <div>
                     <dt>{cv.labels.languages}</dt>
                     <dd>{cv.languages.join(' · ')}</dd>
+                </div>
+                <div>
+                    <dt>{cv.labels.education}</dt>
+                    {cv.education.map((e) => (
+                        <dd key={e.degree}>{[e.degree, e.school, e.period].filter(Boolean).join(', ')}</dd>
+                    ))}
                 </div>
             </dl>
         </Section>
