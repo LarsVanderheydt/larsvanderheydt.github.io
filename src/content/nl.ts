@@ -90,12 +90,12 @@ export const nl: Cv = {
     ],
     focus: [
         {
-            title: 'Frontend-platform',
-            body: 'Monorepos, gedeelde configuratie en één pipeline waar elk team op kan rekenen.',
+            title: 'Een pipeline waarop je kunt rekenen',
+            body: 'Verplichte checks op elke PR, een merge queue vóór main en tests die elke keer hetzelfde antwoord geven.',
         },
         {
-            title: 'Kwaliteit op tempo',
-            body: 'Snelle, deterministische tests en CI die problemen opvangt vóór de review.',
+            title: 'Frontend-platform',
+            body: 'Monorepo’s en gedeelde configuratie waarop elk team bouwt.',
         },
         {
             title: 'AI met zorgvuldigheid',
@@ -103,6 +103,16 @@ export const nl: Cv = {
         },
     ],
     strengths: [
+        {
+            title: 'Tests waar je op kunt rekenen',
+            body: 'Ik hou van tests die snel zijn en elke keer hetzelfde antwoord geven. Als er een faalt, kijk ik eerst wat er echt gebeurd is voor ik aan de code kom.',
+            how: [
+                'Playwright-traces van de main-branch worden gepubliceerd, zodat iedereen de fout kan openen in plaats van te gokken.',
+                'Native locators en wachten op toestand in plaats van vaste timeouts.',
+                'Externe systemen zijn gemockt, zodat een test niet faalt omdat andermans sandbox plat ligt.',
+            ],
+            proof: 'De end-to-end-suite van de kernapp ging van 6,6 naar 3,6 minuten. Het aantal overgeslagen tests daalde van 36 naar 9: de meeste zijn gerepareerd en draaien weer, enkele zijn in overleg met het eigen team geschrapt.',
+        },
         {
             title: 'Eén gedeelde setup in plaats van copy-paste',
             body: 'Als elk team hetzelfde probleem apart oplost, maak ik er één gedeelde setup van. Configuratie, de pipeline en lintregels staan op één plek, en CI controleert ze zodat reviewers dat niet hoeven te doen.',
@@ -114,24 +124,14 @@ export const nl: Cv = {
             proof: 'Een nieuwe app toevoegen is nu gewoon hem registreren. Van de eerste 81 dependency-updates in de monorepo heb ik er 71 gereviewd en gemerged.',
         },
         {
-            title: 'Tests waar je op kunt rekenen',
-            body: 'Ik hou van tests die snel zijn en elke keer hetzelfde antwoord geven. Als er een faalt, kijk ik eerst wat er echt gebeurd is voor ik aan de code kom.',
-            how: [
-                'Playwright-traces van de main-branch worden gepubliceerd, zodat iedereen de fout kan openen in plaats van te gokken.',
-                'Native locators en wachten op toestand in plaats van vaste timeouts.',
-                'Externe systemen zijn gemockt, zodat een test niet faalt omdat andermans sandbox plat ligt.',
-            ],
-            proof: 'De end-to-end-suite van de kernapp draait nu bijna twee keer zo snel. Drie op vier overgeslagen tests zijn gerepareerd en draaien weer, en er is er geen enkele geschrapt.',
-        },
-        {
             title: 'Sterk in React, en kritisch',
             body: 'Ik ken React en zijn best practices zeer goed, en dat breng ik mee in een review. Ik zie wanneer een PR of een AI-voorstel ertegen ingaat, en ik stuur bij tot het klopt.',
             how: [
                 'In reviews let ik op de gebruikelijke React-fouten: effects die niet nodig zijn, state die afgeleid moet worden, rendering en keys.',
                 'Als een AI uitlegt waarom iets faalt, toets ik dat aan de trace en de documentatie, en ik ga ertegenin als het niet klopt.',
-                'Agents krijgen een duidelijke briefing met acceptatiecriteria, en hun code gaat door dezelfde lint-, type- en testchecks als de mijne.',
+                'Ik geef agents een duidelijke briefing met acceptatiecriteria, en code die ik met hen opstel, gaat door dezelfde lint-, type- en testchecks als al de rest die ik merge.',
             ],
-            proof: 'Nu agents de eerste aanzet doen, merge ik zo’n drie keer zoveel testfixes en dependency-updates per maand. Ik review ze nog altijd allemaal.',
+            proof: 'Ik gebruik agents voor een eerste versie en review elke wijziging zelf. Zo mergede ik in de eerste drie weken van oktober 2026 60 end-to-end-PR’s, tegenover 19 in heel augustus.',
         },
         {
             title: 'Bouwen wat teams echt gebruiken',
@@ -146,6 +146,35 @@ export const nl: Cv = {
     ],
     work: [
         {
+            title: 'Een pipeline waar teams op kunnen rekenen',
+            period: '2026',
+            summary:
+                'Eén gedeelde PR- en productiepipeline voor elke app in de monorepo, met checks die een merge tegenhouden in plaats van enkel te waarschuwen.',
+            details: [
+                'Verplicht op elke PR: typecheck, ESLint, Stylelint, unit- en browsertests, Storybook-build en de end-to-end-tests van de gewijzigde app; een merge queue draait ze opnieuw vóór main.',
+                'Checks draaien alleen voor wat een wijziging raakt: per PR een typecheck op een mediaan van 3 van de 47 packages.',
+                'Valt een PR uit de merge queue, dan krijgt de auteur meteen een bericht met de mislukte run.',
+                'Elke pagina-app heeft een end-to-end-test die de pagina laadt; een unittest laat de build falen als een nieuwe app er geen heeft.',
+                'Productie deployt alleen wat een merge veranderde en meldt dat automatisch aan Slack.',
+                'Zeven productieworkflows per app geschrapt; deploymeldingen zeggen nu precies wat er live ging.',
+                'Eén PR-label start een testomgeving met de build van die PR.',
+            ],
+            tags: ['GitHub Actions', 'CI/CD', 'DX'],
+        },
+        {
+            title: 'End-to-end-suite van 6,6 naar 3,6 minuten',
+            period: '2026',
+            summary:
+                'De Playwright-suite van de kernapp voor boekhouding van traag en onbetrouwbaar naar snel en voorspelbaar gebracht, door tests te repareren in plaats van ze uit te zetten.',
+            details: [
+                'Mediane run op de main-branch van 6,6 naar 3,6 minuten (aug → okt 2026).',
+                'Overgeslagen tests van 36 naar 9: de meeste gerepareerd en weer aangezet, enkele geschrapt in overleg met het team dat ze beheert.',
+                'Ook de testcode zelf wordt gecontroleerd: TypeScript, Prettier en ESLint draaien bij elke wijziging, en de riskante Playwright-regels (ontbrekende asserties, geforceerde klikken, calls zonder await) staan op error.',
+                'Traces van elke run op de main-branch gepubliceerd, zodat iedereen eerst het bewijs bekijkt in plaats van naar een fix te gokken.',
+            ],
+            tags: ['Playwright', 'Testing', 'CI'],
+        },
+        {
             title: 'Eén frontend-monorepo',
             period: '2025–2026',
             summary:
@@ -155,36 +184,10 @@ export const nl: Cv = {
                 'Bewust klein gehouden: geen big bang, team per team, eerst de snelle winsten.',
                 '25 micro-frontends en 14 gedeelde packages gemigreerd met hun git-geschiedenis; negen migraties deed ik zelf, de grootste met meer dan 1.400 bestanden.',
                 'Het management vervroegde de deadline met een volledig kwartaal. We haalden hem toch, met elke app verhuisd in twee kwartalen.',
-                'Daarvoor: één gedeelde configuratiebibliotheek voor TypeScript, Vite, Vitest, ESLint en Playwright waarop elke micro-frontend voortbouwde, in 11 releases met versienummer.',
+                'Daarvoor: één gedeelde configuratiebibliotheek voor TypeScript, Vite, Vitest, ESLint en Playwright waarop elke micro-frontend voortbouwde, in 10 releases met versienummer.',
                 'Daarna: packages voor ESLint, Prettier, TypeScript, Storybook en Stylelint, gebruikt door elke app, met wekelijks gereviewde dependency-updates.',
             ],
             tags: ['Monorepo', 'pnpm', 'Turborepo', 'Tooling'],
-        },
-        {
-            title: 'Eén pipeline voor elke app',
-            period: '2026',
-            summary:
-                'Workflows per team vervangen door één gedeelde PR- en productiepipeline. Een nieuwe app toevoegen is nu een registratie, geen project.',
-            details: [
-                'Elke PR: lint, stylelint, Storybook-build, unit- en browsertests, coverage, een branch-deploy en de getagde end-to-end tests.',
-                'Productie deployt alleen wat een merge veranderde en meldt dat automatisch aan Slack.',
-                'Zeven productieworkflows per app geschrapt; deploymeldingen zeggen nu precies wat er live ging.',
-                'Eén PR-label start een testomgeving met de build van die PR.',
-            ],
-            tags: ['GitHub Actions', 'CI/CD', 'DX'],
-        },
-        {
-            title: 'End-to-end suite twee keer zo snel',
-            period: '2026',
-            summary:
-                'De Playwright-suite van de kernapp voor boekhouding van traag en onbetrouwbaar naar snel en saai gebracht, zonder tests te schrappen.',
-            details: [
-                'Mediane looptijd bijna gehalveerd.',
-                'Drie op vier overgeslagen tests gerepareerd en weer aangezet.',
-                'Native locators en wachten op de toestand van de pagina in plaats van eigen wrappers en timeouts.',
-                'Traces van elke run op de main-branch gepubliceerd, zodat iedereen eerst het bewijs bekijkt in plaats van naar een fix te gokken.',
-            ],
-            tags: ['Playwright', 'Testing', 'CI'],
         },
         {
             title: 'Productfeatures voor het bankteam',
@@ -208,7 +211,7 @@ export const nl: Cv = {
             details: [
                 'Mocks per bank, betaalprovider, betalingen in vreemde munt en bankreconciliatie, in één Docker-image.',
                 'Speciale betalingsreferenties bepalen de uitkomst, geboekt of geweigerd, zodat tests nooit falen door een sandbox.',
-                'De end-to-end suite van de kernapp draait tegen de branch van elke micro-frontend, met de volledige stack in Docker.',
+                'De end-to-end-suite van de kernapp draait tegen de branch van elke micro-frontend, met de volledige stack in Docker.',
             ],
             tags: ['Mocking', 'Docker', 'E2E'],
         },
@@ -246,8 +249,9 @@ export const nl: Cv = {
             summary:
                 'Tripletex (Visma-groep) is een Noors cloudboekhoudplatform met meer dan 150.000 klanten: een Java-kernapp, met nieuwere delen van het product gebouwd als React-micro-frontends van de productteams. Een platformteam met gedeeld eigenaarschap over de basis van de frontend: de frontend van de kernapp en een monorepo die intussen gegroeid is tot 29 micro-frontends en 15 gedeelde packages.',
             details: [
-                'Dependency- en security-updates, lint- en typeregels, één continu gedeployde pipeline',
-                'De frontendpipeline van de kernapp versnellen en frontend-legacy opruimen',
+                'Verplichte checks en een merge queue op elke PR: typecheck, lint, unit-, browser- en end-to-end-tests',
+                'End-to-end-suite van de kernapp van 6,6 naar 3,6 minuten; overgeslagen tests van 36 naar 9',
+                'Dependency- en security-updates; elke externe CI-action vastgepind op een commit',
                 'Productteams ondersteund met het design system van het bedrijf',
             ],
         },

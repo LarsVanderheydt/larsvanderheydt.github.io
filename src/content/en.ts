@@ -89,14 +89,27 @@ export const en: Cv = {
         { label: 'GitHub', href: 'https://github.com/LarsVanderheydt' },
     ],
     focus: [
-        { title: 'Frontend platform', body: 'Monorepos, shared config and one pipeline every team can rely on.' },
-        { title: 'Quality at speed', body: 'Fast, deterministic tests and CI that catches problems before review.' },
+        {
+            title: 'A pipeline you can trust',
+            body: 'Required checks on every PR, a merge queue before main, and tests that give the same answer every time.',
+        },
+        { title: 'Frontend platform', body: 'Monorepos and shared config every team builds on.' },
         {
             title: 'AI with due diligence',
             body: 'AI that works through my own tools and real data, with me in control of the result.',
         },
     ],
     strengths: [
+        {
+            title: 'Tests you can rely on',
+            body: 'I like tests that are fast and give the same answer every time. When one fails, I look at what actually happened before I touch the code.',
+            how: [
+                'Playwright traces from the main branch are published, so anyone can open the failure instead of guessing.',
+                'Native locators and waiting on state instead of fixed timeouts.',
+                'External systems are mocked, so a test doesn’t fail because someone else’s sandbox is down.',
+            ],
+            proof: 'The core app’s end-to-end suite went from 6.6 to 3.6 minutes. Skipped tests went from 36 to 9: most fixed and running again, a few retired with the team that owns them.',
+        },
         {
             title: 'One shared setup instead of copy-paste',
             body: 'When every team solves the same problem on its own, I turn it into one shared setup. Config, the pipeline and lint rules live in one place, and CI checks them so reviewers don’t have to.',
@@ -108,24 +121,14 @@ export const en: Cv = {
             proof: 'Adding a new app now means registering it, nothing more. Of the first 81 dependency updates in the monorepo, I reviewed and merged 71.',
         },
         {
-            title: 'Tests you can rely on',
-            body: 'I like tests that are fast and give the same answer every time. When one fails, I look at what actually happened before I touch the code.',
-            how: [
-                'Playwright traces from the main branch are published, so anyone can open the failure instead of guessing.',
-                'Native locators and waiting on state instead of fixed timeouts.',
-                'External systems are mocked, so a test doesn’t fail because someone else’s sandbox is down.',
-            ],
-            proof: 'The core app’s end-to-end suite now runs almost twice as fast. Three out of four skipped tests are fixed and running again, and none were deleted.',
-        },
-        {
             title: 'Strong React, and a critical eye',
             body: 'I know React and its best practices very well, and that is what I bring to a review. I can tell when a PR or an AI suggestion goes against them, and I push back until it’s right.',
             how: [
                 'In review I look for the usual React mistakes: effects that aren’t needed, state that should be derived, rendering and keys.',
                 'When an AI suggests why something fails, I check it against the trace and the docs, and overrule it when it’s wrong.',
-                'Agents get a clear brief with acceptance criteria, and their code goes through the same lint, type and test checks as mine.',
+                'I give agents a clear brief with acceptance criteria, and code drafted with them goes through the same lint, type and test checks as everything else I merge.',
             ],
-            proof: 'With agents doing the first pass, I merge about three times as many test fixes and dependency updates a month. I still review every one.',
+            proof: 'I use agents for a first draft and review every change myself; that let me merge 60 end-to-end PRs in the first three weeks of October 2026, against 19 in all of August.',
         },
         {
             title: 'Building what teams actually use',
@@ -140,6 +143,35 @@ export const en: Cv = {
     ],
     work: [
         {
+            title: 'A pipeline teams can trust',
+            period: '2026',
+            summary:
+                'One shared PR and production pipeline for every app in the monorepo, with checks that block a merge instead of only warning.',
+            details: [
+                'Required on every PR: type-check, ESLint, Stylelint, unit and browser tests, Storybook build and the end-to-end tests for the changed app; a merge queue runs them again before main.',
+                'Checks run only for what a change touches: a median of 3 of 47 packages type-checked per PR.',
+                'When the merge queue drops a PR, its author gets a direct message with the failing run.',
+                'Every page app has a page-load end-to-end test; a unit test fails the build when a new app has none.',
+                'Production deploys only what a merge changed and reports it to Slack automatically.',
+                'Seven per-app production workflows deleted; deploy notifications now say exactly what shipped.',
+                'One PR label spins up a full test environment running that PR’s build.',
+            ],
+            tags: ['GitHub Actions', 'CI/CD', 'DX'],
+        },
+        {
+            title: 'End-to-end suite from 6.6 to 3.6 minutes',
+            period: '2026',
+            summary:
+                'Took the core accounting app’s Playwright suite from slow and flaky to fast and predictable by fixing tests, not by switching them off.',
+            details: [
+                'Median main-branch run 6.6 → 3.6 minutes (Aug → Oct 2026).',
+                'Skipped tests 36 → 9: most fixed and switched back on, a few retired with the owning team’s agreement.',
+                'The test code itself is checked: TypeScript, Prettier and ESLint run on every change, and the risky Playwright rules (missing assertions, forced clicks, un-awaited calls) are errors.',
+                'Traces from every main-branch run published so anyone checks the evidence before guessing at a fix.',
+            ],
+            tags: ['Playwright', 'Testing', 'CI'],
+        },
+        {
             title: 'One frontend monorepo',
             period: '2025–2026',
             summary:
@@ -149,36 +181,10 @@ export const en: Cv = {
                 'Scoped it down on purpose: no big bang, one team at a time, short-term wins first.',
                 '25 micro-frontends and 14 shared packages migrated with their git history; nine of the migrations were mine, the largest at 1,400+ files.',
                 'Leadership pulled the deadline forward a full quarter. We still made it, with every app moved in two quarters.',
-                'Before it: one shared TypeScript, Vite, Vitest, ESLint and Playwright config library every micro-frontend extended, 11 versioned releases.',
+                'Before it: one shared TypeScript, Vite, Vitest, ESLint and Playwright config library every micro-frontend extended, 10 versioned releases.',
                 'After it: ESLint, Prettier, TypeScript, Storybook and Stylelint packages adopted by every app, with dependency updates reviewed weekly.',
             ],
             tags: ['Monorepo', 'pnpm', 'Turborepo', 'Tooling'],
-        },
-        {
-            title: 'One pipeline for every app',
-            period: '2026',
-            summary:
-                'Replaced per-team workflows with a shared PR and production pipeline. Adding a new app is now a registration, not a project.',
-            details: [
-                'Every PR: lint, stylelint, Storybook build, unit and browser tests, coverage, a branch deploy and the tagged end-to-end tests.',
-                'Production deploys only what a merge changed and reports it to Slack automatically.',
-                'Seven per-app production workflows deleted; deploy notifications now say exactly what shipped.',
-                'One PR label spins up a full test environment running that PR’s build.',
-            ],
-            tags: ['GitHub Actions', 'CI/CD', 'DX'],
-        },
-        {
-            title: 'End-to-end suite twice as fast',
-            period: '2026',
-            summary:
-                'Took the core accounting app’s Playwright suite from slow and flaky to fast and boring, without deleting tests.',
-            details: [
-                'Median run time almost halved.',
-                'Three in four skipped tests fixed and switched back on.',
-                'Native locators and state-based waits instead of custom wrappers and timeouts.',
-                'Traces from every main-branch run published so anyone checks the evidence before guessing at a fix.',
-            ],
-            tags: ['Playwright', 'Testing', 'CI'],
         },
         {
             title: 'Product features for the bank team',
@@ -240,8 +246,9 @@ export const en: Cv = {
             summary:
                 'Tripletex (Visma group) is a Norwegian cloud accounting platform used by 150,000+ businesses: a Java core app, with newer parts of the product built as React micro-frontends owned by product teams. A platform team with shared ownership of the frontend baseline: the core app’s frontend and a monorepo that has since grown to 29 micro-frontends and 15 shared packages.',
             details: [
-                'Dependency and security updates, lint and type rules, one continuously deployed pipeline',
-                'Speeding up the core app’s frontend pipeline and removing frontend legacy',
+                'Required checks and a merge queue on every PR: type-check, lint, unit, browser and end-to-end tests',
+                'Core app’s end-to-end suite 6.6 → 3.6 minutes; skipped tests 36 → 9',
+                'Dependency and security updates; every third-party CI action pinned to a commit',
                 'Product teams supported on the company’s design system',
             ],
         },
