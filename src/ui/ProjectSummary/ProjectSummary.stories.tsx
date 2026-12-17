@@ -24,7 +24,7 @@ export const WithPublicLink: StoryObj<typeof ProjectSummary> = {
         await expect(canvas.getAllByRole('img').map((img) => img.getAttribute('alt'))).toEqual([
             crewUi.screenshots[0].alt,
         ]);
-        await expect(canvas.queryByRole('figure')?.querySelector('figcaption')).toBeFalsy();
+        await expect(canvas.getByRole('figure').querySelector('figcaption')).toBeNull();
     },
 };
 
