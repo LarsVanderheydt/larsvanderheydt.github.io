@@ -340,7 +340,7 @@ export const en: Cv = {
                     alt: 'The text-pulse key usage view, with demo data',
                     placeholder: 'Screenshot: text-pulse key usage view, demo data',
                     caption:
-                        'One project’s keys: 14 unused, 9 safe to delete and 5 to check first, each with the reason.',
+                        'One project’s keys: 16 unused, 9 safe to delete and 7 to check first, each with the reason.',
                 },
                 note: 'The code is private; the screenshot shows demo data.',
             },

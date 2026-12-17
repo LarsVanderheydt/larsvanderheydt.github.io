@@ -343,7 +343,7 @@ export const nl: Cv = {
                     alt: 'Het sleutelgebruik in text-pulse, met demodata',
                     placeholder: 'Screenshot: sleutelgebruik in text-pulse, demodata',
                     caption:
-                        'De sleutels van één project: 14 ongebruikt, 9 veilig te verwijderen en 5 eerst na te kijken, elk met de reden.',
+                        'De sleutels van één project: 16 ongebruikt, 9 veilig te verwijderen en 7 eerst na te kijken, elk met de reden.',
                 },
                 note: 'De code is privé; de screenshot toont demodata.',
             },
