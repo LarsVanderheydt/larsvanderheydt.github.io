@@ -235,7 +235,7 @@ export const en: Cv = {
         },
     ],
     projects: {
-        intro: 'Three tools I built and use myself: a design system, and two trackers that show how a design system and UI text are used across a large codebase. [Intro: one sentence on why you build your own tools, in your words.]',
+        intro: 'Three tools I built and use myself: a design system, and two trackers that show how a design system and UI text are used across a large codebase. Each one replaces a guess with an answer, so a cleanup or a change can go ahead without risk.',
         items: [
             {
                 id: 'crew-ui',

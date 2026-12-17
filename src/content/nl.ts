@@ -237,7 +237,7 @@ export const nl: Cv = {
         },
     ],
     projects: {
-        intro: 'Drie tools die ik zelf bouwde en gebruik: een design system, en twee trackers die tonen hoe een design system en UI-teksten gebruikt worden in een grote codebase. [Intro: one sentence on why you build your own tools, in your words.]',
+        intro: 'Drie tools die ik zelf bouwde en gebruik: een design system, en twee trackers die tonen hoe een design system en UI-teksten gebruikt worden in een grote codebase. Elk ervan vervangt een gok door een antwoord, zodat een opkuis of een wijziging zonder risico kan doorgaan.',
         items: [
             {
                 id: 'crew-ui',
