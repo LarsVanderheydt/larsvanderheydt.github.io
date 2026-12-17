@@ -18,7 +18,8 @@ const arrowSteps: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1 };
 const stepped = (index: number, by: number, count: number): number => (index + by + count) % count;
 
 // One modal per page for every screenshot on it. showModal() gives the focus trap, the inert page and
-// focus back on the trigger when it closes; every way of closing goes through dialog.close(), so onClose runs once.
+// focus back on the trigger when it closes. onClose listens to the native close event, so it runs once
+// whichever way the dialog closes.
 export function ScreenshotDialog({ shots, index, onIndexChange, onClose }: Props) {
     const { labels } = useCv();
     const ref = useRef<HTMLDialogElement>(null);
@@ -45,9 +46,10 @@ export function ScreenshotDialog({ shots, index, onIndexChange, onClose }: Props
                 dialog.close();
             }
         };
-        // The dialog fills the viewport, so a click on it and not on its content is a backdrop click.
+        // The dialog fills the viewport, so a click on it and not on its content is a backdrop click. A second
+        // click of a double click lands here right after the first opened the dialog, so it is ignored.
         const onClick = (event: MouseEvent) => {
-            if (event.target === dialog) dialog.close();
+            if (event.target === dialog && event.detail <= 1) dialog.close();
         };
         dialog.addEventListener('keydown', onKeyDown);
         dialog.addEventListener('click', onClick);

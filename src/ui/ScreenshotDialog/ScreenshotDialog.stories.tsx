@@ -60,6 +60,16 @@ export const ClosesOnCloseButton: StoryObj<typeof ScreenshotDialog> = {
     },
 };
 
+export const StaysOpenOnDoubleClickSecondClick: StoryObj<typeof ScreenshotDialog> = {
+    play: async ({ canvas, args }) => {
+        const dialog = canvas.getByRole('dialog');
+        // The second click of the double click that opened it lands on the backdrop.
+        dialog.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 2 }));
+        await expect(dialog).toHaveAttribute('open');
+        await expect(args.onClose).not.toHaveBeenCalled();
+    },
+};
+
 export const ClosesOnBackdrop: StoryObj<typeof ScreenshotDialog> = {
     play: async ({ canvas, userEvent, args }) => {
         const dialog = canvas.getByRole('dialog');

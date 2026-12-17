@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
 import { expect } from 'storybook/test';
 
+import { cvs } from '../../content/cv';
+import type { ProjectId } from '../../routing/page';
 import { ProjectPage } from './ProjectPage';
 
 const meta: Meta<typeof ProjectPage> = { title: 'Pages/Project', component: ProjectPage };
@@ -24,5 +27,32 @@ export const TextPulse: StoryObj<typeof ProjectPage> = {
             '/projects/crew-ui/',
             '/projects/ds-pulse/',
         ]);
+    },
+};
+
+// Stands in for Back/Forward, which swap the id on a ProjectPage that stays mounted.
+function SwitchProject() {
+    const [id, setId] = useState<ProjectId>('text-pulse');
+    return (
+        <>
+            <button type="button" onClick={() => setId('ds-pulse')}>
+                Go to ds-pulse
+            </button>
+            <ProjectPage id={id} />
+        </>
+    );
+}
+
+export const ProjectChangeClosesDialog: StoryObj<typeof ProjectPage> = {
+    render: () => <SwitchProject />,
+    play: async ({ canvas, userEvent }) => {
+        const [, keys] = cvs.en.projects.items[2].screenshots;
+        await userEvent.click(canvas.getByRole('link', { name: `Enlarge: ${keys.alt}` }));
+        await expect(canvas.getByRole('dialog')).toHaveAttribute('open');
+        // The dialog is modal, so the switch happens the way popstate does it: outside the page's own UI.
+        canvas.getByRole('button', { name: 'Go to ds-pulse', hidden: true }).click();
+        await expect(await canvas.findByRole('heading', { level: 2, name: 'ds-pulse' })).toBeVisible();
+        await expect(canvas.queryByRole('dialog')).toBeNull();
+        await expect(document.querySelector('dialog[open]')).toBeNull();
     },
 };

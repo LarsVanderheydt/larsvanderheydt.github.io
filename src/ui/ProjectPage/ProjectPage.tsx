@@ -35,7 +35,8 @@ export function ProjectPage({ id }: Props) {
                     </p>
                 )}
             </section>
-            <ProjectEntry project={project} />
+            {/* Keyed so Back/Forward between projects starts a fresh entry, with no dialog left open. */}
+            <ProjectEntry key={project.id} project={project} />
             <nav className="project-page__more" aria-labelledby="project-more-title">
                 <h2 id="project-more-title">{cv.labels.otherProjects}</h2>
                 <ul>

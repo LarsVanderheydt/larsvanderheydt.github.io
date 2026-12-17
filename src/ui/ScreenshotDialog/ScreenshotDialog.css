@@ -1,3 +1,9 @@
+/* The page behind stays put while the dialog is open; the gutter keeps it from shifting sideways. */
+html:has(.screenshot-dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+}
+
 /* Only when open: a display value on a closed dialog would show it. */
 .screenshot-dialog[open] {
     display: grid;
