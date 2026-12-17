@@ -324,7 +324,7 @@ export const nl: Cv = {
                 kind: 'Analyse van UI-teksten',
                 period: '2026',
                 what: 'De tegenhanger van ds-pulse voor UI-teksten: toont waar elke tekstsleutel gebruikt, geïmporteerd of samengesteld wordt, en welke sleutels nergens meer gebruikt worden.',
-                why: 'In een codebase met bijna 25 jaar geschiedenis durft niemand een tekstsleutel te verwijderen: hij kan tijdens het draaien uit stukken opgebouwd worden, dus ongebruikte tekst stapelt zich op en wordt toch vertaald. Twee eerdere pogingen van backendontwikkelaars liepen vast. text-pulse toont waar elke sleutel gebruikt, geïmporteerd of opgebouwd wordt, zodat een sleutel die niets gebruikt met een gerust hart weg kan. Het is een zusje van ds-pulse, met hetzelfde snelle overzicht en een MCP-server, omdat tekstsleutels anders in de code zitten dan componenten.',
+                why: 'In een codebase met bijna 25 jaar geschiedenis durft niemand een tekstsleutel te verwijderen: hij kan tijdens het draaien uit stukken opgebouwd worden, dus ongebruikte tekst stapelt zich op en wordt toch vertaald. Twee eerdere pogingen van backendontwikkelaars liepen vast. text-pulse toont waar elke sleutel gebruikt, geïmporteerd of opgebouwd wordt, en beoordeelt elke ongebruikte sleutel als veilig te verwijderen of eerst na te kijken, zodat de opkuis elke keer slaagt. Het is een zusje van ds-pulse, met hetzelfde snelle overzicht en een MCP-server, omdat tekstsleutels anders in de code zitten dan componenten.',
                 how: [
                     {
                         title: 'Leest code zoals een compiler',

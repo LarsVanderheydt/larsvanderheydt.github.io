@@ -322,7 +322,7 @@ export const en: Cv = {
                 kind: 'UI text analytics',
                 period: '2026',
                 what: 'The sibling of ds-pulse for UI text: shows where each text key is used, imported or built, and which keys nothing uses any more.',
-                why: 'In a codebase with almost 25 years of history, nobody dares to delete a text key: it might be built from parts at runtime, so unused text piles up and still gets translated. Two earlier attempts by backend developers stalled. text-pulse shows where each key is used, imported or built, so a key nothing uses can go with confidence. It is a sibling of ds-pulse, with the same quick overview and MCP server, because text keys hide in code differently from components.',
+                why: 'In a codebase with almost 25 years of history, nobody dares to delete a text key: it might be built from parts at runtime, so unused text piles up and still gets translated. Two earlier attempts by backend developers stalled. text-pulse shows where each key is used, imported or built, and grades every unused key as safe to delete or one to check first, so the cleanup succeeds every time. It is a sibling of ds-pulse, with the same quick overview and MCP server, because text keys hide in code differently from components.',
                 how: [
                     {
                         title: 'Reads code like a compiler',
