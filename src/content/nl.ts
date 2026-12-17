@@ -324,7 +324,7 @@ export const nl: Cv = {
                 kind: 'Analyse van UI-teksten',
                 period: '2026',
                 what: 'De tegenhanger van ds-pulse voor UI-teksten: toont waar elke tekstsleutel gebruikt, geïmporteerd of samengesteld wordt, en welke sleutels nergens meer gebruikt worden.',
-                why: '[Why: what made unused text keys worth a tool. What happens today when someone wants to delete a key? Why a sibling of ds-pulse and not part of it?]',
+                why: 'In een codebase met bijna 25 jaar geschiedenis durft niemand een tekstsleutel te verwijderen: hij kan tijdens het draaien uit stukken opgebouwd worden, dus ongebruikte tekst stapelt zich op en wordt toch vertaald. Twee eerdere pogingen van backendontwikkelaars liepen vast. text-pulse toont waar elke sleutel gebruikt, geïmporteerd of opgebouwd wordt, zodat een sleutel die niets gebruikt met een gerust hart weg kan. Het is een zusje van ds-pulse, met hetzelfde snelle overzicht en een MCP-server, omdat tekstsleutels anders in de code zitten dan componenten.',
                 how: [
                     {
                         title: 'Leest code zoals een compiler',
@@ -335,7 +335,6 @@ export const nl: Cv = {
                         body: 'Elke sleutel is gebruikt, samengesteld, opgeslagen in een databankkolom of ongebruikt. Elk project krijgt ook een telling van de plaatsen die geen enkele tool kan lezen, zodat het oordeel ongebruikt zegt hoeveel je erop kunt bouwen.',
                     },
                 ],
-                fact: { value: '[n]', label: '[Fact: one number on demo data]' },
                 tags: ['TypeScript', 'Bun', 'Postgres', 'TypeScript-compiler-API', 'tree-sitter'],
                 screenshot: {
                     alt: 'Het sleutelgebruik in text-pulse, met demodata',

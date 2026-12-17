@@ -322,7 +322,7 @@ export const en: Cv = {
                 kind: 'UI text analytics',
                 period: '2026',
                 what: 'The sibling of ds-pulse for UI text: shows where each text key is used, imported or built, and which keys nothing uses any more.',
-                why: '[Why: what made unused text keys worth a tool. What happens today when someone wants to delete a key? Why a sibling of ds-pulse and not part of it?]',
+                why: 'In a codebase with almost 25 years of history, nobody dares to delete a text key: it might be built from parts at runtime, so unused text piles up and still gets translated. Two earlier attempts by backend developers stalled. text-pulse shows where each key is used, imported or built, so a key nothing uses can go with confidence. It is a sibling of ds-pulse, with the same quick overview and MCP server, because text keys hide in code differently from components.',
                 how: [
                     {
                         title: 'Reads code like a compiler',
@@ -333,7 +333,6 @@ export const en: Cv = {
                         body: 'Each key is used, built from parts, stored in a database column, or unused. Every project also gets a count of the places no tool can read, so an unused verdict says how far to trust it.',
                     },
                 ],
-                fact: { value: '[n]', label: '[Fact: one number on demo data]' },
                 tags: ['TypeScript', 'Bun', 'Postgres', 'TypeScript compiler API', 'tree-sitter'],
                 screenshot: {
                     alt: 'The text-pulse key usage view, with demo data',
