@@ -14,11 +14,15 @@ export function ProjectEntry({ project }: Props) {
     return (
         <article className="project-entry" aria-label={project.name}>
             <div className="project-entry__shots">
-                <Screenshot {...first} />
+                <Screenshot {...first} fullSizeLabel={labels.openFullSize} />
                 {rest.length > 0 && (
                     <div className="project-entry__more-shots">
                         {rest.map((shot) => (
-                            <Screenshot key={shot.src ?? shot.placeholder} {...shot} />
+                            <Screenshot
+                                key={shot.src ?? shot.placeholder}
+                                {...shot}
+                                fullSizeLabel={labels.openFullSize}
+                            />
                         ))}
                     </div>
                 )}

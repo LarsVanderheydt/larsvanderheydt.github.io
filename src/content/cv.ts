@@ -107,6 +107,8 @@ export type Cv = {
         // Followed by the project's name.
         readMore: string;
         otherProjects: string;
+        // Followed by the screenshot's alt text, as the name of the link to the full-size image.
+        openFullSize: string;
     };
     // The side nav lists sections in key order, so keep the keys in page order.
     sections: Record<SectionId, { nav: string; title: string }>;

@@ -36,5 +36,24 @@ export const WithImage: StoryObj<typeof Screenshot> = {
         const image = canvas.getByRole('img', { name: shot.alt });
         await expect(image).toHaveAttribute('width', '1600');
         await expect(image).toHaveAttribute('height', '1000');
+        await expect(canvas.queryByRole('link')).toBeNull();
+    },
+};
+
+export const LinkedToFullSize: StoryObj<typeof Screenshot> = {
+    args: { src: '/favicon.svg', fullSizeLabel: 'Open full size' },
+    play: async ({ canvas }) => {
+        const link = canvas.getByRole('link', { name: `Open full size: ${shot.alt}` });
+        await expect(link).toHaveAttribute('href', '/favicon.svg');
+        await expect(link).not.toHaveAttribute('target');
+        await expect(link.querySelector('img')).toHaveAttribute('alt', shot.alt);
+    },
+};
+
+export const PlaceholderNotLinked: StoryObj<typeof Screenshot> = {
+    args: { src: undefined, fullSizeLabel: 'Open full size' },
+    play: async ({ canvas }) => {
+        await expect(canvas.getByText(shot.placeholder)).toBeVisible();
+        await expect(canvas.queryByRole('link')).toBeNull();
     },
 };

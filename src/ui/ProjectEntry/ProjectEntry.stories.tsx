@@ -21,7 +21,10 @@ export const WithoutNote: StoryObj<typeof ProjectEntry> = {
             ...crewUi.how.map((p) => p.title),
         ]);
         await expect(canvas.getByRole('list', { name: 'Built with' })).toBeVisible();
-        await expect(canvas.queryByRole('link')).toBeNull();
+        // The only links are the screenshots' full-size links.
+        await expect(canvas.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(
+            crewUi.screenshots.map((shot) => shot.src),
+        );
     },
 };
 
@@ -29,7 +32,9 @@ export const PrivateCode: StoryObj<typeof ProjectEntry> = {
     args: { project: textPulse },
     play: async ({ canvas }) => {
         await expect(canvas.getByText(textPulse.note ?? '')).toBeVisible();
-        await expect(canvas.queryByRole('link')).toBeNull();
+        await expect(canvas.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(
+            textPulse.screenshots.map((shot) => shot.src),
+        );
         await expect(canvas.getByText(textPulse.screenshots[1]?.caption ?? '')).toBeVisible();
     },
 };
@@ -40,6 +45,9 @@ export const SeveralScreenshots: StoryObj<typeof ProjectEntry> = {
         await expect(canvas.getAllByRole('img').map((img) => img.getAttribute('alt'))).toEqual(
             dsPulse.screenshots.map((shot) => shot.alt),
         );
+        await expect(
+            canvas.getAllByRole('link').map((a) => [a.getAttribute('href'), a.getAttribute('aria-label')]),
+        ).toEqual(dsPulse.screenshots.map((shot) => [shot.src, `Open full size: ${shot.alt}`]));
         await expect(canvas.getAllByRole('figure').map((f) => f.querySelector('figcaption')?.textContent)).toEqual(
             dsPulse.screenshots.map((shot) => shot.caption),
         );

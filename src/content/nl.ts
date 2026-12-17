@@ -19,6 +19,7 @@ export const nl: Cv = {
         builtWith: 'Gebouwd met',
         readMore: 'Meer over',
         otherProjects: 'Andere projecten',
+        openFullSize: 'Op volle grootte openen',
     },
     sections: {
         experience: { nav: 'Werkervaring', title: 'Werkervaring' },

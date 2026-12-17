@@ -19,6 +19,7 @@ export const en: Cv = {
         builtWith: 'Built with',
         readMore: 'Read more about',
         otherProjects: 'Other projects',
+        openFullSize: 'Open full size',
     },
     sections: {
         experience: { nav: 'Experience', title: 'Experience' },

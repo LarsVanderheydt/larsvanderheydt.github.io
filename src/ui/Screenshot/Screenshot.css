@@ -20,6 +20,11 @@
     box-shadow: 0 0 0 1px var(--line);
 }
 
+.screenshot__link {
+    display: block;
+    border-radius: var(--radius);
+}
+
 .screenshot__label {
     max-width: 30ch;
     color: var(--muted);
