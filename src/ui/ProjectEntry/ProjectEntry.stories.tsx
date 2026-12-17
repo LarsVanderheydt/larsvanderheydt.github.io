@@ -4,7 +4,7 @@ import { expect } from 'storybook/test';
 import { cvs } from '../../content/cv';
 import { ProjectEntry } from './ProjectEntry';
 
-const [crewUi, , textPulse] = cvs.en.projects.items;
+const [crewUi, dsPulse, textPulse] = cvs.en.projects.items;
 
 const meta: Meta<typeof ProjectEntry> = { title: 'UI/ProjectEntry', component: ProjectEntry };
 export default meta;
@@ -30,6 +30,18 @@ export const PrivateCode: StoryObj<typeof ProjectEntry> = {
     play: async ({ canvas }) => {
         await expect(canvas.getByText(textPulse.note ?? '')).toBeVisible();
         await expect(canvas.queryByRole('link')).toBeNull();
-        await expect(canvas.getByText(textPulse.screenshot.caption ?? '')).toBeVisible();
+        await expect(canvas.getByText(textPulse.screenshots[1]?.caption ?? '')).toBeVisible();
+    },
+};
+
+export const SeveralScreenshots: StoryObj<typeof ProjectEntry> = {
+    args: { project: dsPulse },
+    play: async ({ canvas }) => {
+        await expect(canvas.getAllByRole('img').map((img) => img.getAttribute('alt'))).toEqual(
+            dsPulse.screenshots.map((shot) => shot.alt),
+        );
+        await expect(canvas.getAllByRole('figure').map((f) => f.querySelector('figcaption')?.textContent)).toEqual(
+            dsPulse.screenshots.map((shot) => shot.caption),
+        );
     },
 };

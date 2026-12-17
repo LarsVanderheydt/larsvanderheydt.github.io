@@ -3,6 +3,18 @@
     gap: 2rem;
 }
 
+.project-entry__shots {
+    display: grid;
+    gap: 2rem;
+}
+
+.project-entry__more-shots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 2.5rem;
+    align-items: start;
+}
+
 .project-entry__cols {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -64,6 +76,10 @@
 }
 
 @media (max-width: 56rem) {
+    .project-entry__more-shots {
+        grid-template-columns: 1fr;
+    }
+
     .project-entry__cols {
         grid-template-columns: 1fr;
         gap: 2rem;

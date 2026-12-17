@@ -5,18 +5,19 @@ import { cvs } from '../../content/cv';
 import { Screenshot } from './Screenshot';
 
 const [project] = cvs.en.projects.items;
+const [shot] = project.screenshots;
 
 const meta: Meta<typeof Screenshot> = {
     title: 'UI/Screenshot',
     component: Screenshot,
-    args: project.screenshot,
+    args: shot,
 };
 export default meta;
 
 export const Placeholder: StoryObj<typeof Screenshot> = {
     args: { src: undefined },
     play: async ({ canvas }) => {
-        await expect(canvas.getByText(project.screenshot.placeholder)).toBeVisible();
+        await expect(canvas.getByText(shot.placeholder)).toBeVisible();
         await expect(canvas.queryByRole('img')).toBeNull();
     },
 };
@@ -32,7 +33,7 @@ export const Small: StoryObj<typeof Screenshot> = {
 export const WithImage: StoryObj<typeof Screenshot> = {
     args: { src: '/favicon.svg' },
     play: async ({ canvas }) => {
-        const image = canvas.getByRole('img', { name: project.screenshot.alt });
+        const image = canvas.getByRole('img', { name: shot.alt });
         await expect(image).toHaveAttribute('width', '1600');
         await expect(image).toHaveAttribute('height', '1000');
     },

@@ -41,7 +41,7 @@ export function ProjectSummary({ project }: Props) {
                     )}
                 </p>
             </div>
-            <Screenshot {...project.screenshot} caption={undefined} size="small" />
+            <Screenshot {...project.screenshots[0]} caption={undefined} size="small" />
         </article>
     );
 }

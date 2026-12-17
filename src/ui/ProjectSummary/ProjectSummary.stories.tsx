@@ -21,7 +21,10 @@ export const WithPublicLink: StoryObj<typeof ProjectSummary> = {
             'href',
             'https://larsvanderheydt.github.io/storybook/',
         );
-        await expect(canvas.getByRole('img', { name: crewUi.screenshot.alt })).toBeVisible();
+        await expect(canvas.getAllByRole('img').map((img) => img.getAttribute('alt'))).toEqual([
+            crewUi.screenshots[0].alt,
+        ]);
+        await expect(canvas.queryByRole('figure')?.querySelector('figcaption')).toBeFalsy();
     },
 };
 
@@ -32,7 +35,7 @@ export const PrivateCode: StoryObj<typeof ProjectSummary> = {
             'href',
             '/projects/ds-pulse/',
         );
-        await expect(canvas.getByText('The code is private; the screenshot shows demo data.')).toBeVisible();
+        await expect(canvas.getByText('The code is private; the screenshots show demo data.')).toBeVisible();
         await expect(canvas.getAllByRole('link')).toHaveLength(1);
     },
 };

@@ -9,10 +9,20 @@ type Props = { project: Project };
 // The full entry under a project page's intro, which already shows the name, kind, what it is and any public link.
 export function ProjectEntry({ project }: Props) {
     const { labels } = useCv();
+    const [first, ...rest] = project.screenshots;
 
     return (
         <article className="project-entry" aria-label={project.name}>
-            <Screenshot {...project.screenshot} />
+            <div className="project-entry__shots">
+                <Screenshot {...first} />
+                {rest.length > 0 && (
+                    <div className="project-entry__more-shots">
+                        {rest.map((shot) => (
+                            <Screenshot key={shot.src ?? shot.placeholder} {...shot} />
+                        ))}
+                    </div>
+                )}
+            </div>
             <div className="project-entry__cols">
                 <div className="project-entry__col">
                     <h3>{labels.projectWhy}</h3>

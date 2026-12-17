@@ -273,13 +273,22 @@ export const nl: Cv = {
                     'ESLint- en Stylelint-plugins',
                     'CSS custom properties',
                 ],
-                screenshot: {
-                    src: '/projects/crew-ui-overview.png',
-                    alt: 'Het overzicht van @crew/ui in Storybook: dekkingscijfers en een live weergave van elk component',
-                    placeholder: 'Screenshot: het overzicht van @crew/ui in Storybook',
-                    caption:
-                        'Het overzicht in Storybook: elk component met een live weergave, en of de docspagina, regels, stories en tests er zijn.',
-                },
+                screenshots: [
+                    {
+                        src: '/projects/crew-ui-overview.png',
+                        alt: 'Het overzicht van @crew/ui in Storybook: dekkingscijfers en een live weergave van elk component',
+                        placeholder: 'Screenshot: het overzicht van @crew/ui in Storybook',
+                        caption:
+                            'Het overzicht in Storybook: elk component met een live weergave, en of de docspagina, regels, stories en tests er zijn.',
+                    },
+                    {
+                        src: '/projects/crew-ui-button.png',
+                        alt: 'De docspagina van Button in de Storybook van @crew/ui: de importregel, het pad naar het regelbestand voor agents en een live voorbeeld',
+                        placeholder: 'Screenshot: de docspagina van Button in de Storybook van @crew/ui',
+                        caption:
+                            'De docspagina van Button: de import, het regelbestand voor agents en het component in een echte layout.',
+                    },
+                ],
                 link: {
                     label: 'Blader door de componenten in Storybook',
                     href: 'https://larsvanderheydt.github.io/storybook/',
@@ -311,14 +320,30 @@ export const nl: Cv = {
                     },
                 ],
                 tags: ['TypeScript', 'Bun', 'Postgres', 'MCP', 'Git'],
-                screenshot: {
-                    src: '/projects/ds-pulse-component.png',
-                    alt: 'De pagina van een component in ds-pulse, met demodata',
-                    placeholder: 'Screenshot: de pagina van een component in ds-pulse, demodata',
-                    caption:
-                        'De pagina van een component: wat verouderd is, welke apps het gebruiken en op welke release.',
-                },
-                note: 'De code is privé; de screenshot toont demodata.',
+                screenshots: [
+                    {
+                        src: '/projects/ds-pulse-overview.png',
+                        alt: 'Het overzicht in ds-pulse, met demodata: een gerangschikte actielijst boven de cijfers over gebruik, hacks en achterstand op versies',
+                        placeholder: 'Screenshot: het overzicht in ds-pulse, demodata',
+                        caption:
+                            'Het overzicht: een gerangschikte lijst van wat te migreren, plus gebruik, hacks en achterstand op versies.',
+                    },
+                    {
+                        src: '/projects/ds-pulse-component.png',
+                        alt: 'De pagina van een component in ds-pulse, met demodata',
+                        placeholder: 'Screenshot: de pagina van een component in ds-pulse, demodata',
+                        caption:
+                            'De pagina van een component: wat verouderd is, welke apps het gebruiken en op welke release.',
+                    },
+                    {
+                        src: '/projects/ds-pulse-consumers.png',
+                        alt: 'De pagina met afnemers in ds-pulse, met demodata: elke release met haar wijzigingen en de apps die erop zitten',
+                        placeholder: 'Screenshot: de pagina met afnemers in ds-pulse, demodata',
+                        caption:
+                            'Releases en de apps die erop zitten: wat elke release veranderde en wie ze nog niet heeft opgepikt.',
+                    },
+                ],
+                note: 'De code is privé; de screenshots tonen demodata.',
             },
             {
                 id: 'text-pulse',
@@ -338,14 +363,23 @@ export const nl: Cv = {
                     },
                 ],
                 tags: ['TypeScript', 'Bun', 'Postgres', 'TypeScript-compiler-API', 'tree-sitter'],
-                screenshot: {
-                    src: '/projects/text-pulse-keys.png',
-                    alt: 'Het sleutelgebruik in text-pulse, met demodata',
-                    placeholder: 'Screenshot: sleutelgebruik in text-pulse, demodata',
-                    caption:
-                        'De sleutels van één project: 16 ongebruikt, 9 veilig te verwijderen en 7 eerst na te kijken, elk met de reden.',
-                },
-                note: 'De code is privé; de screenshot toont demodata.',
+                screenshots: [
+                    {
+                        src: '/projects/text-pulse-overview.png',
+                        alt: 'Het overzicht in text-pulse, met demodata: aantallen sleutels per repository en een tabel met projecten',
+                        placeholder: 'Screenshot: het overzicht in text-pulse, demodata',
+                        caption:
+                            'De sleutels van elke repository, hoeveel er goedgekeurd zijn en hoeveel veilig te verwijderen.',
+                    },
+                    {
+                        src: '/projects/text-pulse-keys.png',
+                        alt: 'Het sleutelgebruik in text-pulse, met demodata',
+                        placeholder: 'Screenshot: sleutelgebruik in text-pulse, demodata',
+                        caption:
+                            'De sleutels van één project: 16 ongebruikt, 9 veilig te verwijderen en 7 eerst na te kijken, elk met de reden.',
+                    },
+                ],
+                note: 'De code is privé; de screenshots tonen demodata.',
             },
         ],
     },

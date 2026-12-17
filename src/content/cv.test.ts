@@ -59,6 +59,11 @@ describe.each(languages)('cv content (%s)', (_, cv) => {
         expect(cv.projects.items.filter((p) => (p.link === undefined) === (p.note === undefined))).toEqual([]);
     });
 
+    it('gives every project at least one screenshot, each with a caption', () => {
+        expect(cv.projects.items.filter((p) => p.screenshots.length === 0)).toEqual([]);
+        expect(cv.projects.items.flatMap((p) => p.screenshots).filter((shot) => !shot.caption)).toEqual([]);
+    });
+
     it('uses no em dashes', () => {
         expect(JSON.stringify(cv)).not.toContain('—');
     });
@@ -90,8 +95,7 @@ const shape = (cv: Cv): unknown => ({
         p.how.length,
         p.fact?.value,
         p.tags.length,
-        p.screenshot.src,
-        p.screenshot.caption !== undefined,
+        p.screenshots.map((shot) => [shot.src, shot.caption !== undefined]),
         p.link?.href,
         p.note !== undefined,
     ]),

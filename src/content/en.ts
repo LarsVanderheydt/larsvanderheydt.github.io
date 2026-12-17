@@ -271,13 +271,22 @@ export const en: Cv = {
                     'ESLint and Stylelint plugins',
                     'CSS custom properties',
                 ],
-                screenshot: {
-                    src: '/projects/crew-ui-overview.png',
-                    alt: 'The @crew/ui overview in Storybook: coverage counts and a live render of each component',
-                    placeholder: 'Screenshot: the @crew/ui overview in Storybook',
-                    caption:
-                        'The overview in Storybook: every component with a live render, and whether its docs page, rules, stories and tests are in place.',
-                },
+                screenshots: [
+                    {
+                        src: '/projects/crew-ui-overview.png',
+                        alt: 'The @crew/ui overview in Storybook: coverage counts and a live render of each component',
+                        placeholder: 'Screenshot: the @crew/ui overview in Storybook',
+                        caption:
+                            'The overview in Storybook: every component with a live render, and whether its docs page, rules, stories and tests are in place.',
+                    },
+                    {
+                        src: '/projects/crew-ui-button.png',
+                        alt: 'The Button docs page in the @crew/ui Storybook: the import line, the path to its agent rules file and a live example',
+                        placeholder: 'Screenshot: the Button docs page in the @crew/ui Storybook',
+                        caption:
+                            'Button’s docs page: the import, its agent rules file, and the component in a real layout.',
+                    },
+                ],
                 link: {
                     label: 'Browse the components in Storybook',
                     href: 'https://larsvanderheydt.github.io/storybook/',
@@ -309,13 +318,29 @@ export const en: Cv = {
                     },
                 ],
                 tags: ['TypeScript', 'Bun', 'Postgres', 'MCP', 'Git'],
-                screenshot: {
-                    src: '/projects/ds-pulse-component.png',
-                    alt: 'A component’s page in ds-pulse, with demo data',
-                    placeholder: 'Screenshot: a component’s page in ds-pulse, demo data',
-                    caption: 'A component’s page: its deprecations, which apps use it, and at which release.',
-                },
-                note: 'The code is private; the screenshot shows demo data.',
+                screenshots: [
+                    {
+                        src: '/projects/ds-pulse-overview.png',
+                        alt: 'The ds-pulse overview, with demo data: a ranked action list above the adoption, hacks and version drift numbers',
+                        placeholder: 'Screenshot: the ds-pulse overview, demo data',
+                        caption:
+                            'The overview: a ranked action list of what to migrate, plus adoption, hacks and version drift.',
+                    },
+                    {
+                        src: '/projects/ds-pulse-component.png',
+                        alt: 'A component’s page in ds-pulse, with demo data',
+                        placeholder: 'Screenshot: a component’s page in ds-pulse, demo data',
+                        caption: 'A component’s page: its deprecations, which apps use it, and at which release.',
+                    },
+                    {
+                        src: '/projects/ds-pulse-consumers.png',
+                        alt: 'The ds-pulse consumers page, with demo data: each release with its changes and the apps on it',
+                        placeholder: 'Screenshot: the ds-pulse consumers page, demo data',
+                        caption:
+                            'Releases and the apps on them: what each release changed and who has not picked it up.',
+                    },
+                ],
+                note: 'The code is private; the screenshots show demo data.',
             },
             {
                 id: 'text-pulse',
@@ -335,14 +360,22 @@ export const en: Cv = {
                     },
                 ],
                 tags: ['TypeScript', 'Bun', 'Postgres', 'TypeScript compiler API', 'tree-sitter'],
-                screenshot: {
-                    src: '/projects/text-pulse-keys.png',
-                    alt: 'The text-pulse key usage view, with demo data',
-                    placeholder: 'Screenshot: text-pulse key usage view, demo data',
-                    caption:
-                        'One project’s keys: 16 unused, 9 safe to delete and 7 to check first, each with the reason.',
-                },
-                note: 'The code is private; the screenshot shows demo data.',
+                screenshots: [
+                    {
+                        src: '/projects/text-pulse-overview.png',
+                        alt: 'The text-pulse overview, with demo data: key counts per repository and a table of projects',
+                        placeholder: 'Screenshot: the text-pulse overview, demo data',
+                        caption: 'Every repository’s keys, how many are approved, and how many are safe to delete.',
+                    },
+                    {
+                        src: '/projects/text-pulse-keys.png',
+                        alt: 'The text-pulse key usage view, with demo data',
+                        placeholder: 'Screenshot: text-pulse key usage view, demo data',
+                        caption:
+                            'One project’s keys: 16 unused, 9 safe to delete and 7 to check first, each with the reason.',
+                    },
+                ],
+                note: 'The code is private; the screenshots show demo data.',
             },
         ],
     },

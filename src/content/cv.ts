@@ -54,7 +54,8 @@ export type Project = {
     // Left out when the screenshot says more than one number would.
     fact?: Stat;
     tags: string[];
-    screenshot: ScreenshotContent;
+    // The CV shows only the first, small; the project page shows them all.
+    screenshots: [ScreenshotContent, ...ScreenshotContent[]];
     // A public link, or a note on why there is none.
     link?: { label: string; href: string };
     note?: string;
