@@ -245,7 +245,7 @@ export const nl: Cv = {
                 kind: 'Design system',
                 period: '2026',
                 what: 'Een React-componentenbibliotheek met een eigen Storybook, tests en een regelpagina voor elke component, uitgebracht als package met een versienummer.',
-                why: '[Why: the problem you saw. What did you want from a component library that you could not try at work? What does an AI assistant need from a design system that a person gets by asking a colleague?]',
+                why: 'Ik wilde een plek om te testen hoe een design system moet werken als de code grotendeels met een AI-assistent geschreven wordt. Een assistent kan geen collega vragen wanneer je een component gebruikt, dus elk component krijgt een pagina met regels, en een linter bewaakt de meeste daarvan.',
                 how: [
                     {
                         title: 'Eén regelpagina per component',

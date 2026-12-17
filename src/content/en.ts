@@ -243,7 +243,7 @@ export const en: Cv = {
                 kind: 'Design system',
                 period: '2026',
                 what: 'A React component library with its own Storybook, tests and a rules page for every component, released as a versioned package.',
-                why: '[Why: the problem you saw. What did you want from a component library that you could not try at work? What does an AI assistant need from a design system that a person gets by asking a colleague?]',
+                why: 'I wanted a place to test how a design system should work when the code is mostly written with an AI assistant. An assistant can’t ask a colleague when to use a component, so each one ships a rules page, and a linter enforces most rules.',
                 how: [
                     {
                         title: 'One rules page per component',
