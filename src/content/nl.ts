@@ -312,9 +312,11 @@ export const nl: Cv = {
                 ],
                 tags: ['TypeScript', 'Bun', 'Postgres', 'MCP', 'Git'],
                 screenshot: {
+                    src: '/projects/ds-pulse-component.png',
                     alt: 'De pagina van een component in ds-pulse, met demodata',
                     placeholder: 'Screenshot: de pagina van een component in ds-pulse, demodata',
-                    caption: '[Caption: what the screenshot shows, one line.]',
+                    caption:
+                        'De pagina van een component: wat verouderd is, welke apps het gebruiken en op welke release.',
                 },
                 note: 'De code is privé; de screenshot toont demodata.',
             },

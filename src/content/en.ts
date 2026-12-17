@@ -310,9 +310,10 @@ export const en: Cv = {
                 ],
                 tags: ['TypeScript', 'Bun', 'Postgres', 'MCP', 'Git'],
                 screenshot: {
+                    src: '/projects/ds-pulse-component.png',
                     alt: 'A component’s page in ds-pulse, with demo data',
                     placeholder: 'Screenshot: a component’s page in ds-pulse, demo data',
-                    caption: '[Caption: what the screenshot shows, one line.]',
+                    caption: 'A component’s page: its deprecations, which apps use it, and at which release.',
                 },
                 note: 'The code is private; the screenshot shows demo data.',
             },
