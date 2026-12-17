@@ -339,9 +339,11 @@ export const nl: Cv = {
                 ],
                 tags: ['TypeScript', 'Bun', 'Postgres', 'TypeScript-compiler-API', 'tree-sitter'],
                 screenshot: {
+                    src: '/projects/text-pulse-keys.png',
                     alt: 'Het sleutelgebruik in text-pulse, met demodata',
                     placeholder: 'Screenshot: sleutelgebruik in text-pulse, demodata',
-                    caption: '[Caption: what the screenshot shows, one line.]',
+                    caption:
+                        'De sleutels van één project: 14 ongebruikt, 9 veilig te verwijderen en 5 eerst na te kijken, elk met de reden.',
                 },
                 note: 'De code is privé; de screenshot toont demodata.',
             },

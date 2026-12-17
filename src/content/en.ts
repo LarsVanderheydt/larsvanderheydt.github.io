@@ -336,9 +336,11 @@ export const en: Cv = {
                 ],
                 tags: ['TypeScript', 'Bun', 'Postgres', 'TypeScript compiler API', 'tree-sitter'],
                 screenshot: {
+                    src: '/projects/text-pulse-keys.png',
                     alt: 'The text-pulse key usage view, with demo data',
                     placeholder: 'Screenshot: text-pulse key usage view, demo data',
-                    caption: '[Caption: what the screenshot shows, one line.]',
+                    caption:
+                        'One project’s keys: 14 unused, 9 safe to delete and 5 to check first, each with the reason.',
                 },
                 note: 'The code is private; the screenshot shows demo data.',
             },
