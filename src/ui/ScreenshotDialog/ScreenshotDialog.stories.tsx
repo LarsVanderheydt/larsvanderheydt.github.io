@@ -1,0 +1,70 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, fn, waitFor } from 'storybook/test';
+
+import { cvs } from '../../content/cv';
+import { ScreenshotDialog } from './ScreenshotDialog';
+
+const dsPulse = cvs.en.projects.items[1];
+const [first, , last] = dsPulse.screenshots;
+
+const meta: Meta<typeof ScreenshotDialog> = {
+    title: 'UI/ScreenshotDialog',
+    component: ScreenshotDialog,
+    args: { shots: dsPulse.screenshots, index: 0, onIndexChange: fn(), onClose: fn() },
+};
+export default meta;
+
+export const Open: StoryObj<typeof ScreenshotDialog> = {
+    play: async ({ canvas }) => {
+        const dialog = canvas.getByRole('dialog', { name: first.caption });
+        await expect(dialog).toHaveAttribute('open');
+        await expect(dialog.querySelector('img')).toHaveAttribute('src', first.src);
+        await expect(dialog.querySelector('img')).toHaveAttribute('alt', first.alt);
+        // waitFor: the dialog fades in from opacity 0.
+        await waitFor(() => expect(canvas.getByText(first.caption ?? '')).toBeVisible());
+        await expect(canvas.getByRole('button', { name: 'Close' })).toHaveFocus();
+    },
+};
+
+export const Closed: StoryObj<typeof ScreenshotDialog> = {
+    args: { index: null },
+    play: async ({ canvas }) => {
+        await expect(canvas.queryByRole('dialog')).toBeNull();
+    },
+};
+
+export const StepsAndWraps: StoryObj<typeof ScreenshotDialog> = {
+    play: async ({ canvas, userEvent, args }) => {
+        await userEvent.click(canvas.getByRole('button', { name: /Next/ }));
+        await expect(args.onIndexChange).toHaveBeenLastCalledWith(1);
+        await userEvent.keyboard('{ArrowLeft}');
+        await expect(args.onIndexChange).toHaveBeenLastCalledWith(dsPulse.screenshots.indexOf(last));
+    },
+};
+
+export const ClosesOnEscape: StoryObj<typeof ScreenshotDialog> = {
+    play: async ({ canvas, userEvent, args }) => {
+        const dialog = canvas.getByRole('dialog');
+        await userEvent.keyboard('{Escape}');
+        await waitFor(() => expect(args.onClose).toHaveBeenCalledOnce());
+        await expect(dialog).not.toHaveAttribute('open');
+    },
+};
+
+export const ClosesOnCloseButton: StoryObj<typeof ScreenshotDialog> = {
+    play: async ({ canvas, userEvent, args }) => {
+        const dialog = canvas.getByRole('dialog');
+        await userEvent.click(canvas.getByRole('button', { name: 'Close' }));
+        await waitFor(() => expect(args.onClose).toHaveBeenCalledOnce());
+        await expect(dialog).not.toHaveAttribute('open');
+    },
+};
+
+export const ClosesOnBackdrop: StoryObj<typeof ScreenshotDialog> = {
+    play: async ({ canvas, userEvent, args }) => {
+        const dialog = canvas.getByRole('dialog');
+        await userEvent.pointer({ keys: '[MouseLeft]', target: dialog, coords: { clientX: 5, clientY: 5 } });
+        await waitFor(() => expect(args.onClose).toHaveBeenCalledOnce());
+        await expect(dialog).not.toHaveAttribute('open');
+    },
+};

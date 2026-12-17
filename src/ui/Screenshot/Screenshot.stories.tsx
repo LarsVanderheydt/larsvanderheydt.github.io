@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect } from 'storybook/test';
+import { expect, fn } from 'storybook/test';
 
 import { cvs } from '../../content/cv';
 import { Screenshot } from './Screenshot';
@@ -40,18 +40,21 @@ export const WithImage: StoryObj<typeof Screenshot> = {
     },
 };
 
-export const LinkedToFullSize: StoryObj<typeof Screenshot> = {
-    args: { src: '/favicon.svg', fullSizeLabel: 'Open full size' },
-    play: async ({ canvas }) => {
-        const link = canvas.getByRole('link', { name: `Open full size: ${shot.alt}` });
+export const Enlargeable: StoryObj<typeof Screenshot> = {
+    args: { src: '/favicon.svg', enlarge: { label: 'Enlarge', onOpen: fn() } },
+    play: async ({ canvas, userEvent, args }) => {
+        const link = canvas.getByRole('link', { name: `Enlarge: ${shot.alt}` });
         await expect(link).toHaveAttribute('href', '/favicon.svg');
         await expect(link).not.toHaveAttribute('target');
         await expect(link.querySelector('img')).toHaveAttribute('alt', shot.alt);
+        await userEvent.click(link);
+        await expect(args.enlarge?.onOpen).toHaveBeenCalledOnce();
+        await expect(link).toHaveFocus();
     },
 };
 
 export const PlaceholderNotLinked: StoryObj<typeof Screenshot> = {
-    args: { src: undefined, fullSizeLabel: 'Open full size' },
+    args: { src: undefined, enlarge: { label: 'Enlarge', onOpen: fn() } },
     play: async ({ canvas }) => {
         await expect(canvas.getByText(shot.placeholder)).toBeVisible();
         await expect(canvas.queryByRole('link')).toBeNull();

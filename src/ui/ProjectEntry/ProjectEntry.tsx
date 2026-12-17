@@ -1,6 +1,9 @@
-import type { Project } from '../../content/cv';
+import { useState } from 'react';
+
+import type { Project, ScreenshotContent } from '../../content/cv';
 import { useCv } from '../../i18n/CvContext';
 import { Screenshot } from '../Screenshot/Screenshot';
+import { ScreenshotDialog } from '../ScreenshotDialog/ScreenshotDialog';
 import { StatList } from '../StatList/StatList';
 import './ProjectEntry.css';
 
@@ -10,23 +13,26 @@ type Props = { project: Project };
 export function ProjectEntry({ project }: Props) {
     const { labels } = useCv();
     const [first, ...rest] = project.screenshots;
+    const viewable = project.screenshots.filter((shot) => shot.src);
+    const [open, setOpen] = useState<number | null>(null);
+    const enlarge = (shot: ScreenshotContent) => ({
+        label: labels.enlarge,
+        onOpen: () => setOpen(viewable.indexOf(shot)),
+    });
 
     return (
         <article className="project-entry" aria-label={project.name}>
             <div className="project-entry__shots">
-                <Screenshot {...first} fullSizeLabel={labels.openFullSize} />
+                <Screenshot {...first} enlarge={enlarge(first)} />
                 {rest.length > 0 && (
                     <div className="project-entry__more-shots">
                         {rest.map((shot) => (
-                            <Screenshot
-                                key={shot.src ?? shot.placeholder}
-                                {...shot}
-                                fullSizeLabel={labels.openFullSize}
-                            />
+                            <Screenshot key={shot.src ?? shot.placeholder} {...shot} enlarge={enlarge(shot)} />
                         ))}
                     </div>
                 )}
             </div>
+            <ScreenshotDialog shots={viewable} index={open} onIndexChange={setOpen} onClose={() => setOpen(null)} />
             <div className="project-entry__cols">
                 <div className="project-entry__col">
                     <h3>{labels.projectWhy}</h3>

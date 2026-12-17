@@ -1,0 +1,81 @@
+/* Only when open: a display value on a closed dialog would show it. */
+.screenshot-dialog[open] {
+    display: grid;
+    place-items: center;
+}
+
+.screenshot-dialog {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: 4rem 1rem 1rem;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+}
+
+.screenshot-dialog::backdrop {
+    background: rgb(5 8 14 / 90%);
+}
+
+.screenshot-dialog__close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+
+.screenshot-dialog__figure {
+    display: grid;
+    gap: 0.75rem;
+    width: fit-content;
+    max-width: 95vw;
+    margin: 0;
+    padding: 0.75rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.screenshot-dialog__image {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: calc(90dvh - 7rem);
+    object-fit: contain;
+    box-shadow: 0 0 0 1px var(--line);
+}
+
+/* Sized by the image, so a long caption wraps instead of widening the frame. */
+.screenshot-dialog__foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    contain: inline-size;
+}
+
+.screenshot-dialog__foot figcaption {
+    flex: 1 1 20rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.screenshot-dialog__steps {
+    display: flex;
+    gap: 0.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .screenshot-dialog[open],
+    .screenshot-dialog[open]::backdrop {
+        animation: screenshot-dialog-fade 150ms ease-out;
+    }
+}
+
+@keyframes screenshot-dialog-fade {
+    from {
+        opacity: 0;
+    }
+}

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect } from 'storybook/test';
+import { expect, waitFor } from 'storybook/test';
 
 import { cvs } from '../../content/cv';
 import { ProjectEntry } from './ProjectEntry';
@@ -47,9 +47,29 @@ export const SeveralScreenshots: StoryObj<typeof ProjectEntry> = {
         );
         await expect(
             canvas.getAllByRole('link').map((a) => [a.getAttribute('href'), a.getAttribute('aria-label')]),
-        ).toEqual(dsPulse.screenshots.map((shot) => [shot.src, `Open full size: ${shot.alt}`]));
+        ).toEqual(dsPulse.screenshots.map((shot) => [shot.src, `Enlarge: ${shot.alt}`]));
         await expect(canvas.getAllByRole('figure').map((f) => f.querySelector('figcaption')?.textContent)).toEqual(
             dsPulse.screenshots.map((shot) => shot.caption),
         );
+    },
+};
+
+export const EnlargeInDialog: StoryObj<typeof ProjectEntry> = {
+    args: { project: dsPulse },
+    play: async ({ canvas, userEvent }) => {
+        const [, second, third] = dsPulse.screenshots;
+        const trigger = canvas.getByRole('link', { name: `Enlarge: ${second.alt}` });
+        await userEvent.click(trigger);
+        const dialog = canvas.getByRole('dialog', { name: second.caption });
+        await expect(dialog).toHaveAttribute('open');
+        await expect(dialog.querySelector('img')).toHaveAttribute('src', second.src);
+
+        await userEvent.click(canvas.getByRole('button', { name: /Next/ }));
+        // waitFor: the dialog fades in from opacity 0.
+        await waitFor(() => expect(canvas.getByRole('dialog', { name: third.caption })).toBeVisible());
+
+        await userEvent.keyboard('{Escape}');
+        await waitFor(() => expect(dialog).not.toHaveAttribute('open'));
+        await expect(trigger).toHaveFocus();
     },
 };
