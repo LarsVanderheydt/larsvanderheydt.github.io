@@ -23,9 +23,11 @@ export function ProjectSummary({ project }: Props) {
                     </p>
                 </header>
                 <p className="project-summary__what">{project.what}</p>
-                <p className="project-summary__fact">
-                    <strong>{project.fact.value}</strong> {project.fact.label}
-                </p>
+                {project.fact && (
+                    <p className="project-summary__fact">
+                        <strong>{project.fact.value}</strong> {project.fact.label}
+                    </p>
+                )}
                 <p className="project-summary__links">
                     <a className="project-link" href={pagePaths[`project:${project.id}`]}>
                         {labels.readMore} {project.name} <span aria-hidden="true">→</span>

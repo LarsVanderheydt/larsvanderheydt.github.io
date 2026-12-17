@@ -272,9 +272,11 @@ export const en: Cv = {
                     'CSS custom properties',
                 ],
                 screenshot: {
-                    alt: 'One @crew/ui component’s rules page in Storybook',
-                    placeholder: 'Screenshot: @crew/ui in Storybook, one component’s rules page',
-                    caption: '[Caption: what the screenshot shows, one line.]',
+                    src: '/projects/crew-ui-overview.png',
+                    alt: 'The @crew/ui overview in Storybook: coverage counts and a live render of each component',
+                    placeholder: 'Screenshot: the @crew/ui overview in Storybook',
+                    caption:
+                        'The overview in Storybook: every component with a live render, and whether its docs page, rules, stories and tests are in place.',
                 },
                 link: {
                     label: 'Browse the components in Storybook',
@@ -287,7 +289,7 @@ export const en: Cv = {
                 kind: 'Design-system analytics',
                 period: '2026',
                 what: 'Measures how a design system is adopted across a company’s git history, commit by commit, so you can see where adoption grows, stalls or gets worked around.',
-                why: '[Why: the question nobody could answer. Who asked how the design system is used, and what did they decide on a guess before? Why the whole git history and not one snapshot?]',
+                why: 'Domain teams have dashboards, logs and a data warehouse to see how their features are used. The platform team had nothing like it for the design system. I wanted every role to find its own answers: a designer which components teams reach for, a developer what a change would touch, a lead where adoption stalls. Reading the whole git history shows progress over time, so you can tell a component that was used and then dropped from one that was never used at all.',
                 how: [
                     {
                         title: 'Built from git history',
@@ -306,14 +308,10 @@ export const en: Cv = {
                         body: 'A web console, a JSON API, SQL and an MCP server read the same data, so an editor or an AI assistant can ask it questions too. Another company or design system is one config file.',
                     },
                 ],
-                fact: {
-                    value: '[n]',
-                    label: '[Fact: one number on demo data, for example the commits one scan walks through, or how many questions the MCP server answers]',
-                },
                 tags: ['TypeScript', 'Bun', 'Postgres', 'MCP', 'Git'],
                 screenshot: {
-                    alt: 'The ds-pulse adoption view, with demo data',
-                    placeholder: 'Screenshot: ds-pulse adoption view, demo data',
+                    alt: 'A component’s page in ds-pulse, with demo data',
+                    placeholder: 'Screenshot: a component’s page in ds-pulse, demo data',
                     caption: '[Caption: what the screenshot shows, one line.]',
                 },
                 note: 'The code is private; the screenshot shows demo data.',

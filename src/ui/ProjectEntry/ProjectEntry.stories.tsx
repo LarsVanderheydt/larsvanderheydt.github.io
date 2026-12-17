@@ -17,7 +17,7 @@ export const WithoutNote: StoryObj<typeof ProjectEntry> = {
             'How it works',
         ]);
         await expect(canvas.getAllByRole('term').map((t) => t.textContent)).toEqual([
-            crewUi.fact.label,
+            ...(crewUi.fact ? [crewUi.fact.label] : []),
             ...crewUi.how.map((p) => p.title),
         ]);
         await expect(canvas.getByRole('list', { name: 'Built with' })).toBeVisible();

@@ -21,7 +21,7 @@ export const WithPublicLink: StoryObj<typeof ProjectSummary> = {
             'href',
             'https://larsvanderheydt.github.io/storybook/',
         );
-        await expect(canvas.getByText(crewUi.screenshot.placeholder)).toBeVisible();
+        await expect(canvas.getByRole('img', { name: crewUi.screenshot.alt })).toBeVisible();
     },
 };
 

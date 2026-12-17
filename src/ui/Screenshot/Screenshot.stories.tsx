@@ -14,6 +14,7 @@ const meta: Meta<typeof Screenshot> = {
 export default meta;
 
 export const Placeholder: StoryObj<typeof Screenshot> = {
+    args: { src: undefined },
     play: async ({ canvas }) => {
         await expect(canvas.getByText(project.screenshot.placeholder)).toBeVisible();
         await expect(canvas.queryByRole('img')).toBeNull();

@@ -88,7 +88,7 @@ const shape = (cv: Cv): unknown => ({
         p.name,
         p.period,
         p.how.length,
-        p.fact.value,
+        p.fact?.value,
         p.tags.length,
         p.screenshot.src,
         p.screenshot.caption !== undefined,

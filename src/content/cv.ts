@@ -51,7 +51,8 @@ export type Project = {
     what: string;
     why: string;
     how: { title: string; body: string }[];
-    fact: Stat;
+    // Left out when the screenshot says more than one number would.
+    fact?: Stat;
     tags: string[];
     screenshot: ScreenshotContent;
     // A public link, or a note on why there is none.

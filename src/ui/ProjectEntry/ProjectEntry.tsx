@@ -17,7 +17,7 @@ export function ProjectEntry({ project }: Props) {
                 <div className="project-entry__col">
                     <h3>{labels.projectWhy}</h3>
                     <p className="project-entry__why">{project.why}</p>
-                    <StatList stats={[project.fact]} />
+                    {project.fact && <StatList stats={[project.fact]} />}
                 </div>
                 <div className="project-entry__col">
                     <h3>{labels.projectHow}</h3>

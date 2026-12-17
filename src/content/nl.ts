@@ -274,9 +274,11 @@ export const nl: Cv = {
                     'CSS custom properties',
                 ],
                 screenshot: {
-                    alt: 'De regelpagina van een @crew/ui-component in Storybook',
-                    placeholder: 'Screenshot: @crew/ui in Storybook, de regelpagina van één component',
-                    caption: '[Caption: what the screenshot shows, one line.]',
+                    src: '/projects/crew-ui-overview.png',
+                    alt: 'Het overzicht van @crew/ui in Storybook: dekkingscijfers en een live weergave van elk component',
+                    placeholder: 'Screenshot: het overzicht van @crew/ui in Storybook',
+                    caption:
+                        'Het overzicht in Storybook: elk component met een live weergave, en of de docspagina, regels, stories en tests er zijn.',
                 },
                 link: {
                     label: 'Blader door de componenten in Storybook',
@@ -289,7 +291,7 @@ export const nl: Cv = {
                 kind: 'Analyse van design systems',
                 period: '2026',
                 what: 'Meet hoe een design system ingang vindt doorheen de git-geschiedenis van een bedrijf, commit per commit, zodat je ziet waar het gebruik groeit, stilvalt of omzeild wordt.',
-                why: '[Why: the question nobody could answer. Who asked how the design system is used, and what did they decide on a guess before? Why the whole git history and not one snapshot?]',
+                why: 'Domeinteams hebben dashboards, logs en een datawarehouse om te zien hoe hun functies gebruikt worden. Het platformteam had niets vergelijkbaars voor het design system. Ik wilde dat elke rol zijn eigen antwoorden vindt: een designer welke componenten teams gebruiken, een developer wat een wijziging raakt, een lead waar de adoptie stilvalt. Door de volledige git-geschiedenis te lezen zie je de evolutie in de tijd, en dus of een component ooit gebruikt en weer verlaten werd, of nooit gebruikt is.',
                 how: [
                     {
                         title: 'Gebouwd uit de git-geschiedenis',
@@ -308,14 +310,10 @@ export const nl: Cv = {
                         body: 'Een webconsole, een JSON-API, SQL en een MCP-server lezen dezelfde data, zodat ook een editor of een AI-assistent er vragen aan kan stellen. Een ander bedrijf of design system vraagt één configuratiebestand.',
                     },
                 ],
-                fact: {
-                    value: '[n]',
-                    label: '[Fact: one number on demo data, for example the commits one scan walks through, or how many questions the MCP server answers]',
-                },
                 tags: ['TypeScript', 'Bun', 'Postgres', 'MCP', 'Git'],
                 screenshot: {
-                    alt: 'De adoptieweergave van ds-pulse, met demodata',
-                    placeholder: 'Screenshot: adoptieweergave van ds-pulse, demodata',
+                    alt: 'De pagina van een component in ds-pulse, met demodata',
+                    placeholder: 'Screenshot: de pagina van een component in ds-pulse, demodata',
                     caption: '[Caption: what the screenshot shows, one line.]',
                 },
                 note: 'De code is privé; de screenshot toont demodata.',
