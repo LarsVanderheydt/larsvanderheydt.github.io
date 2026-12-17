@@ -291,7 +291,7 @@ export const nl: Cv = {
                 kind: 'Analyse van design systems',
                 period: '2026',
                 what: 'Meet hoe een design system ingang vindt doorheen de git-geschiedenis van een bedrijf, commit per commit, zodat je ziet waar het gebruik groeit, stilvalt of omzeild wordt.',
-                why: 'Domeinteams hebben dashboards, logs en een datawarehouse om te zien hoe hun functies gebruikt worden. Het platformteam had niets vergelijkbaars voor het design system. ds-pulse is dat voor elke rol, van designer tot developer tot lead. Het dashboard geeft het snelle overzicht. Voor al de rest vraag je het aan een AI-assistent via de MCP-server en bouw je je eigen dashboard rond de data die voor jou telt, zonder querytaal of nieuwe tool te moeten leren. Door de volledige git-geschiedenis te lezen zie je de evolutie in de tijd, en dus of een component ooit gebruikt en weer verlaten werd, of nooit gebruikt is.',
+                why: 'Domeinteams hebben dashboards en een datawarehouse; het platformteam had niets voor zijn design system. ds-pulse geeft elke rol een snel overzicht, en via de MCP-server vraagt iedereen een AI-assistent om een eigen dashboard, zonder een querytaal te leren. Omdat het de volledige git-geschiedenis leest, zie je of een component gebruikt en weer verlaten werd, of nooit gebruikt is.',
                 how: [
                     {
                         title: 'Gebouwd uit de git-geschiedenis',

@@ -289,7 +289,7 @@ export const en: Cv = {
                 kind: 'Design-system analytics',
                 period: '2026',
                 what: 'Measures how a design system is adopted across a company’s git history, commit by commit, so you can see where adoption grows, stalls or gets worked around.',
-                why: 'Domain teams have dashboards, logs and a data warehouse to see how their features are used. The platform team had nothing like it for the design system. ds-pulse is that for every role, from designer to developer to lead. Its dashboard gives the quick overview. For anything else, you ask an AI assistant through its MCP server and build your own dashboard around the data that matters to you, with no query language or new tool to learn. Reading the whole git history shows progress over time, so you can tell a component that was used and then dropped from one that was never used at all.',
+                why: 'Domain teams have dashboards and a data warehouse; the platform team had nothing for its design system. ds-pulse gives every role a quick overview, and through its MCP server anyone can ask an AI assistant for their own dashboard, without learning a query language. Because it reads the whole git history, it shows whether a component was used and then dropped, or never used at all.',
                 how: [
                     {
                         title: 'Built from git history',
