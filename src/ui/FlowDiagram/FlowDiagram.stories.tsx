@@ -41,3 +41,35 @@ export const DecorativeMarks: StoryObj<typeof FlowDiagram> = {
         await expect(marks.filter((mark) => mark.getAttribute('aria-hidden') !== 'true')).toEqual([]);
     },
 };
+
+const overflowing = (root: HTMLElement): string[] =>
+    [...root.querySelectorAll<HTMLElement>('.flow__step')]
+        .filter((step) => step.scrollWidth > step.clientWidth)
+        .map((step) => step.textContent ?? '');
+
+// 41.5rem is the flow's width in a 1024 px window; it sat between the old viewport breakpoint and the width six columns need.
+export const MidWidth: StoryObj<typeof FlowDiagram> = {
+    decorators: [
+        (Story) => (
+            <div style={{ width: '41.5rem' }}>
+                <Story />
+            </div>
+        ),
+    ],
+    play: async ({ canvasElement }) => {
+        await expect(overflowing(canvasElement)).toEqual([]);
+    },
+};
+
+export const FullWidth: StoryObj<typeof FlowDiagram> = {
+    decorators: [
+        (Story) => (
+            <div style={{ width: '52rem' }}>
+                <Story />
+            </div>
+        ),
+    ],
+    play: async ({ canvasElement }) => {
+        await expect(overflowing(canvasElement)).toEqual([]);
+    },
+};

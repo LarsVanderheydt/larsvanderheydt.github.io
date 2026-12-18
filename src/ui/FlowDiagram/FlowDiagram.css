@@ -1,4 +1,5 @@
 .flow {
+    container-type: inline-size;
     display: grid;
     gap: 1.25rem;
     margin: 0;
@@ -149,8 +150,8 @@
     font-size: 0.875rem;
 }
 
-/* A vertical list: the dot and its line on the left, the text on the right. */
-@media (max-width: 56rem) {
+/* A vertical list: the dot and its line on the left, the text on the right. Six columns need about 8rem each for the longest Dutch step name, so the switch follows the flow's own width, not the viewport's. */
+@container (max-width: 50rem) {
     .flow__steps {
         grid-template-columns: 1fr;
     }
