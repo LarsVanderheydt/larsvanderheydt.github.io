@@ -34,7 +34,7 @@ export const en: Cv = {
         personal: { nav: 'Personal', title: 'Personal' },
     },
     name: 'Lars Vanderheydt',
-    role: 'Software Engineer, AI-assisted development and CI',
+    role: 'Software Engineer, developer platform and AI tooling',
     status: { employer: 'Visma group', move: 'moving to Flanders' },
     location: 'Oslo, Norway',
     pitch: 'I make large codebases safer to change: the checks, tooling and AI workflows that let product teams ship faster with fewer surprises.',
