@@ -403,7 +403,7 @@ export const nl: Cv = {
                     },
                     {
                         title: 'Een tweede agent probeert het kapot te maken',
-                        body: 'Een aparte agent laat lint, types en tests opnieuw draaien, leest de wijziging dan tegen het plan en zoekt naar fouten. Bij een fout gaat het werk terug om hersteld te worden; na twee rondes stopt het en komt het bij mij terecht.',
+                        body: 'Een aparte agent laat lint, types en tests opnieuw draaien, toetst de wijziging dan aan het plan en zoekt naar fouten. Bij een fout gaat het werk terug om hersteld te worden; na twee rondes stopt het en komt het bij mij terecht.',
                     },
                     {
                         title: 'Een eigen kopie per wijziging',
@@ -411,7 +411,7 @@ export const nl: Cv = {
                     },
                     {
                         title: 'Niet gokken',
-                        body: 'Een controle die in de agenttool zit, belet elke agent, en mijn eigen assistent, om werk terug te geven waarin „zou moeten werken” of „waarschijnlijk” staat. Ze moet de controle uitvoeren, of benoemen wat niet gecontroleerd kan worden en wat dat zou uitmaken. Ik paste ze aan van de versie van een collega.',
+                        body: 'Een controle die in de agenttool zit, belet elke agent, en mijn eigen assistent, om werk terug te geven waarin „zou moeten werken” of „waarschijnlijk” staat. De agent moet de controle uitvoeren, of benoemen wat niet gecontroleerd kan worden en wat de doorslag zou geven. Ik baseerde ze op de versie van een collega.',
                     },
                     {
                         title: 'Het leert uit zijn fouten',
