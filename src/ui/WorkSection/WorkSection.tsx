@@ -1,7 +1,6 @@
 import { useCv } from '../../i18n/CvContext';
 import { Disclosure } from '../Disclosure/Disclosure';
 import { Section } from '../Section/Section';
-import { StatList } from '../StatList/StatList';
 import './WorkSection.css';
 
 export function WorkSection() {
@@ -9,7 +8,6 @@ export function WorkSection() {
 
     return (
         <Section id="work" title={cv.sections.work.title}>
-            <StatList stats={cv.workStats} />
             <ul className="work">
                 {cv.work.map((w) => (
                     <li key={w.title}>

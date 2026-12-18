@@ -34,11 +34,11 @@ export const en: Cv = {
         personal: { nav: 'Personal', title: 'Personal' },
     },
     name: 'Lars Vanderheydt',
-    role: 'Frontend Engineer, platform and CI',
+    role: 'Software Engineer, AI-assisted development and CI',
     status: { employer: 'Visma group', move: 'moving to Flanders' },
     location: 'Oslo, Norway',
-    pitch: 'I make large frontend codebases safer and easier to work in, so product teams ship faster with fewer surprises.',
-    intro: 'Eight years building for the web, the last four at Tripletex, part of the Visma group. Tech lead of the bank team first; now I look after the frontend setup every team builds on.',
+    pitch: 'I make large codebases safer to change: the checks, tooling and AI workflows that let product teams ship faster with fewer surprises.',
+    intro: 'Eight years building software, the last four at Tripletex, part of the Visma group. Tech lead of the bank team first, in a heavy banking and accounting domain; now I look after the setup and pipeline every team builds on.',
     company: {
         linkText: 'Tripletex',
         back: 'Back to the CV',
@@ -131,15 +131,6 @@ export const en: Cv = {
             ],
             proof: 'I use AI agents for a first draft. I write the brief, read the diff and decide what merges; the Agent review pipeline project shows how.',
         },
-    ],
-    workStats: [
-        {
-            value: '3.6 min',
-            label: 'median main-branch run of the core app’s Playwright suite, from 6.6 (Aug → Oct 2026)',
-        },
-        { value: '9', label: 'skipped tests, from 36; most fixed and running again' },
-        { value: '3', label: 'packages type-checked per PR, median, of 47' },
-        { value: '29', label: 'micro-frontends tested and deployed by one pipeline' },
     ],
     work: [
         {
@@ -482,9 +473,9 @@ export const en: Cv = {
             title: 'Platform Engineer',
             period: '2026–now',
             summary:
-                'The platform team owns the frontend baseline every product team builds on. I raise its standard and keep the pipeline behind it secure and reliable.',
+                'The platform team owns the shared setup and the PR and production pipeline that every product team builds on, across 29 micro-frontends. I raise its standard, keep the pipeline secure and reliable, and build the tooling that helps teams move off legacy code and ship with confidence. I build with AI agents every day, and I review every change and own what merges.',
             details: [
-                'Raise the frontend standard across teams: one shared setup for TypeScript, linting, testing and builds',
+                'Raise the engineering standard across teams: one shared setup for TypeScript, linting, testing and builds',
                 'Keep the PR and production pipeline secure and reliable, so every team can merge and deploy with confidence',
                 'Build the tooling that helps teams move off legacy code',
                 'Dependency and security updates across npm packages and CI actions',
@@ -497,7 +488,7 @@ export const en: Cv = {
             title: 'Tech Lead, Bank',
             period: '2023–2026',
             summary:
-                'Tech lead of the bank team, which owns the bank integrations: open banking (PSD2) through ZTL and file-based Autopay, from setup to onboarding, consents and reconciliation. I helped shape the roadmap so cleanup and innovation were planned next to new product features, and helped the team build them.',
+                'Tech lead of the bank team, which owns the bank integrations: open banking (PSD2) through ZTL and file-based Autopay. Complex bank systems in a heavy domain, from setup and onboarding to consents, payments and reconciliation against the accounts. I helped shape the roadmap so cleanup and innovation were planned next to new product features, and helped the team build them.',
             details: [
                 'Help define the roadmap with product: cleanup, innovation and new features planned side by side',
                 'Scope features with the product manager and team lead, weighing build time against customer value',
@@ -511,7 +502,8 @@ export const en: Cv = {
             location: 'Oslo, Norway',
             title: 'Developer, Bank',
             period: '2022–2023',
-            summary: 'Implemented new banking features in React and Java for the bank team.',
+            summary:
+                'Built new bank features in React and Java for the bank team, and learned the banking and accounting domain behind them: how payments, consents and reconciliation work between a bank and the books.',
             details: [],
         },
         {
@@ -520,7 +512,7 @@ export const en: Cv = {
             title: 'Web App Developer',
             period: '2019–2022',
             summary:
-                'Web team of three frontend developers for the company’s accounting software: moved features from the on-premise app to the web and mobile, in Ionic Angular and TypeScript.',
+                'Web team of three developers for the company’s accounting software: moved features from the on-premise app to the web and mobile, in Ionic Angular and TypeScript.',
             details: [],
         },
         {
@@ -587,7 +579,7 @@ export const en: Cv = {
             items: [
                 {
                     name: 'Java & Spring Boot',
-                    detail: 'Comfortable adding features to an existing backend; my depth and best-practice knowledge are in frontend.',
+                    detail: 'Built bank features end to end, React to Java; my deepest knowledge is in TypeScript and React.',
                 },
                 { name: 'Docker', detail: 'Full-stack end-to-end runs and mocked bank integrations.' },
             ],
@@ -621,7 +613,7 @@ export const en: Cv = {
         lineLabels: { contact: 'Contact', languages: 'Languages', coreSkills: 'Core skills' },
         status: 'Visma group (Tripletex, Oslo) · moving to Flanders',
         profile:
-            'Frontend engineer with eight years on the web. At Tripletex I raise the frontend standard every product team builds on and keep the pipeline that checks their work secure and reliable, so teams ship with confidence. Before that I was tech lead of the bank team, planning cleanup and innovation next to new features and helping the team build them in React and Java. TypeScript first: React today, Angular before.',
+            'Software engineer with eight years of experience. At Tripletex I raise the standard of the shared setup every product team builds on and keep the pipeline that checks their work secure and reliable, so teams ship with confidence. I work with AI agents every day, through my own review pipeline, and own every change that merges. Before that I was tech lead of the bank team: complex bank integrations in a heavy domain, with cleanup and innovation planned next to new features, built in React and Java. TypeScript first: React today, Angular before.',
         coreSkills: [
             'TypeScript',
             'React',

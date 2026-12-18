@@ -34,11 +34,11 @@ export const nl: Cv = {
         personal: { nav: 'Persoonlijk', title: 'Persoonlijk' },
     },
     name: 'Lars Vanderheydt',
-    role: 'Frontend Engineer, platform en CI',
+    role: 'Software Engineer, AI-ondersteunde ontwikkeling en CI',
     status: { employer: 'Visma-groep', move: 'ik verhuis naar Vlaanderen' },
     location: 'Oslo, Noorwegen',
-    pitch: 'Ik maak grote frontend-codebases veiliger en prettiger om in te werken, zodat productteams sneller opleveren, met minder verrassingen.',
-    intro: 'Acht jaar bouwen voor het web, de laatste vier bij Tripletex, onderdeel van de Visma-groep. Eerst tech lead van het bankteam; nu zorg ik voor de frontend-setup waarop elk team bouwt.',
+    pitch: 'Ik maak grote codebases veiliger om aan te passen: de checks, tooling en AI-workflows waarmee productteams sneller opleveren, met minder verrassingen.',
+    intro: 'Acht jaar software bouwen, de laatste vier bij Tripletex, onderdeel van de Visma-groep. Eerst tech lead van het bankteam, in een zwaar bank- en boekhouddomein; nu zorg ik voor de setup en de pipeline waarop elk team bouwt.',
     company: {
         linkText: 'Tripletex',
         back: 'Terug naar het cv',
@@ -131,15 +131,6 @@ export const nl: Cv = {
             ],
             proof: 'Ik gebruik AI-agents voor een eerste versie. Ik schrijf de briefing, lees de diff na en beslis wat gemerged wordt; het project Agent review pipeline toont hoe.',
         },
-    ],
-    workStats: [
-        {
-            value: '3,6 min',
-            label: 'mediane run op de main-branch van de Playwright-suite van de kernapp, van 6,6 (aug → okt 2026)',
-        },
-        { value: '9', label: 'overgeslagen tests, van 36; de meeste gerepareerd en draaien weer' },
-        { value: '3', label: 'packages met een typecheck per PR, mediaan, van de 47' },
-        { value: '29', label: 'micro-frontends getest en uitgerold door één pipeline' },
     ],
     work: [
         {
@@ -491,9 +482,9 @@ export const nl: Cv = {
             title: 'Platform Engineer',
             period: '2026–nu',
             summary:
-                'Het platformteam is eigenaar van de frontendbasis waarop elk productteam bouwt. Ik trek de lat daarvan hoger en hou de pipeline erachter veilig en betrouwbaar.',
+                'Het platformteam is eigenaar van de gedeelde setup en de PR- en productiepipeline waarop elk productteam bouwt, over 29 micro-frontends. Ik trek de lat hoger, hou de pipeline veilig en betrouwbaar, en bouw de tooling waarmee teams van legacycode af raken en met vertrouwen opleveren. Ik bouw elke dag met AI-agents, en ik review elke wijziging en sta in voor wat gemerged wordt.',
             details: [
-                'De frontendstandaard over de teams heen hoger leggen: één gedeelde setup voor TypeScript, linting, testen en builds',
+                'De engineeringstandaard over de teams heen hoger leggen: één gedeelde setup voor TypeScript, linting, testen en builds',
                 'De PR- en productiepipeline veilig en betrouwbaar houden, zodat elk team met vertrouwen kan mergen en deployen',
                 'Tooling bouwen waarmee teams van legacycode af raken',
                 'Dependency- en security-updates voor npm-packages en CI-actions opvolgen',
@@ -506,7 +497,7 @@ export const nl: Cv = {
             title: 'Tech Lead, Bank',
             period: '2023–2026',
             summary:
-                'Tech lead van het bankteam, dat de bankintegraties beheert: open banking (PSD2) via ZTL en het bestandsgebaseerde Autopay, van opzet tot onboarding, toestemmingen en reconciliatie. Ik hielp de roadmap mee vormgeven, zodat opruimwerk en innovatie naast nieuwe productfeatures gepland werden, en hielp het team die features bouwen.',
+                'Tech lead van het bankteam, dat de bankintegraties beheert: open banking (PSD2) via ZTL en het bestandsgebaseerde Autopay. Complexe banksystemen in een zwaar domein, van opzet en onboarding tot toestemmingen, betalingen en reconciliatie met de boekhouding. Ik hielp de roadmap mee vormgeven, zodat opruimwerk en innovatie naast nieuwe productfeatures gepland werden, en hielp het team die features bouwen.',
             details: [
                 'De roadmap mee bepalen met product: opruimwerk, innovatie en nieuwe features naast elkaar gepland',
                 'Features afbakenen met de productmanager en de teamlead, met de bouwtijd afgewogen tegen de waarde voor de klant',
@@ -520,7 +511,8 @@ export const nl: Cv = {
             location: 'Oslo, Noorwegen',
             title: 'Developer, Bank',
             period: '2022–2023',
-            summary: 'Nieuwe bankfeatures gebouwd in React en Java voor het bankteam.',
+            summary:
+                'Nieuwe bankfeatures gebouwd in React en Java voor het bankteam, en het bank- en boekhouddomein erachter leren kennen: hoe betalingen, toestemmingen en reconciliatie werken tussen een bank en de boekhouding.',
             details: [],
         },
         {
@@ -529,7 +521,7 @@ export const nl: Cv = {
             title: 'Web App Developer',
             period: '2019–2022',
             summary:
-                'Webteam van drie frontendontwikkelaars voor de boekhoudsoftware van het bedrijf: features van de on-premise-app naar web en mobiel gebracht, in Ionic Angular en TypeScript.',
+                'Webteam van drie ontwikkelaars voor de boekhoudsoftware van het bedrijf: features van de on-premise-app naar web en mobiel gebracht, in Ionic Angular en TypeScript.',
             details: [],
         },
         {
@@ -605,7 +597,7 @@ export const nl: Cv = {
             items: [
                 {
                     name: 'Java & Spring Boot',
-                    detail: 'Voeg zonder problemen features toe aan een bestaande backend; mijn diepgang en kennis van best practices liggen in frontend.',
+                    detail: 'Bankfeatures end-to-end gebouwd, van React tot Java; mijn diepste kennis ligt in TypeScript en React.',
                 },
                 { name: 'Docker', detail: 'Full-stack end-to-end-runs en gemockte bankintegraties.' },
             ],
@@ -643,7 +635,7 @@ export const nl: Cv = {
         lineLabels: { contact: 'Contact', languages: 'Talen', coreSkills: 'Kernvaardigheden' },
         status: 'Visma-groep (Tripletex, Oslo) · verhuist naar Vlaanderen',
         profile:
-            'Frontend engineer met acht jaar ervaring op het web. Bij Tripletex leg ik de lat hoger voor de frontendbasis waarop elk productteam bouwt, en hou ik de pipeline die hun werk controleert veilig en betrouwbaar, zodat teams met vertrouwen opleveren. Daarvoor was ik tech lead van het bankteam: ik plande opruimwerk en innovatie naast nieuwe features en hielp het team die te bouwen in React en Java. TypeScript eerst: vandaag React, vroeger Angular.',
+            'Software engineer met acht jaar ervaring. Bij Tripletex leg ik de lat hoger voor de gedeelde setup waarop elk productteam bouwt, en hou ik de pipeline die hun werk controleert veilig en betrouwbaar, zodat teams met vertrouwen opleveren. Ik werk elke dag met AI-agents, via mijn eigen reviewpipeline, en sta in voor elke wijziging die gemerged wordt. Daarvoor was ik tech lead van het bankteam: complexe bankintegraties in een zwaar domein, met opruimwerk en innovatie gepland naast nieuwe features, gebouwd in React en Java. TypeScript eerst: vandaag React, vroeger Angular.',
         coreSkills: [
             'TypeScript',
             'React',

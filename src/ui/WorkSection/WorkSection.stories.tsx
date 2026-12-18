@@ -12,7 +12,6 @@ export default meta;
 export const Default: StoryObj<typeof WorkSection> = {
     play: async ({ canvas, userEvent }) => {
         const [first] = cv.work;
-        await expect(canvas.getAllByRole('term')).toHaveLength(cv.workStats.length);
         await expect(canvas.getAllByRole('group')).toHaveLength(cv.work.length);
 
         await userEvent.click(canvas.getByText(first.title));

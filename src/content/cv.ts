@@ -143,7 +143,6 @@ export type Cv = {
     email: string;
     links: { label: string; href: string }[];
     strengths: Strength[];
-    workStats: Stat[];
     work: Work[];
     projects: { intro: string; items: Project[] };
     ai: { intro: string; practices: { title: string; body: string }[] };

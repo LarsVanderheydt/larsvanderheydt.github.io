@@ -87,7 +87,6 @@ const sameYears = (value: string): string => value.replace('nu', 'now');
 const shape = (cv: Cv): unknown => ({
     work: cv.work.map((w) => [sameYears(w.period), w.details.length, w.tags.length, w.pdf?.bullets.length]),
     roles: cv.roles.map((r) => [r.company, sameYears(r.period), r.details.length]),
-    workStats: cv.workStats.length,
     company: [
         cv.company.stats.length,
         cv.company.sections.map((sec) => sec.stats.length),
