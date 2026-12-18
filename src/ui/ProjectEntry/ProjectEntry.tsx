@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import type { Project, ScreenshotContent } from '../../content/cv';
 import { useCv } from '../../i18n/CvContext';
+import { FlowDiagram } from '../FlowDiagram/FlowDiagram';
 import { Screenshot } from '../Screenshot/Screenshot';
 import { ScreenshotDialog } from '../ScreenshotDialog/ScreenshotDialog';
 import { StatList } from '../StatList/StatList';
@@ -12,8 +13,9 @@ type Props = { project: Project };
 // The full entry under a project page's intro, which already shows the name, kind, what it is and any public link.
 export function ProjectEntry({ project }: Props) {
     const { labels } = useCv();
-    const [first, ...rest] = project.screenshots;
-    const viewable = project.screenshots.filter((shot) => shot.src);
+    const shots = project.screenshots ?? [];
+    const [first, ...rest] = shots;
+    const viewable = shots.filter((shot) => shot.src);
     const [open, setOpen] = useState<number | null>(null);
     const enlarge = (shot: ScreenshotContent) => ({
         label: labels.enlarge,
@@ -22,16 +24,19 @@ export function ProjectEntry({ project }: Props) {
 
     return (
         <article className="project-entry" aria-label={project.name}>
-            <div className="project-entry__shots">
-                <Screenshot {...first} enlarge={enlarge(first)} />
-                {rest.length > 0 && (
-                    <div className="project-entry__more-shots">
-                        {rest.map((shot) => (
-                            <Screenshot key={shot.src ?? shot.placeholder} {...shot} enlarge={enlarge(shot)} />
-                        ))}
-                    </div>
-                )}
-            </div>
+            {project.flow && <FlowDiagram {...project.flow} />}
+            {first && (
+                <div className="project-entry__shots">
+                    <Screenshot {...first} enlarge={enlarge(first)} />
+                    {rest.length > 0 && (
+                        <div className="project-entry__more-shots">
+                            {rest.map((shot) => (
+                                <Screenshot key={shot.src ?? shot.placeholder} {...shot} enlarge={enlarge(shot)} />
+                            ))}
+                        </div>
+                    )}
+                </div>
+            )}
             <ScreenshotDialog shots={viewable} index={open} onIndexChange={setOpen} onClose={() => setOpen(null)} />
             <div className="project-entry__cols">
                 <div className="project-entry__col">

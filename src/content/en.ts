@@ -129,7 +129,7 @@ export const en: Cv = {
                 'When an AI suggests why something fails, I check it against the trace and the docs, and overrule it when it’s wrong.',
                 'I give agents a clear brief with acceptance criteria, and code drafted with them goes through the same lint, type and test checks as everything else I merge.',
             ],
-            proof: 'I use agents for a first draft and review every change myself; that let me merge 60 end-to-end PRs in the first three weeks of October 2026, against 19 in all of August.',
+            proof: 'I use AI agents for a first draft. I write the brief, read the diff and decide what merges; the Agent review pipeline project shows how.',
         },
     ],
     workStats: [
@@ -239,7 +239,7 @@ export const en: Cv = {
         },
     ],
     projects: {
-        intro: 'Three tools I built and use myself: a design system, and two trackers that show how a design system and UI text are used across a large codebase. Each one replaces a guess with an answer, so a cleanup or a change can go ahead without risk.',
+        intro: 'Four things I built and use myself: a design system, two trackers that show how a design system and UI text are used across a large codebase, and the setup I use to build software with AI agents. Each one replaces a guess with an answer, so a cleanup or a change can go ahead without risk.',
         items: [
             {
                 id: 'crew-ui',
@@ -380,6 +380,85 @@ export const en: Cv = {
                     },
                 ],
                 note: 'The code is private; the screenshots show demo data.',
+            },
+            {
+                id: 'agent-review-pipeline',
+                name: 'Agent review pipeline',
+                kind: 'AI development workflow',
+                period: '2026',
+                what: 'My own setup for building software with AI coding agents. I write the brief; agents plan, build and try to break the change; nothing merges until the checks pass and I have reviewed it.',
+                why: 'AI agents write code fast, but code nobody checked is a risk, not a saving. I wanted the speed and to stay in control of my work. So work starts from a brief I write, a second agent’s only job is to find what is wrong, the same lint, type and test checks run as on code I write by hand, and I read the diff before anything merges. When the setup gets something wrong, I fix the setup, so the same mistake does not come back.',
+                fact: {
+                    value: '60',
+                    label: 'end-to-end PRs merged in the first three weeks of October 2026, against 19 in all of August',
+                },
+                how: [
+                    {
+                        title: 'A brief, then a plan',
+                        body: 'A planning agent reads the code my brief touches and turns it into numbered asks, plus what is out of scope. The result is checked against that list, so a skipped ask cannot pass unnoticed.',
+                    },
+                    {
+                        title: 'A second agent tries to break it',
+                        body: 'A separate agent reruns lint, types and tests, then reads the change against the plan and looks for faults. A fault sends the work back to be fixed; after two rounds it stops and comes to me.',
+                    },
+                    {
+                        title: 'Each change in its own copy',
+                        body: 'Agents work on a separate branch, in their own copy of the code, so nothing touches my working copy until I merge it.',
+                    },
+                    {
+                        title: 'No guessing',
+                        body: 'A check built into the agent tool stops any agent, and my own assistant, from handing back work that says “should work” or “probably”. It must run the check, or name what cannot be checked and what would settle it. I adapted it from a colleague’s version.',
+                    },
+                    {
+                        title: 'It learns from its mistakes',
+                        body: 'After each piece of work, a short write-up records what went wrong and what each agent learned. The next brief starts from those notes.',
+                    },
+                ],
+                tags: ['Claude Code', 'TypeScript', 'Bun', 'Git', 'Vitest', 'Playwright'],
+                flow: {
+                    title: 'From brief to merge',
+                    steps: [
+                        { owner: 'me', ownerLabel: 'Me', name: 'Brief', body: 'I write what should change, and why.' },
+                        {
+                            owner: 'agent',
+                            ownerLabel: 'AI agent',
+                            name: 'Plan',
+                            body: 'Reads the code and lists what to do and what not.',
+                        },
+                        {
+                            owner: 'agent',
+                            ownerLabel: 'AI agent',
+                            name: 'Build',
+                            body: 'Writes the change on its own branch.',
+                        },
+                        {
+                            owner: 'agent',
+                            ownerLabel: 'AI agent',
+                            name: 'Try to break it',
+                            body: 'A second agent looks only for what is wrong.',
+                        },
+                        {
+                            owner: 'auto',
+                            ownerLabel: 'Automated',
+                            name: 'Checks',
+                            body: 'Lint, types, unit and end-to-end tests.',
+                        },
+                        {
+                            owner: 'me',
+                            ownerLabel: 'Me',
+                            name: 'Review and merge',
+                            body: 'I read the diff and decide if it goes in.',
+                        },
+                    ],
+                    loop: {
+                        from: 3,
+                        to: 6,
+                        text: 'Anything wrong goes back to Build: a fault the second agent finds, a failing check, or my review.',
+                    },
+                    caption:
+                        'I own the first and the last step. In between, the work is checked by a second agent and by the same tests as code I write by hand.',
+                },
+                note: 'The code is private.',
             },
         ],
     },

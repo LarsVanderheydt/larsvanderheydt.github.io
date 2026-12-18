@@ -1,0 +1,217 @@
+.flow {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+}
+
+.flow__title {
+    font: 600 1rem / 1.4 var(--font-sans);
+}
+
+.flow__steps {
+    display: grid;
+    grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.flow__step {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto auto auto 1fr;
+    gap: 0.375rem;
+    padding: 0.875rem 0.875rem 1rem;
+    counter-increment: step;
+}
+
+/* A flat tint like the tags; the owner word carries the meaning, the fill only repeats it. */
+.flow__step--me {
+    border-radius: 0.5rem;
+    background: var(--tag);
+}
+
+.flow__owner {
+    color: var(--muted);
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+}
+
+.flow__step--me .flow__owner {
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.flow__mark {
+    position: relative;
+    height: 0.75rem;
+    margin-block: 0.25rem;
+}
+
+/* The hairline runs through every column; the first and last stop at their dot. */
+.flow__mark::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -0.875rem;
+    left: -0.875rem;
+    border-top: 1px solid var(--line);
+}
+
+.flow__step:first-child .flow__mark::before {
+    left: 0.375rem;
+}
+
+.flow__step:last-child .flow__mark::before {
+    right: auto;
+    left: 0;
+    width: 0.375rem;
+}
+
+.flow__mark::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--muted);
+}
+
+.flow__step--me .flow__mark::after {
+    background: var(--accent);
+}
+
+/* Automated is a ring, so it differs from an agent's dot by shape and not only by colour. */
+.flow__step--auto .flow__mark::after {
+    background: var(--bg);
+    box-shadow: inset 0 0 0 2px var(--muted);
+}
+
+.flow__name {
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.flow__name::before {
+    content: counter(step, decimal-leading-zero) '  ';
+    white-space: pre;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+.flow__body {
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.45;
+}
+
+/* The way back: a plain hairline bracket under the looped steps, opening upward. */
+.flow__loop {
+    display: grid;
+    grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+    margin-top: -0.25rem;
+}
+
+.flow__loop-line {
+    position: relative;
+    grid-column: var(--from) / calc(var(--to) + 1);
+    height: 0.875rem;
+    margin-inline: 1.25rem;
+    border: 1px solid var(--line);
+    border-top: 0;
+    border-radius: 0 0 0.5rem 0.5rem;
+}
+
+.flow__loop-line::before {
+    content: '↑' / '';
+    position: absolute;
+    top: -0.9rem;
+    left: -0.36rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    line-height: 1;
+}
+
+.flow__loop-text {
+    grid-column: var(--from) / calc(var(--to) + 1);
+    margin: 0.5rem 0 0;
+    padding-inline: 0.875rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.flow__caption {
+    max-width: 44rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+/* A vertical list: the dot and its line on the left, the text on the right. */
+@media (max-width: 56rem) {
+    .flow__steps {
+        grid-template-columns: 1fr;
+    }
+
+    .flow__step {
+        grid-template-columns: 0.75rem 1fr;
+        grid-template-rows: none;
+        column-gap: 0.875rem;
+        row-gap: 0.125rem;
+        padding: 0.75rem 0.75rem 0.875rem;
+    }
+
+    .flow__mark {
+        grid-row: 1 / span 3;
+        grid-column: 1;
+        height: auto;
+        margin: 0;
+    }
+
+    .flow__mark::before,
+    .flow__step:first-child .flow__mark::before,
+    .flow__step:last-child .flow__mark::before {
+        top: 0.5rem;
+        right: auto;
+        bottom: -1.375rem;
+        left: 50%;
+        width: 0;
+        border-top: 0;
+        border-left: 1px solid var(--line);
+    }
+
+    .flow__step:last-child .flow__mark::before {
+        display: none;
+    }
+
+    .flow__mark::after {
+        top: 0.3rem;
+    }
+
+    .flow__owner,
+    .flow__name,
+    .flow__body {
+        grid-column: 2;
+    }
+
+    .flow__loop {
+        grid-template-columns: 1fr;
+        margin-top: 0;
+    }
+
+    .flow__loop-line {
+        display: none;
+    }
+
+    .flow__loop-text {
+        grid-column: 1;
+        margin-top: 0;
+        padding-inline: 2.375rem 0;
+    }
+
+    .flow__loop-text::before {
+        content: '↑ ' / '';
+    }
+}

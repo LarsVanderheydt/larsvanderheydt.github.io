@@ -1,5 +1,5 @@
 // Display order on the CV; each id has its own page at /projects/<id>/ and an HTML entry in vite.config.ts.
-export const projectIds = ['crew-ui', 'ds-pulse', 'text-pulse'] as const;
+export const projectIds = ['crew-ui', 'ds-pulse', 'text-pulse', 'agent-review-pipeline'] as const;
 
 export type ProjectId = (typeof projectIds)[number];
 

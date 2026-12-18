@@ -4,6 +4,10 @@
     gap: 2.5rem;
 }
 
+.project-summary--no-shot {
+    grid-template-columns: minmax(0, 1fr);
+}
+
 .project-summary__text {
     display: grid;
     gap: 0.75rem;

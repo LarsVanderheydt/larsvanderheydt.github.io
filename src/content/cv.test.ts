@@ -51,17 +51,24 @@ describe.each(languages)('cv content (%s)', (_, cv) => {
         expect(cv.projects.items.map((p) => p.id)).toEqual([...projectIds]);
     });
 
-    it('gives every project 2 to 4 points on how it works', () => {
-        expect(cv.projects.items.filter((p) => p.how.length < 2 || p.how.length > 4)).toEqual([]);
+    it('gives every project 2 to 5 points on how it works', () => {
+        expect(cv.projects.items.filter((p) => p.how.length < 2 || p.how.length > 5)).toEqual([]);
     });
 
     it('gives every project either a public link or a note on why there is none', () => {
         expect(cv.projects.items.filter((p) => (p.link === undefined) === (p.note === undefined))).toEqual([]);
     });
 
-    it('gives every project at least one screenshot, each with a caption', () => {
-        expect(cv.projects.items.filter((p) => p.screenshots.length === 0)).toEqual([]);
-        expect(cv.projects.items.flatMap((p) => p.screenshots).filter((shot) => !shot.caption)).toEqual([]);
+    it('gives every project a flow or at least one screenshot, each screenshot with a caption', () => {
+        expect(cv.projects.items.filter((p) => p.flow === undefined && !p.screenshots?.length)).toEqual([]);
+        expect(cv.projects.items.flatMap((p) => p.screenshots ?? []).filter((shot) => !shot.caption)).toEqual([]);
+    });
+
+    it('keeps every flow loop inside its steps', () => {
+        const flows = cv.projects.items.flatMap((p) => (p.flow ? [p.flow] : []));
+        expect(
+            flows.filter((f) => f.loop && (f.loop.from < 1 || f.loop.from >= f.loop.to || f.loop.to > f.steps.length)),
+        ).toEqual([]);
     });
 
     it('uses no em dashes', () => {
@@ -95,7 +102,9 @@ const shape = (cv: Cv): unknown => ({
         p.how.length,
         p.fact?.value,
         p.tags.length,
-        p.screenshots.map((shot) => [shot.src, shot.caption !== undefined]),
+        p.screenshots?.map((shot) => [shot.src, shot.caption !== undefined]),
+        p.flow?.steps.map((step) => step.owner),
+        p.flow?.loop && [p.flow.loop.from, p.flow.loop.to],
         p.link?.href,
         p.note !== undefined,
     ]),

@@ -5,12 +5,14 @@ import { cvs } from '../../content/cv';
 import { ScreenshotDialog } from './ScreenshotDialog';
 
 const dsPulse = cvs.en.projects.items[1];
-const [first, , last] = dsPulse.screenshots;
+const shots = dsPulse.screenshots;
+if (!shots) throw new Error('ds-pulse has no screenshots.');
+const [first, , last] = shots;
 
 const meta: Meta<typeof ScreenshotDialog> = {
     title: 'UI/ScreenshotDialog',
     component: ScreenshotDialog,
-    args: { shots: dsPulse.screenshots, index: 0, onIndexChange: fn(), onClose: fn() },
+    args: { shots, index: 0, onIndexChange: fn(), onClose: fn() },
 };
 export default meta;
 
@@ -38,7 +40,7 @@ export const StepsAndWraps: StoryObj<typeof ScreenshotDialog> = {
         await userEvent.click(canvas.getByRole('button', { name: /Next/ }));
         await expect(args.onIndexChange).toHaveBeenLastCalledWith(1);
         await userEvent.keyboard('{ArrowLeft}');
-        await expect(args.onIndexChange).toHaveBeenLastCalledWith(dsPulse.screenshots.indexOf(last));
+        await expect(args.onIndexChange).toHaveBeenLastCalledWith(shots.indexOf(last));
     },
 };
 

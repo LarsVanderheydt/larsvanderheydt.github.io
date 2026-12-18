@@ -10,9 +10,13 @@ type Props = { project: Project };
 export function ProjectSummary({ project }: Props) {
     const { labels } = useCv();
     const headingId = `project-${project.id}-name`;
+    const [shot] = project.screenshots ?? [];
 
     return (
-        <article className="project-summary" aria-labelledby={headingId}>
+        <article
+            className={shot ? 'project-summary' : 'project-summary project-summary--no-shot'}
+            aria-labelledby={headingId}
+        >
             <div className="project-summary__text">
                 <header className="project-summary__head">
                     <h3 id={headingId} className="project-summary__name">
@@ -41,7 +45,7 @@ export function ProjectSummary({ project }: Props) {
                     )}
                 </p>
             </div>
-            <Screenshot {...project.screenshots[0]} caption={undefined} size="small" />
+            {shot && <Screenshot {...shot} caption={undefined} size="small" />}
         </article>
     );
 }

@@ -43,6 +43,22 @@ export type CompanyPage = {
 // No src renders a labelled placeholder frame in its place.
 export type ScreenshotContent = { src?: string; alt: string; placeholder: string; caption?: string };
 
+export type FlowStep = {
+    // Drives the step's dot shape and fill; ownerLabel is the word shown, so colour is never the only cue.
+    owner: 'me' | 'agent' | 'auto';
+    ownerLabel: string;
+    name: string;
+    body: string;
+};
+
+export type Flow = {
+    title: string;
+    steps: FlowStep[];
+    // from and to are 1-based step numbers; the way back runs under that range.
+    loop?: { from: number; to: number; text: string };
+    caption: string;
+};
+
 export type Project = {
     id: ProjectId;
     name: string;
@@ -54,8 +70,10 @@ export type Project = {
     // Left out when the screenshot says more than one number would.
     fact?: Stat;
     tags: string[];
-    // The CV shows only the first, small; the project page shows them all.
-    screenshots: [ScreenshotContent, ...ScreenshotContent[]];
+    // Shown on the project page before the screenshots.
+    flow?: Flow;
+    // The CV shows only the first, small; the project page shows them all. A project without any needs a flow.
+    screenshots?: [ScreenshotContent, ...ScreenshotContent[]];
     // A public link, or a note on why there is none.
     link?: { label: string; href: string };
     note?: string;

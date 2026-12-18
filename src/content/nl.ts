@@ -129,7 +129,7 @@ export const nl: Cv = {
                 'Als een AI uitlegt waarom iets faalt, toets ik dat aan de trace en de documentatie, en ik ga ertegenin als het niet klopt.',
                 'Ik geef agents een duidelijke briefing met acceptatiecriteria, en code die ik met hen opstel gaat door dezelfde lint-, type- en testchecks als al de rest die ik merge.',
             ],
-            proof: 'Ik gebruik agents voor een eerste versie en review elke wijziging zelf. Zo mergede ik in de eerste drie weken van oktober 2026 60 end-to-end-PR’s, tegenover 19 in heel augustus.',
+            proof: 'Ik gebruik AI-agents voor een eerste versie. Ik schrijf de briefing, lees de diff na en beslis wat gemerged wordt; het project Agent review pipeline toont hoe.',
         },
     ],
     workStats: [
@@ -241,7 +241,7 @@ export const nl: Cv = {
         },
     ],
     projects: {
-        intro: 'Drie tools die ik zelf bouwde en gebruik: een design system, en twee trackers die tonen hoe een design system en UI-teksten gebruikt worden in een grote codebase. Elk ervan vervangt een gok door een antwoord, zodat een opkuis of een wijziging zonder risico kan doorgaan.',
+        intro: 'Vier dingen die ik zelf bouwde en gebruik: een design system, twee trackers die tonen hoe een design system en UI-teksten gebruikt worden in een grote codebase, en de opzet waarmee ik software bouw met AI-agents. Elk ervan vervangt een gok door een antwoord, zodat een opkuis of een wijziging zonder risico kan doorgaan.',
         items: [
             {
                 id: 'crew-ui',
@@ -384,6 +384,90 @@ export const nl: Cv = {
                     },
                 ],
                 note: 'De code is privé; de screenshots tonen demodata.',
+            },
+            {
+                id: 'agent-review-pipeline',
+                name: 'Agent review pipeline',
+                kind: 'AI-ontwikkelworkflow',
+                period: '2026',
+                what: 'Mijn eigen opzet om software te bouwen met AI-codeeragents. Ik schrijf de briefing; agents maken een plan, bouwen en proberen de wijziging kapot te maken; er wordt niets gemerged voor de checks slagen en ik het nagelezen heb.',
+                why: 'AI-agents schrijven snel code, maar code die niemand gecontroleerd heeft is een risico, geen winst. Ik wilde de snelheid én de controle over mijn werk houden. Daarom start het werk vanuit een briefing die ik zelf schrijf, heeft een tweede agent als enige taak te zoeken wat er fout is, draaien dezelfde lint-, type- en testchecks als bij code die ik met de hand schrijf, en lees ik de diff na voor er iets gemerged wordt. Als de opzet iets fout doet, pas ik de opzet aan, zodat dezelfde fout niet terugkomt.',
+                fact: {
+                    value: '60',
+                    label: 'end-to-end-PR’s gemerged in de eerste drie weken van oktober 2026, tegenover 19 in heel augustus',
+                },
+                how: [
+                    {
+                        title: 'Een briefing, dan een plan',
+                        body: 'Een planningsagent leest de code waar mijn briefing aan raakt en zet ze om in genummerde opdrachten, plus wat buiten scope valt. Het resultaat wordt aan die lijst getoetst, zodat een overgeslagen opdracht niet ongemerkt kan blijven.',
+                    },
+                    {
+                        title: 'Een tweede agent probeert het kapot te maken',
+                        body: 'Een aparte agent laat lint, types en tests opnieuw draaien, leest de wijziging dan tegen het plan en zoekt naar fouten. Bij een fout gaat het werk terug om hersteld te worden; na twee rondes stopt het en komt het bij mij terecht.',
+                    },
+                    {
+                        title: 'Een eigen kopie per wijziging',
+                        body: 'Agents werken op een aparte branch, in hun eigen kopie van de code, zodat er niets aan mijn werkkopie raakt tot ik het merge.',
+                    },
+                    {
+                        title: 'Niet gokken',
+                        body: 'Een controle die in de agenttool zit, belet elke agent, en mijn eigen assistent, om werk terug te geven waarin „zou moeten werken” of „waarschijnlijk” staat. Ze moet de controle uitvoeren, of benoemen wat niet gecontroleerd kan worden en wat dat zou uitmaken. Ik paste ze aan van de versie van een collega.',
+                    },
+                    {
+                        title: 'Het leert uit zijn fouten',
+                        body: 'Na elk stuk werk legt een korte nabeschouwing vast wat er misging en wat elke agent leerde. De volgende briefing start vanuit die notities.',
+                    },
+                ],
+                tags: ['Claude Code', 'TypeScript', 'Bun', 'Git', 'Vitest', 'Playwright'],
+                flow: {
+                    title: 'Van briefing tot merge',
+                    steps: [
+                        {
+                            owner: 'me',
+                            ownerLabel: 'Ik',
+                            name: 'Briefing',
+                            body: 'Ik schrijf wat er moet veranderen, en waarom.',
+                        },
+                        {
+                            owner: 'agent',
+                            ownerLabel: 'AI-agent',
+                            name: 'Plan',
+                            body: 'Leest de code en noteert wat er wel en niet moet gebeuren.',
+                        },
+                        {
+                            owner: 'agent',
+                            ownerLabel: 'AI-agent',
+                            name: 'Bouwen',
+                            body: 'Schrijft de wijziging op een eigen branch.',
+                        },
+                        {
+                            owner: 'agent',
+                            ownerLabel: 'AI-agent',
+                            name: 'Proberen kapot te maken',
+                            body: 'Een tweede agent zoekt enkel naar wat er fout is.',
+                        },
+                        {
+                            owner: 'auto',
+                            ownerLabel: 'Automatisch',
+                            name: 'Checks',
+                            body: 'Lint, types, unit- en end-to-end-tests.',
+                        },
+                        {
+                            owner: 'me',
+                            ownerLabel: 'Ik',
+                            name: 'Review en merge',
+                            body: 'Ik lees de diff na en beslis of het erin gaat.',
+                        },
+                    ],
+                    loop: {
+                        from: 3,
+                        to: 6,
+                        text: 'Alles wat fout zit gaat terug naar Bouwen: een fout die de tweede agent vindt, een falende check, of mijn review.',
+                    },
+                    caption:
+                        'Ik doe de eerste en de laatste stap zelf. Daartussen wordt het werk gecontroleerd door een tweede agent en door dezelfde tests als code die ik met de hand schrijf.',
+                },
+                note: 'De code is privé.',
             },
         ],
     },

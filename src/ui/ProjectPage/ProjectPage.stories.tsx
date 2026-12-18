@@ -26,7 +26,17 @@ export const TextPulse: StoryObj<typeof ProjectPage> = {
         await expect([...more.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual([
             '/projects/crew-ui/',
             '/projects/ds-pulse/',
+            '/projects/agent-review-pipeline/',
         ]);
+    },
+};
+
+export const AgentReviewPipeline: StoryObj<typeof ProjectPage> = {
+    args: { id: 'agent-review-pipeline' },
+    play: async ({ canvas }) => {
+        await expect(canvas.getByRole('heading', { level: 2, name: 'Agent review pipeline' })).toBeVisible();
+        await expect(canvas.getByRole('list', { name: 'From brief to merge' })).toBeVisible();
+        await expect(canvas.queryByRole('img')).toBeNull();
     },
 };
 
@@ -46,7 +56,9 @@ function SwitchProject() {
 export const ProjectChangeClosesDialog: StoryObj<typeof ProjectPage> = {
     render: () => <SwitchProject />,
     play: async ({ canvas, userEvent }) => {
-        const [, keys] = cvs.en.projects.items[2].screenshots;
+        const { screenshots } = cvs.en.projects.items[2];
+        if (!screenshots) throw new Error('text-pulse has no screenshots.');
+        const [, keys] = screenshots;
         await userEvent.click(canvas.getByRole('link', { name: `Enlarge: ${keys.alt}` }));
         await expect(canvas.getByRole('dialog')).toHaveAttribute('open');
         // The dialog is modal, so the switch happens the way popstate does it: outside the page's own UI.

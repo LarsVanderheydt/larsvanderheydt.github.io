@@ -4,7 +4,12 @@ import { expect, waitFor } from 'storybook/test';
 import { cvs } from '../../content/cv';
 import { ProjectEntry } from './ProjectEntry';
 
-const [crewUi, dsPulse, textPulse] = cvs.en.projects.items;
+const [crewUi, dsPulse, textPulse, pipeline] = cvs.en.projects.items;
+const { screenshots: crewUiShots } = crewUi;
+const { screenshots: dsPulseShots } = dsPulse;
+const { screenshots: textPulseShots } = textPulse;
+if (!crewUiShots || !dsPulseShots || !textPulseShots) throw new Error('A screenshot project has no screenshots.');
+const pipelineFlow = pipeline.flow;
 
 const meta: Meta<typeof ProjectEntry> = { title: 'UI/ProjectEntry', component: ProjectEntry };
 export default meta;
@@ -23,7 +28,7 @@ export const WithoutNote: StoryObj<typeof ProjectEntry> = {
         await expect(canvas.getByRole('list', { name: 'Built with' })).toBeVisible();
         // The only links are the screenshots' full-size links.
         await expect(canvas.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(
-            crewUi.screenshots.map((shot) => shot.src),
+            crewUiShots.map((shot) => shot.src),
         );
     },
 };
@@ -33,9 +38,9 @@ export const PrivateCode: StoryObj<typeof ProjectEntry> = {
     play: async ({ canvas }) => {
         await expect(canvas.getByText(textPulse.note ?? '')).toBeVisible();
         await expect(canvas.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(
-            textPulse.screenshots.map((shot) => shot.src),
+            textPulseShots.map((shot) => shot.src),
         );
-        await expect(canvas.getByText(textPulse.screenshots[1]?.caption ?? '')).toBeVisible();
+        await expect(canvas.getByText(textPulseShots[1]?.caption ?? '')).toBeVisible();
     },
 };
 
@@ -43,13 +48,13 @@ export const SeveralScreenshots: StoryObj<typeof ProjectEntry> = {
     args: { project: dsPulse },
     play: async ({ canvas }) => {
         await expect(canvas.getAllByRole('img').map((img) => img.getAttribute('alt'))).toEqual(
-            dsPulse.screenshots.map((shot) => shot.alt),
+            dsPulseShots.map((shot) => shot.alt),
         );
         await expect(
             canvas.getAllByRole('link').map((a) => [a.getAttribute('href'), a.getAttribute('aria-label')]),
-        ).toEqual(dsPulse.screenshots.map((shot) => [shot.src, `Enlarge: ${shot.alt}`]));
+        ).toEqual(dsPulseShots.map((shot) => [shot.src, `Enlarge: ${shot.alt}`]));
         await expect(canvas.getAllByRole('figure').map((f) => f.querySelector('figcaption')?.textContent)).toEqual(
-            dsPulse.screenshots.map((shot) => shot.caption),
+            dsPulseShots.map((shot) => shot.caption),
         );
     },
 };
@@ -57,7 +62,7 @@ export const SeveralScreenshots: StoryObj<typeof ProjectEntry> = {
 export const EnlargeInDialog: StoryObj<typeof ProjectEntry> = {
     args: { project: dsPulse },
     play: async ({ canvas, userEvent }) => {
-        const [, second, third] = dsPulse.screenshots;
+        const [, second, third] = dsPulseShots;
         const trigger = canvas.getByRole('link', { name: `Enlarge: ${second.alt}` });
         await userEvent.click(trigger);
         const dialog = canvas.getByRole('dialog', { name: second.caption });
@@ -71,5 +76,20 @@ export const EnlargeInDialog: StoryObj<typeof ProjectEntry> = {
         await userEvent.keyboard('{Escape}');
         await waitFor(() => expect(dialog).not.toHaveAttribute('open'));
         await expect(trigger).toHaveFocus();
+    },
+};
+
+export const FlowWithoutScreenshots: StoryObj<typeof ProjectEntry> = {
+    args: { project: pipeline },
+    play: async ({ canvas }) => {
+        await expect(pipelineFlow).toBeDefined();
+        await expect(canvas.getByRole('list', { name: pipelineFlow?.title })).toBeVisible();
+        await expect(canvas.queryByRole('img')).toBeNull();
+        await expect(canvas.queryByRole('link')).toBeNull();
+        await expect(canvas.getByText(pipeline.note ?? '')).toBeVisible();
+        // The flow comes first, ahead of the why and how columns.
+        const flow = canvas.getByRole('figure');
+        const why = canvas.getByRole('heading', { level: 3, name: 'Why I built it' });
+        await expect(flow.compareDocumentPosition(why) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     },
 };

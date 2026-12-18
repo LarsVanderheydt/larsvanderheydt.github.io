@@ -12,6 +12,7 @@ describe('pageFromPath', () => {
         ['/projects/crew-ui/', 'project:crew-ui'],
         ['/projects/ds-pulse', 'project:ds-pulse'],
         ['/projects/text-pulse/index.html', 'project:text-pulse'],
+        ['/projects/agent-review-pipeline/', 'project:agent-review-pipeline'],
         ['/projects/', null],
         ['/projects/other/', null],
         ['/favicon.svg', null],
@@ -26,6 +27,7 @@ describe('pageFromPath', () => {
             ['project:crew-ui', 'project:crew-ui'],
             ['project:ds-pulse', 'project:ds-pulse'],
             ['project:text-pulse', 'project:text-pulse'],
+            ['project:agent-review-pipeline', 'project:agent-review-pipeline'],
         ]);
     });
 });

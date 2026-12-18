@@ -5,6 +5,7 @@ import { cvs } from '../../content/cv';
 import { Screenshot } from './Screenshot';
 
 const [project] = cvs.en.projects.items;
+if (!project.screenshots) throw new Error(`${project.name} has no screenshots.`);
 const [shot] = project.screenshots;
 
 const meta: Meta<typeof Screenshot> = {
