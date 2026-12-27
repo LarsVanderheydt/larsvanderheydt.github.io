@@ -19,7 +19,7 @@ export function Hero({ theme, cvPdf, otherCvPdf }: Props) {
     const cv = useCv();
 
     return (
-        <div className="hero">
+        <section className="hero" aria-labelledby="hero-name">
             <div className="hero__backdrop" aria-hidden="true" data-print="hide">
                 <Suspense>
                     <HeroAurora theme={theme} />
@@ -27,7 +27,9 @@ export function Hero({ theme, cvPdf, otherCvPdf }: Props) {
             </div>
             <div className="hero__inner page">
                 <p className="hero__role">{cv.role}</p>
-                <h1 className="hero__name">{cv.name}</h1>
+                <h1 id="hero-name" className="hero__name">
+                    {cv.name}
+                </h1>
                 <p className="hero__status">
                     <strong>{cv.status.employer}</strong> · {cv.status.move}
                 </p>
@@ -61,6 +63,6 @@ export function Hero({ theme, cvPdf, otherCvPdf }: Props) {
                     </a>
                 </div>
             </div>
-        </div>
+        </section>
     );
 }
