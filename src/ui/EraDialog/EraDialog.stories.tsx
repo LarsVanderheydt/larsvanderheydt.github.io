@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
 import { cvs } from '../../content/cv';
@@ -37,6 +37,32 @@ const meta: Meta<typeof EraDialog> = {
 export default meta;
 
 type Story = StoryObj<typeof EraDialog>;
+
+const inColumn = (width: number): Decorator =>
+    function Column(Story) {
+        return (
+            <div data-testid="column" style={{ width }}>
+                <Story />
+            </div>
+        );
+    };
+
+const fitsItsColumn: Story['play'] = async ({ canvas, canvasElement, userEvent }) => {
+    const column = canvas.getByTestId('column');
+    const [bevelled, glossy, flat] = canvas.getAllByRole('radio');
+    const size = { width: column.offsetWidth, height: column.offsetHeight };
+    const contentSize = () => ({ width: column.scrollWidth, height: column.scrollHeight });
+    await expect(contentSize()).toEqual(size);
+    await userEvent.click(bevelled);
+    await settled(canvasElement);
+    await expect(contentSize()).toEqual(size);
+    await userEvent.click(glossy);
+    await settled(canvasElement);
+    await expect(contentSize()).toEqual(size);
+    await userEvent.click(flat);
+    await settled(canvasElement);
+    await expect(contentSize()).toEqual(size);
+};
 
 export const Tokens: Story = {
     play: async ({ canvas }) => {
@@ -86,6 +112,24 @@ export const KeepsItsSize: Story = {
         await settled(canvasElement);
         await expect(canvasElement.getBoundingClientRect().height).toBe(height);
     },
+};
+
+// The page's margins leave 280 px in a 320 px window and 320 px in a 360 px one.
+export const Column320: Story = {
+    decorators: [inColumn(320)],
+    play: fitsItsColumn,
+};
+
+export const Column280: Story = {
+    decorators: [inColumn(280)],
+    play: fitsItsColumn,
+};
+
+export const Column280Dutch: Story = {
+    args: argsFrom(cvs.nl),
+    globals: { lang: 'nl' },
+    decorators: [inColumn(280)],
+    play: fitsItsColumn,
 };
 
 export const ArrowKeysAnnounceTheLook: Story = {

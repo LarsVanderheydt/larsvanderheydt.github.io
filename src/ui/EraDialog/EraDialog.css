@@ -14,7 +14,9 @@
     --old-ink: #12161f;
     --old-muted: #3a4252;
 
+    container-type: inline-size;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
 }
 
@@ -83,14 +85,15 @@
 }
 
 .era__button {
-    display: inline-block;
+    display: grid;
+    place-items: center;
     padding: 0.6rem 1rem;
     border-radius: 999px;
     color: inherit;
     font-weight: 500;
     line-height: 1;
+    text-align: center;
     text-decoration: none;
-    white-space: nowrap;
     transition: all 0.25s ease;
 }
 
@@ -275,6 +278,11 @@
         color: var(--old-muted);
     }
 
+    /* The first button has no visible box, so its padding may run into the body's. */
+    .era__actions {
+        margin-left: -0.5rem;
+    }
+
     .era__button {
         border-radius: 2px;
         color: var(--flat-teal);
@@ -295,5 +303,16 @@
     .era__stage {
         height: 15.5rem;
         padding: 1.25rem;
+    }
+}
+
+@container (max-width: 21.75rem) {
+    .era__body {
+        padding: 1.25rem 1rem;
+    }
+
+    .era__button {
+        padding-inline: 0.6rem;
+        line-height: 1.2;
     }
 }
