@@ -142,6 +142,13 @@ a {
     font-size: 0.9375rem;
 }
 
+/* Without JavaScript no theme is set, so this page has the browser's own colours. */
+.no-script {
+    display: grid;
+    gap: 1rem;
+    padding-block: 3rem;
+}
+
 /* Shared by PlacesSection and BoardGames. */
 .section-intro {
     max-width: 44rem;

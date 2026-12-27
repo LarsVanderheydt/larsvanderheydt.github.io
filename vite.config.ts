@@ -6,6 +6,7 @@ import { defineConfig, runnerImport } from 'vite';
 import type { Plugin } from 'vite';
 
 import type * as Content from './src/content/cv.ts';
+import type * as NoScript from './src/content/noScript.ts';
 import type * as PlainText from './src/content/plainText.ts';
 import { projectIds } from './src/routing/page.ts';
 
@@ -50,8 +51,18 @@ const plainTextFiles = (): Plugin => ({
     },
 });
 
+// Every page is empty without JavaScript, so each entry says where the CV is, from the site's own copy.
+const noScript = (): Plugin => ({
+    name: 'no-script',
+    async transformIndexHtml(html) {
+        const { module: content } = await runnerImport<typeof Content>('/src/content/cv.ts', { configFile: false });
+        const { module } = await runnerImport<typeof NoScript>('/src/content/noScript.ts', { configFile: false });
+        return module.withNoScript(html, content.cvs.en);
+    },
+});
+
 export default defineConfig({
-    plugins: [react(), refuseUnfilledPrompts(), plainTextFiles()],
+    plugins: [react(), refuseUnfilledPrompts(), plainTextFiles(), noScript()],
     build: {
         // The lazy shader chunk is large by nature and loads after first paint.
         chunkSizeWarningLimit: 3000,
