@@ -505,7 +505,10 @@ export const nl: Cv = {
                         body: 'Elke docspagina toont het contrast van de tekst van de component op zijn achtergrond, in elk thema, berekend uit de thematokens.',
                     },
                 ],
-                fact: { value: '22', label: 'componenten, elk met stories, tests en een regelpagina' },
+                fact: {
+                    value: '22',
+                    label: 'componenten en één provider, elk met stories, tests en een pagina met regels',
+                },
                 tags: [
                     'React',
                     'TypeScript',
@@ -520,7 +523,7 @@ export const nl: Cv = {
                         alt: 'Het overzicht van @lsvt/ui in Storybook: dekkingscijfers en een live weergave van elke component',
                         placeholder: 'Screenshot: het overzicht van @lsvt/ui in Storybook',
                         caption:
-                            'Het overzicht in Storybook: elke component met een live weergave, en of de docspagina, regels, stories en tests er zijn. De 23 daar zijn de 22 componenten en UiProvider, die een app eromheen zet.',
+                            'Het overzicht in Storybook: elke component met een live weergave, en of de docspagina, regels, stories en tests er zijn.',
                     },
                     {
                         src: '/projects/lsvt-ui-button.png',

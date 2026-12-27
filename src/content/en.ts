@@ -493,7 +493,7 @@ export const en: Cv = {
                         body: 'Each docs page lists the contrast of the component’s text on its fill in every theme, computed from the theme tokens.',
                     },
                 ],
-                fact: { value: '22', label: 'components, each with stories, tests and a rules page' },
+                fact: { value: '22', label: 'components and one provider, each with stories, tests and a rules page' },
                 tags: [
                     'React',
                     'TypeScript',
@@ -508,7 +508,7 @@ export const en: Cv = {
                         alt: 'The @lsvt/ui overview in Storybook: coverage counts and a live render of each component',
                         placeholder: 'Screenshot: the @lsvt/ui overview in Storybook',
                         caption:
-                            'The overview in Storybook: every component with a live render, and whether its docs page, rules, stories and tests are in place. Its 23 are the 22 components and UiProvider, which an app wraps around them.',
+                            'The overview in Storybook: every component with a live render, and whether its docs page, rules, stories and tests are in place.',
                     },
                     {
                         src: '/projects/lsvt-ui-button.png',
