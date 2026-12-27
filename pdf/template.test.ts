@@ -36,6 +36,25 @@ describe('renderCvHtml', () => {
         expect(en).not.toContain('Teaching and hiring');
     });
 
+    it('leaves out the parts of the CV page that read it as a pull request', () => {
+        const { state, reviewers, checks } = cvs.en.review;
+        expect(
+            [state, reviewers.title, reviewers.team.name, checks.passed].filter((text) => en.includes(text)),
+        ).toEqual([]);
+    });
+
+    it('prints one degree, and the 6.6 to 3.6 minutes result once', () => {
+        const [, education = ''] = en.split('<h2>Education</h2>');
+        expect(education.match(/<dt>/g)).toHaveLength(1);
+        expect(education).toContain('Bachelor, Digital Design &amp; Development (Devine), Howest');
+        expect(en.match(/6\.6/g)).toHaveLength(1);
+        expect(nl.match(/6,6/g)).toHaveLength(1);
+    });
+
+    it('ends the platform role with the sentence the page leaves to the skills', () => {
+        expect(en).toContain('ship with confidence. I build with AI agents every day, and I review every change');
+    });
+
     it('ends the skills with one projects row that links to the site section, without screenshots', () => {
         expect(en).toContain(
             '<dt>Projects</dt><dd>A design system (@lsvt/ui), a design-system adoption tracker (ds-pulse) and a UI text usage tracker (text-pulse). More on <a href="https://larsvanderheydt.github.io/#projects">larsvanderheydt.github.io/#projects</a></dd></dl>',

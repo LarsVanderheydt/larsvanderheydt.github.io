@@ -33,6 +33,8 @@ export const llmsTxt = (cv: Cv): string =>
         ]),
         `## ${cv.sections.projects.title}`,
         lines(cv.projects.items.map((p) => `${linkOf(p.name, projectUrl(cv, p))}: ${p.what}`)),
+        `## ${cv.labels.about}`,
+        lines([`${linkOf('About Lars, web', urlOf(cv, pagePaths.about))}: ${cv.about.meta.description}`]),
         `## ${cv.labels.contact}`,
         contactLines(cv),
     )}\n`;

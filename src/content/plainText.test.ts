@@ -45,6 +45,13 @@ describe('llms.txt', () => {
     });
 });
 
+describe('llms.txt and About', () => {
+    it('links to the page, whose places and games are in neither file', () => {
+        expect(hrefsIn(llmsTxt(cv))).toContain(`${site}/about/`);
+        expect(llmsTxt(cv) + cvMarkdown(cv)).not.toContain('Trolltunga');
+    });
+});
+
 describe('cv.md', () => {
     it('holds every section of the CV', () => {
         const facts = [
