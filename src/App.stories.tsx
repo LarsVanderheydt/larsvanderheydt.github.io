@@ -3,12 +3,18 @@ import { expect, waitFor, within } from 'storybook/test';
 
 import { App } from './App';
 import { cvs } from './content/cv';
+import { langStorageKey } from './i18n/lang';
 
 // Shows the app at an address of the site, and puts Storybook's own address back afterwards.
+// Stories share one localStorage: a language left there would decide what a story without ?lang= opens in.
 const at = (address: string) => () => {
     const { href } = location;
+    localStorage.removeItem(langStorageKey);
     history.replaceState(null, '', address);
-    return () => history.replaceState(null, '', href);
+    return () => {
+        localStorage.removeItem(langStorageKey);
+        history.replaceState(null, '', href);
+    };
 };
 
 const address = (): string => location.pathname + location.search + location.hash;
