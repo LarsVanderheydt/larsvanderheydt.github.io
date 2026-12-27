@@ -159,6 +159,43 @@ export const ReturnsToTheLastPosition: Story = {
     },
 };
 
+// Home is shorter than the position to go back to, so the browser cannot have kept it by itself.
+export const ReturnsFurtherDownThanHomeIsTall: Story = {
+    beforeEach: at('/?lang=en'),
+    decorators: [
+        (Story) => (
+            <>
+                {/* As with every part of the CV opened, in any width the tests run in. */}
+                <style>{'#experience { min-height: 10000px }'}</style>
+                <Story />
+            </>
+        ),
+    ],
+    play: async ({ canvas, userEvent }) => {
+        const home = { level: 1, name: cvs.en.home.headline } as const;
+        const cv = { level: 2, name: cvs.en.sections.work.title } as const;
+        const header = within(canvas.getByRole('banner'));
+        await canvas.findByRole('heading', home);
+        const homeHeight = document.documentElement.scrollHeight;
+
+        await userEvent.click(header.getByRole('link', { name: cvs.en.labels.cv }));
+        await canvas.findByRole('heading', cv);
+        await waitFor(() => expect(scrollY).toBe(0));
+        const left = homeHeight + 200;
+        scrollTo({ top: left, behavior: 'instant' });
+        await expect(Math.abs(scrollY - left)).toBeLessThan(2);
+
+        // Not userEvent, which would first scroll the header into view.
+        header.getByRole('link', { name: cvs.en.labels.home }).click();
+        await canvas.findByRole('heading', home);
+        await waitFor(() => expect(scrollY).toBe(0));
+
+        history.back();
+        await canvas.findByRole('heading', cv);
+        await waitFor(() => expect(Math.abs(scrollY - left)).toBeLessThan(10));
+    },
+};
+
 export const KeepsTheChosenLanguage: Story = {
     beforeEach: at('/?lang=nl'),
     play: async ({ canvas, userEvent }) => {
