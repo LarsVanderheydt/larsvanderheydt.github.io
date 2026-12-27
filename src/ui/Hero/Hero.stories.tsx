@@ -17,6 +17,8 @@ export default meta;
 export const Default: StoryObj<typeof Hero> = {
     play: async ({ canvas }) => {
         await expect(canvas.getByRole('heading', { level: 1, name: cv.name })).toBeVisible();
+        // SiteHeader is the page's banner.
+        await expect(canvas.queryByRole('banner')).toBeNull();
         await expect(canvas.getByText(cv.status.employer)).toBeVisible();
         await expect(canvas.getByRole('link', { name: cv.labels.downloadCv })).toHaveAttribute('href', '/cv-en.pdf');
         await expect(canvas.getByRole('link', { name: cv.labels.otherLanguageCv })).toHaveAttribute('lang', 'nl');

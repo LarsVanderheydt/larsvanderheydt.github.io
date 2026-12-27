@@ -2,7 +2,7 @@
     /* Held still while the main column cross-fades between pages. */
     view-transition-name: hero;
     position: relative;
-    padding-block: 7rem 4rem;
+    padding-block: 4rem;
 }
 
 .hero__backdrop {
@@ -16,18 +16,9 @@
 .hero__backdrop::after {
     content: '';
     position: absolute;
-    inset: auto 0 0;
-    height: 45%;
-    background: linear-gradient(transparent, var(--bg));
-}
-
-.hero__actions {
-    position: absolute;
-    inset: 1.5rem 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 0.5rem;
+    inset: 0;
+    /* Fades out at the top too, so the aurora has no hard edge under SiteHeader. */
+    background: linear-gradient(var(--bg), transparent 6rem), linear-gradient(transparent 55%, var(--bg));
 }
 
 .hero__inner {

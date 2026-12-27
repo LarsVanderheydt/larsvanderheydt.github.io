@@ -17,8 +17,8 @@ export function ProjectPage({ id }: Props) {
     return (
         <main id="main" className="layout__main company">
             <section aria-labelledby="project-title" className="company__intro">
-                <a className="company__back" href="/#projects">
-                    ← {cv.company.back}
+                <a className="company__back" href={`${pagePaths.home}#projects`}>
+                    ← {cv.labels.backToProjects}
                 </a>
                 <h2 id="project-title" className="company__title">
                     {project.name}

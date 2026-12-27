@@ -1,7 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect } from 'storybook/test';
+import { expect, waitFor } from 'storybook/test';
 
 import { App } from './App';
+import { cvs } from './content/cv';
+
+// Shows the app at an address of the site, and puts Storybook's own address back afterwards.
+const at = (address: string) => () => {
+    const { href } = location;
+    history.replaceState(null, '', address);
+    return () => history.replaceState(null, '', href);
+};
+
+const address = (): string => location.pathname + location.search + location.hash;
 
 const meta: Meta<typeof App> = {
     title: 'Page',
@@ -10,14 +20,15 @@ const meta: Meta<typeof App> = {
 };
 export default meta;
 
-export const Default: StoryObj<typeof App> = {
+type Story = StoryObj<typeof App>;
+
+export const Home: Story = {
+    beforeEach: at('/'),
     play: async ({ canvas, userEvent }) => {
-        await expect(canvas.getByRole('main')).toBeVisible();
-        await expect(canvas.getByRole('navigation', { name: 'Sections' })).toBeVisible();
-        await expect(canvas.getByRole('link', { name: 'Download CV (PDF)' })).toHaveAttribute(
-            'href',
-            '/lars-vanderheydt-cv.pdf',
-        );
+        await expect(canvas.getByRole('heading', { level: 1, name: cvs.en.home.headline })).toBeVisible();
+        await expect(canvas.getAllByRole('banner')).toHaveLength(1);
+        await expect(canvas.queryByRole('navigation', { name: 'Sections' })).toBeNull();
+        await expect(document.title).toBe(cvs.en.home.meta.title);
 
         const before = document.documentElement.dataset.theme;
         await userEvent.click(canvas.getByRole('button', { name: /^(Dark|Light) mode$/ }));
@@ -27,11 +38,68 @@ export const Default: StoryObj<typeof App> = {
         ).toBeVisible();
 
         await userEvent.click(canvas.getByRole('button', { name: 'Nederlands' }));
-        await expect(canvas.getByRole('heading', { name: 'Realisaties' })).toBeVisible();
+        await expect(canvas.getByRole('heading', { level: 1, name: cvs.nl.home.headline })).toBeVisible();
         await expect(document.documentElement.lang).toBe('nl');
-        await expect(new URLSearchParams(location.search).get('lang')).toBe('nl');
+        await expect(address()).toBe('/?lang=nl');
+
+        // A link to the open page keeps the language.
+        await userEvent.click(canvas.getByRole('link', { name: cvs.nl.name }));
+        await expect(address()).toBe('/?lang=nl');
+        await expect(canvas.getByRole('link', { name: 'Projecten' })).toHaveAttribute('href', '#projects');
 
         await userEvent.click(canvas.getByRole('button', { name: 'English' }));
+        await expect(canvas.getByRole('heading', { level: 1, name: cvs.en.home.headline })).toBeVisible();
+    },
+};
+
+export const About: Story = {
+    beforeEach: at('/about/'),
+    play: async ({ canvas }) => {
+        await expect(canvas.getByRole('heading', { level: 1, name: cvs.en.about.title })).toBeVisible();
+        await expect(document.title).toBe(cvs.en.about.meta.title);
+    },
+};
+
+export const Cv: Story = {
+    beforeEach: at('/cv/'),
+    play: async ({ canvas }) => {
+        await expect(canvas.getByRole('main')).toBeVisible();
+        await expect(canvas.getByRole('navigation', { name: 'Sections' })).toBeVisible();
         await expect(canvas.getByRole('heading', { name: 'Selected work' })).toBeVisible();
+        await expect(canvas.getByRole('link', { name: 'Download CV (PDF)' })).toHaveAttribute(
+            'href',
+            '/lars-vanderheydt-cv.pdf',
+        );
+    },
+};
+
+export const WalksBetweenPages: Story = {
+    beforeEach: at('/?lang=en'),
+    play: async ({ canvas, userEvent }) => {
+        const [project] = cvs.en.projects.items;
+        await userEvent.click(canvas.getByRole('link', { name: project.name }));
+        await expect(await canvas.findByRole('heading', { level: 2, name: project.name })).toBeVisible();
+        await expect(address()).toBe('/projects/lsvt-ui/?lang=en');
+
+        await userEvent.click(canvas.getByRole('link', { name: '← Back to projects' }));
+        await expect(await canvas.findByRole('heading', { level: 1, name: cvs.en.home.headline })).toBeInTheDocument();
+        await expect(address()).toBe('/?lang=en#projects');
+
+        await userEvent.click(canvas.getByRole('link', { name: 'CV' }));
+        await expect(await canvas.findByRole('heading', { name: 'Selected work' })).toBeInTheDocument();
+        await waitFor(() => expect(scrollY).toBe(0));
+
+        history.back();
+        await expect(await canvas.findByRole('heading', { level: 1, name: cvs.en.home.headline })).toBeInTheDocument();
+        await expect(address()).toBe('/?lang=en#projects');
+    },
+};
+
+export const ForwardsAnOldSectionLink: Story = {
+    beforeEach: at('/?lang=en'),
+    play: async ({ canvas }) => {
+        location.hash = '#skills';
+        await expect(await canvas.findByRole('region', { name: cvs.en.sections.skills.title })).toBeInTheDocument();
+        await expect(address()).toBe('/cv/?lang=en#skills');
     },
 };

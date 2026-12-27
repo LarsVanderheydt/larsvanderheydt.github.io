@@ -1,4 +1,5 @@
 import { useCv } from '../../i18n/CvContext';
+import { pagePaths } from '../../routing/page';
 import { StatList } from '../StatList/StatList';
 import './CompanyPage.css';
 
@@ -8,7 +9,7 @@ export function CompanyPage() {
     return (
         <main id="main" className="layout__main company">
             <section aria-labelledby="company-title" className="company__intro">
-                <a className="company__back" href="/">
+                <a className="company__back" href={pagePaths.cv}>
                     ← {company.back}
                 </a>
                 <h2 id="company-title" className="company__title">

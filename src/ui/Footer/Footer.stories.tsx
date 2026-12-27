@@ -15,3 +15,11 @@ export const Default: StoryObj<typeof Footer> = {
         await expect(canvas.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', cv.links[0].href);
     },
 };
+
+export const WithoutLinks: StoryObj<typeof Footer> = {
+    args: { hasLinks: false },
+    play: async ({ canvas }) => {
+        await expect(canvas.getByText(`${cv.name} · ${cv.location}`)).toBeVisible();
+        await expect(canvas.queryByRole('link')).toBeNull();
+    },
+};

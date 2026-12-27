@@ -1,5 +1,6 @@
 import { useCv } from '../../i18n/CvContext';
 import type { SectionId } from '../../content/cv';
+import { pagePaths } from '../../routing/page';
 import type { Page } from '../../routing/page';
 import './SideNav.css';
 
@@ -23,7 +24,7 @@ export function SideNav({ page = 'cv' }: Props) {
                 {before}
                 <a
                     className="side-nav__company"
-                    href="/tripletex/"
+                    href={pagePaths.company}
                     aria-current={page === 'company' ? 'page' : undefined}
                 >
                     {cv.company.linkText}
@@ -35,7 +36,7 @@ export function SideNav({ page = 'cv' }: Props) {
                     {Object.entries(cv.sections).map(([id, s]) => (
                         <li key={id}>
                             <a
-                                href={`${onSubPage ? '/' : ''}#${id}`}
+                                href={`${onSubPage ? pagePaths.cv : ''}#${id}`}
                                 aria-current={id === currentSection ? 'true' : undefined}
                             >
                                 {s.nav}

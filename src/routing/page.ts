@@ -1,12 +1,14 @@
-// Display order on the CV; each id has its own page at /projects/<id>/ and an HTML entry in vite.config.ts.
+// Display order on the home page and the CV; each id has its own page at /projects/<id>/ and an HTML entry in vite.config.ts.
 export const projectIds = ['lsvt-ui', 'ds-pulse', 'text-pulse', 'agent-review-pipeline'] as const;
 
 export type ProjectId = (typeof projectIds)[number];
 
-export type Page = 'cv' | 'company' | `project:${ProjectId}`;
+export type Page = 'home' | 'about' | 'cv' | 'company' | `project:${ProjectId}`;
 
 export const pagePaths: Record<Page, string> = {
-    cv: '/',
+    home: '/',
+    about: '/about/',
+    cv: '/cv/',
     company: '/tripletex/',
     ...(Object.fromEntries(projectIds.map((id) => [`project:${id}`, `/projects/${id}/`])) as Record<
         `project:${ProjectId}`,

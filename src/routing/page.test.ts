@@ -4,8 +4,14 @@ import { pageFromPath, pagePaths, projectOf } from './page';
 
 describe('pageFromPath', () => {
     it.each([
-        ['/', 'cv'],
-        ['/index.html', 'cv'],
+        ['/', 'home'],
+        ['/index.html', 'home'],
+        ['/about/', 'about'],
+        ['/cv/', 'cv'],
+        ['/cv', 'cv'],
+        ['/cv/index.html', 'cv'],
+        ['/cv.md', null],
+        ['/llms.txt', null],
         ['/tripletex/', 'company'],
         ['/tripletex', 'company'],
         ['/tripletex/index.html', 'company'],
@@ -22,6 +28,8 @@ describe('pageFromPath', () => {
 
     it('round-trips every page path', () => {
         expect(Object.entries(pagePaths).map(([page, path]) => [page, pageFromPath(path)])).toEqual([
+            ['home', 'home'],
+            ['about', 'about'],
             ['cv', 'cv'],
             ['company', 'company'],
             ['project:lsvt-ui', 'project:lsvt-ui'],

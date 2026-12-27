@@ -1,7 +1,10 @@
 import { useCv } from '../../i18n/CvContext';
 import './Footer.css';
 
-export function Footer() {
+// The home page already has a contact section, so it leaves the links out.
+type Props = { hasLinks?: boolean };
+
+export function Footer({ hasLinks = true }: Props) {
     const cv = useCv();
 
     return (
@@ -9,16 +12,18 @@ export function Footer() {
             <p>
                 {cv.name} · {cv.location}
             </p>
-            <ul className="footer__links">
-                <li>
-                    <a href={`mailto:${cv.email}`}>{cv.email}</a>
-                </li>
-                {cv.links.map((l) => (
-                    <li key={l.label}>
-                        <a href={l.href}>{l.label}</a>
+            {hasLinks && (
+                <ul className="footer__links">
+                    <li>
+                        <a href={`mailto:${cv.email}`}>{cv.email}</a>
                     </li>
-                ))}
-            </ul>
+                    {cv.links.map((l) => (
+                        <li key={l.label}>
+                            <a href={l.href}>{l.label}</a>
+                        </li>
+                    ))}
+                </ul>
+            )}
         </footer>
     );
 }

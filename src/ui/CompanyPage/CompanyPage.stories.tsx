@@ -13,6 +13,6 @@ export const Default: StoryObj<typeof CompanyPage> = {
     play: async ({ canvas }) => {
         await expect(canvas.getByRole('heading', { name: cv.company.title })).toBeVisible();
         await expect(canvas.getByText(cv.company.stats[0].value)).toBeVisible();
-        await expect(canvas.getByRole('link', { name: `← ${cv.company.back}` })).toHaveAttribute('href', '/');
+        await expect(canvas.getByRole('link', { name: `← ${cv.company.back}` })).toHaveAttribute('href', '/cv/');
     },
 };

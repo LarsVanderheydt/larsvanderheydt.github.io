@@ -1,5 +1,4 @@
 import { Suspense, lazy } from 'react';
-import type { ReactNode } from 'react';
 
 import { useCv } from '../../i18n/CvContext';
 import type { Lang } from '../../i18n/lang';
@@ -14,20 +13,18 @@ type Props = {
     // The CV in the language on screen, and the one in the other language.
     cvPdf: string;
     otherCvPdf: { href: string; lang: Lang };
-    actions?: ReactNode;
 };
 
-export function Hero({ theme, cvPdf, otherCvPdf, actions }: Props) {
+export function Hero({ theme, cvPdf, otherCvPdf }: Props) {
     const cv = useCv();
 
     return (
-        <header className="hero">
+        <div className="hero">
             <div className="hero__backdrop" aria-hidden="true" data-print="hide">
                 <Suspense>
                     <HeroAurora theme={theme} />
                 </Suspense>
             </div>
-            {actions && <div className="hero__actions page">{actions}</div>}
             <div className="hero__inner page">
                 <p className="hero__role">{cv.role}</p>
                 <h1 className="hero__name">{cv.name}</h1>
@@ -64,6 +61,6 @@ export function Hero({ theme, cvPdf, otherCvPdf, actions }: Props) {
                     </a>
                 </div>
             </div>
-        </header>
+        </div>
     );
 }
