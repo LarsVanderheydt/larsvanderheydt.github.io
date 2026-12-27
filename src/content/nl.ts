@@ -372,7 +372,7 @@ export const nl: Cv = {
                 period: '2026',
                 line: 'Zo vind ik dat een bedrijf zijn design system moet bouwen: met een duidelijke mening, maar flexibel. Het team achter het design system heeft het laatste woord, zodat de hele app één geheel blijft. Het is een React-bibliotheek op npm, met regels en lintchecks voor elke component.',
                 what: 'Een React-componentenbibliotheek met een eigen Storybook, tests en een regelpagina voor elke component, gepubliceerd op npm onder de MIT-licentie.',
-                why: 'Ik wilde een plek om te testen hoe een design system moet werken als de code grotendeels met een AI-assistent geschreven wordt. Een assistent kan geen collega vragen wanneer je een component gebruikt, dus elk component krijgt een pagina met regels, en een linter bewaakt de meeste daarvan.',
+                why: 'Zo vind ik dat een bedrijf zijn design system moet bouwen: met een duidelijke mening, maar flexibel, en met het laatste woord voor het team achter het design system, zodat de hele app één geheel blijft. Ik wilde ook testen hoe dat werkt als de code grotendeels met een AI-assistent geschreven wordt. Een assistent kan geen collega vragen wanneer je een component gebruikt, dus elk component krijgt een pagina met regels, en een linter bewaakt de meeste daarvan.',
                 how: [
                     {
                         title: 'Eén regelpagina per component',
@@ -391,7 +391,7 @@ export const nl: Cv = {
                         body: 'Elke docspagina toont het contrast van de tekst van de component op zijn achtergrond, in elk thema, berekend uit de thematokens.',
                     },
                 ],
-                fact: { value: '19', label: 'componenten, elk met stories, tests en een regelpagina' },
+                fact: { value: '22', label: 'componenten, elk met stories, tests en een regelpagina' },
                 tags: [
                     'React',
                     'TypeScript',
@@ -431,7 +431,7 @@ export const nl: Cv = {
                 period: '2026',
                 line: 'Hoe weet het team achter een design system of het goed bezig is? ds-pulse leest de git-geschiedenis en telt waar elke component gebruikt wordt, en waar mensen eromheen werken.',
                 what: 'Meet hoe een design system ingang vindt doorheen de git-geschiedenis van een bedrijf, commit per commit, zodat je ziet waar het gebruik groeit, stilvalt of omzeild wordt.',
-                why: 'Domeinteams hebben dashboards en een datawarehouse; het platformteam had niets voor zijn design system. ds-pulse geeft elke rol een snel overzicht, en via de MCP-server vraagt iedereen een AI-assistent om een eigen dashboard, zonder een querytaal te leren. Omdat het de volledige git-geschiedenis leest, zie je of een component gebruikt en weer verlaten werd, of nooit gebruikt is.',
+                why: 'Hoe weet het team achter een design system of het goed bezig is? ds-pulse geeft elke rol een snel overzicht, en via de MCP-server vraagt iedereen een AI-assistent om een eigen dashboard, zonder een querytaal te leren. Omdat het de volledige git-geschiedenis leest, zie je of een component gebruikt en weer verlaten werd, of nooit gebruikt is.',
                 how: [
                     {
                         title: 'Gebouwd uit de git-geschiedenis',
@@ -483,7 +483,7 @@ export const nl: Cv = {
                 period: '2026',
                 line: 'Vindt UI-tekstsleutels die nergens meer gebruikt worden, en zegt welke je veilig kunt verwijderen.',
                 what: 'De tegenhanger van ds-pulse voor UI-teksten: toont waar elke tekstsleutel gebruikt, geïmporteerd of samengesteld wordt, en welke sleutels nergens meer gebruikt worden.',
-                why: 'In een codebase met bijna 25 jaar geschiedenis durft niemand een tekstsleutel te verwijderen: hij kan tijdens het draaien uit stukken opgebouwd worden, dus ongebruikte tekst stapelt zich op en wordt toch vertaald. Twee eerdere pogingen van backendontwikkelaars liepen vast. text-pulse toont waar elke sleutel gebruikt, geïmporteerd of opgebouwd wordt, en beoordeelt elke ongebruikte sleutel als veilig te verwijderen of eerst na te kijken, zodat de opkuis elke keer slaagt. Het is een zusje van ds-pulse, met hetzelfde snelle overzicht en een MCP-server, omdat tekstsleutels anders in de code zitten dan componenten.',
+                why: 'Niemand durft een tekstsleutel te verwijderen: hij kan tijdens het draaien uit stukken opgebouwd worden, dus ongebruikte tekst stapelt zich op en wordt toch vertaald. text-pulse toont waar elke sleutel gebruikt, geïmporteerd of opgebouwd wordt, en beoordeelt elke ongebruikte sleutel als veilig te verwijderen of eerst na te kijken, zodat de opkuis elke keer slaagt. Het is een zusje van ds-pulse, met hetzelfde snelle overzicht en een MCP-server, omdat tekstsleutels anders in de code zitten dan componenten.',
                 how: [
                     {
                         title: 'Leest code zoals een compiler',
@@ -521,10 +521,6 @@ export const nl: Cv = {
                 line: 'Hoe ik met AI-codeeragents werk. Ik schrijf de briefing, en ik lees de diff na voor er iets gemerged wordt.',
                 what: 'Mijn eigen opzet om software te bouwen met AI-codeeragents. Ik schrijf de briefing; agents maken een plan, bouwen en proberen de wijziging kapot te maken; er wordt niets gemerged voor de checks slagen en ik het nagelezen heb.',
                 why: 'AI-agents schrijven snel code, maar code die niemand gecontroleerd heeft is een risico, geen winst. Ik wilde de snelheid én de controle over mijn werk houden. Daarom start het werk vanuit een briefing die ik zelf schrijf, heeft een tweede agent als enige taak te zoeken wat er fout is, draaien dezelfde lint-, type- en testchecks als bij code die ik met de hand schrijf, en lees ik de diff na voor er iets gemerged wordt. Als de opzet iets fout doet, pas ik de opzet aan, zodat dezelfde fout niet terugkomt.',
-                fact: {
-                    value: '60',
-                    label: 'end-to-end-PR’s gemerged in de eerste drie weken van oktober 2026, tegenover 19 in heel augustus',
-                },
                 how: [
                     {
                         title: 'Een briefing, dan een plan',
@@ -540,7 +536,7 @@ export const nl: Cv = {
                     },
                     {
                         title: 'Niet gokken',
-                        body: 'Een controle die in de agenttool zit, belet elke agent, en mijn eigen assistent, om werk terug te geven waarin „zou moeten werken” of „waarschijnlijk” staat. De agent moet de controle uitvoeren, of benoemen wat niet gecontroleerd kan worden en wat de doorslag zou geven. Ik baseerde ze op de versie van een collega.',
+                        body: 'Een controle die in de agenttool zit, belet elke agent, en mijn eigen assistent, om werk terug te geven waarin „zou moeten werken” of „waarschijnlijk” staat. De agent moet de controle uitvoeren, of benoemen wat niet gecontroleerd kan worden en wat de doorslag zou geven.',
                     },
                     {
                         title: 'Het leert uit zijn fouten',

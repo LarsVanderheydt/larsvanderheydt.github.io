@@ -364,7 +364,7 @@ export const en: Cv = {
                 period: '2026',
                 line: 'My view on how a company should build its design system: opinionated, but flexible. The design system team has the final say, so the whole app stays consistent. It is a React library on npm, with rules and lint checks for each component.',
                 what: 'A React component library with its own Storybook, tests and a rules page for every component, published on npm under the MIT licence.',
-                why: 'I wanted a place to test how a design system should work when the code is mostly written with an AI assistant. An assistant can’t ask a colleague when to use a component, so each one ships a rules page, and a linter enforces most rules.',
+                why: 'This is my view on how a company should build its design system: opinionated, but flexible, with the final say for the design system team so the whole app stays consistent. I also wanted to test how that works when the code is mostly written with an AI assistant. An assistant can’t ask a colleague when to use a component, so each one ships a rules page, and a linter enforces most rules.',
                 how: [
                     {
                         title: 'One rules page per component',
@@ -383,7 +383,7 @@ export const en: Cv = {
                         body: 'Each docs page lists the contrast of the component’s text on its fill in every theme, computed from the theme tokens.',
                     },
                 ],
-                fact: { value: '19', label: 'components, each with stories, tests and a rules page' },
+                fact: { value: '22', label: 'components, each with stories, tests and a rules page' },
                 tags: [
                     'React',
                     'TypeScript',
@@ -423,7 +423,7 @@ export const en: Cv = {
                 period: '2026',
                 line: 'How does a design system team know it is on the right track? ds-pulse reads the git history and counts where each component is used, and where people work around it.',
                 what: 'Measures how a design system is adopted across a company’s git history, commit by commit, so you can see where adoption grows, stalls or gets worked around.',
-                why: 'Domain teams have dashboards and a data warehouse; the platform team had nothing for its design system. ds-pulse gives every role a quick overview, and through its MCP server anyone can ask an AI assistant for their own dashboard, without learning a query language. Because it reads the whole git history, it shows whether a component was used and then dropped, or never used at all.',
+                why: 'How does a design system team know it is on the right track? ds-pulse gives every role a quick overview, and through its MCP server anyone can ask an AI assistant for their own dashboard, without learning a query language. Because it reads the whole git history, it shows whether a component was used and then dropped, or never used at all.',
                 how: [
                     {
                         title: 'Built from git history',
@@ -474,7 +474,7 @@ export const en: Cv = {
                 period: '2026',
                 line: 'Finds UI text keys that nothing uses any more, and says which are safe to delete.',
                 what: 'The sibling of ds-pulse for UI text: shows where each text key is used, imported or built, and which keys nothing uses any more.',
-                why: 'In a codebase with almost 25 years of history, nobody dares to delete a text key: it might be built from parts at runtime, so unused text piles up and still gets translated. Two earlier attempts by backend developers stalled. text-pulse shows where each key is used, imported or built, and grades every unused key as safe to delete or one to check first, so the cleanup succeeds every time. It is a sibling of ds-pulse, with the same quick overview and MCP server, because text keys hide in code differently from components.',
+                why: 'Nobody dares to delete a text key: it might be built from parts at runtime, so unused text piles up and still gets translated. text-pulse shows where each key is used, imported or built, and grades every unused key as safe to delete or one to check first, so the cleanup succeeds every time. It is a sibling of ds-pulse, with the same quick overview and MCP server, because text keys hide in code differently from components.',
                 how: [
                     {
                         title: 'Reads code like a compiler',
@@ -511,10 +511,6 @@ export const en: Cv = {
                 line: 'How I work with AI coding agents. I write the brief, and I read the diff before anything merges.',
                 what: 'My own setup for building software with AI coding agents. I write the brief; agents plan, build and try to break the change; nothing merges until the checks pass and I have reviewed it.',
                 why: 'AI agents write code fast, but code nobody checked is a risk, not a saving. I wanted the speed and to stay in control of my work. So work starts from a brief I write, a second agent’s only job is to find what is wrong, the same lint, type and test checks run as on code I write by hand, and I read the diff before anything merges. When the setup gets something wrong, I fix the setup, so the same mistake does not come back.',
-                fact: {
-                    value: '60',
-                    label: 'end-to-end PRs merged in the first three weeks of October 2026, against 19 in all of August',
-                },
                 how: [
                     {
                         title: 'A brief, then a plan',
@@ -530,7 +526,7 @@ export const en: Cv = {
                     },
                     {
                         title: 'No guessing',
-                        body: 'A check built into the agent tool stops any agent, and my own assistant, from handing back work that says “should work” or “probably”. It must run the check, or name what cannot be checked and what would settle it. I adapted it from a colleague’s version.',
+                        body: 'A check built into the agent tool stops any agent, and my own assistant, from handing back work that says “should work” or “probably”. It must run the check, or name what cannot be checked and what would settle it.',
                     },
                     {
                         title: 'It learns from its mistakes',
