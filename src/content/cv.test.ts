@@ -14,7 +14,7 @@ const richTexts = ({ home, about }: Cv): RichText[] => [
     home.doDont.lead,
     ...home.doDont.dos,
     ...home.doDont.donts,
-    ...Object.values(about.rows).map((row) => row.body),
+    ...Object.values(about).map((row) => row.body),
 ];
 
 const isSitePage = (href: string): boolean => href.startsWith('/') && pageFromPath(href) !== null;
@@ -104,7 +104,7 @@ const sameYears = (value: string): string => value.replace('nu', 'now');
 const shape = (cv: Cv): unknown => ({
     copyLinks: richTexts(cv).map(hrefsIn),
     home: [Object.keys(cv.home.eras), cv.home.reviewers.author.href, cv.home.checks.href],
-    about: Object.keys(cv.about.rows),
+    about: Object.keys(cv.about),
     work: cv.work.map((w) => [sameYears(w.period), w.details.length, w.tags.length, w.pdf?.bullets.length]),
     roles: cv.roles.map((r) => [r.company, sameYears(r.period), r.details.length]),
     company: [

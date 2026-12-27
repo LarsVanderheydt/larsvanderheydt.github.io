@@ -135,39 +135,45 @@ export const nl: Cv = {
         },
     },
     about: {
-        meta: {
-            title: 'Over mij · Lars Vanderheydt',
-            description:
-                'Waar Lars Vanderheydt vandaan komt en wat hij naast het werk doet: sport en bordspellen, plus zijn talen en wat er vóór de software kwam.',
+        from: {
+            title: 'Thuis',
+            body: [
+                'Opgegroeid in Oostende, aan zee. Ik woon sinds 2022 in Oslo en verhuis in 2027 terug naar Vlaanderen.',
+            ],
         },
-        title: 'Als ik niet achter mijn toetsenbord zit',
-        rows: {
-            from: {
-                title: 'Thuis',
-                body: ['Opgegroeid in Oostende, aan zee. Ik woon sinds 2022 in Oslo en verhuis terug naar Vlaanderen.'],
-            },
-            sport: { title: 'Sport', body: ['CrossFit sinds 2024.'] },
-            boardGames: {
-                title: 'Bordspellen',
-                body: [
-                    'Een hele plank vol. ',
-                    {
-                        text: 'Kijk welke ik heb',
-                        href: 'https://boardgamegeek.com/collection/user/Lsvt?subtype=boardgame&own=1&ff=1',
-                    },
-                    ' op BoardGameGeek.',
-                ],
-            },
-            beforeSoftware: {
-                title: 'Vóór de software',
-                body: [
-                    'In het middelbaar volgde ik elektriciteit, met een extra jaar groene energie. Dat jaar ging vooral over windturbines.',
-                ],
-            },
-            languages: {
-                title: 'Talen',
-                body: ['Nederlands van thuis uit, Engels op het werk, en genoeg Noors om ermee te werken.'],
-            },
+        beforeSoftware: {
+            title: 'Vóór de software',
+            body: [
+                'In het middelbaar volgde ik elektriciteit, met een extra jaar groene energie. Dat jaar ging vooral over windturbines. Daarna ben ik overgestapt naar digital design en development, aan Howest.',
+            ],
+        },
+        sinceThen: {
+            title: 'Sindsdien',
+            body: [
+                'Mijn eerste job was thema’s bouwen voor websites van klanten. Dan kwam er boekhoudsoftware, en daarna bankintegraties. Nu zorg ik voor de pipelines en de tooling waarop andere developers bouwen.',
+            ],
+        },
+        teaching: {
+            title: 'Lesgeven',
+            body: [
+                'Op het werk heb ik een tweedaagse frontendcursus voor developers mee opgezet en gegeven. Toegankelijkheid hoorde daarbij.',
+            ],
+        },
+        sport: { title: 'Sport', body: ['CrossFit sinds 2024, om actief te blijven.'] },
+        boardGames: {
+            title: 'Bordspellen',
+            body: [
+                'Een hele plank vol. ',
+                {
+                    text: 'Kijk welke ik heb',
+                    href: 'https://boardgamegeek.com/collection/user/Lsvt?subtype=boardgame&own=1&ff=1',
+                },
+                ' op BoardGameGeek.',
+            ],
+        },
+        languages: {
+            title: 'Talen',
+            body: ['Nederlands van thuis uit, Engels op het werk, en genoeg Noors om ermee te werken.'],
         },
     },
     company: {

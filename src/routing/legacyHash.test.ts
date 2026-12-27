@@ -14,7 +14,7 @@ describe('legacyHashTarget', () => {
         expect(at('/index.html#work')).toBe('/cv/#work');
     });
 
-    it.each(['/', '/?lang=nl', '/#projects', '/#contact', '/#main', '/#other', '/cv/#skills', '/about/#work'])(
+    it.each(['/', '/?lang=nl', '/#projects', '/#about', '/#contact', '/#main', '/#other', '/cv/#skills'])(
         'leaves %s alone',
         (url) => {
             expect(at(url)).toBeNull();

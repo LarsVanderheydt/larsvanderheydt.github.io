@@ -61,11 +61,23 @@ export const Home: Story = {
     },
 };
 
-export const About: Story = {
-    beforeEach: at('/about/?lang=en'),
+export const OpensAboutFromAnAddress: Story = {
+    beforeEach: at('/?lang=en#about'),
     play: async ({ canvas }) => {
-        await expect(canvas.getByRole('heading', { level: 1, name: cvs.en.about.title })).toBeVisible();
-        await expect(document.title).toBe(cvs.en.about.meta.title);
+        await expect(canvas.getByRole('heading', { level: 1, name: cvs.en.home.headline })).toBeInTheDocument();
+        const about = canvas.getByRole('region', { name: cvs.en.labels.about });
+        await waitFor(() => expect(Math.abs(about.getBoundingClientRect().top)).toBeLessThan(50));
+        await expect(address()).toBe('/?lang=en#about');
+    },
+};
+
+export const OpensAboutFromAnotherPage: Story = {
+    beforeEach: at('/cv/?lang=nl'),
+    play: async ({ canvas, userEvent }) => {
+        await userEvent.click(canvas.getByRole('link', { name: cvs.nl.labels.about }));
+        const about = await canvas.findByRole('region', { name: cvs.nl.labels.about });
+        await waitFor(() => expect(Math.abs(about.getBoundingClientRect().top)).toBeLessThan(50));
+        await expect(address()).toBe('/?lang=nl#about');
     },
 };
 
@@ -108,11 +120,11 @@ export const ReturnsToTheLastPosition: Story = {
     beforeEach: at('/?lang=en'),
     play: async ({ canvas, userEvent }) => {
         const home = { level: 1, name: cvs.en.home.headline } as const;
-        const about = { level: 1, name: cvs.en.about.title } as const;
+        const cv = { level: 2, name: cvs.en.sections.work.title } as const;
         await canvas.findByRole('heading', home);
         scrollTo({ top: 400, behavior: 'instant' });
-        await userEvent.click(within(canvas.getByRole('banner')).getByRole('link', { name: cvs.en.labels.about }));
-        await canvas.findByRole('heading', about);
+        await userEvent.click(within(canvas.getByRole('banner')).getByRole('link', { name: cvs.en.labels.cv }));
+        await canvas.findByRole('heading', cv);
 
         history.back();
         await canvas.findByRole('heading', home);
@@ -120,7 +132,7 @@ export const ReturnsToTheLastPosition: Story = {
 
         scrollTo({ top: 100, behavior: 'instant' });
         history.forward();
-        await canvas.findByRole('heading', about);
+        await canvas.findByRole('heading', cv);
         history.back();
         await canvas.findByRole('heading', home);
         await waitFor(() => expect(Math.abs(scrollY - 100)).toBeLessThan(10));
@@ -130,10 +142,10 @@ export const ReturnsToTheLastPosition: Story = {
 export const KeepsTheChosenLanguage: Story = {
     beforeEach: at('/?lang=nl'),
     play: async ({ canvas, userEvent }) => {
-        await userEvent.click(within(canvas.getByRole('banner')).getByRole('link', { name: cvs.nl.labels.about }));
-        await canvas.findByRole('heading', { level: 1, name: cvs.nl.about.title });
+        await userEvent.click(within(canvas.getByRole('banner')).getByRole('link', { name: cvs.nl.labels.cv }));
+        await canvas.findByRole('heading', { level: 2, name: cvs.nl.sections.work.title });
         await userEvent.click(canvas.getByRole('button', { name: 'English' }));
-        await expect(address()).toBe('/about/?lang=en');
+        await expect(address()).toBe('/cv/?lang=en');
 
         history.back();
         await expect(await canvas.findByRole('heading', { level: 1, name: cvs.en.home.headline })).toBeInTheDocument();
@@ -141,8 +153,10 @@ export const KeepsTheChosenLanguage: Story = {
 
         await userEvent.click(canvas.getByRole('button', { name: 'Nederlands' }));
         history.forward();
-        await expect(await canvas.findByRole('heading', { level: 1, name: cvs.nl.about.title })).toBeInTheDocument();
-        await expect(address()).toBe('/about/?lang=nl');
+        await expect(
+            await canvas.findByRole('heading', { level: 2, name: cvs.nl.sections.work.title }),
+        ).toBeInTheDocument();
+        await expect(address()).toBe('/cv/?lang=nl');
     },
 };
 

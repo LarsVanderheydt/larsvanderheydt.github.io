@@ -129,39 +129,45 @@ export const en: Cv = {
         },
     },
     about: {
-        meta: {
-            title: 'About · Lars Vanderheydt',
-            description:
-                'Where Lars Vanderheydt comes from and what he does away from the keyboard: sport, board games, languages, and what came before software.',
+        from: {
+            title: 'From',
+            body: [
+                'Grew up in Ostend, on the Belgian coast. Living in Oslo since 2022, moving back to Flanders in 2027.',
+            ],
         },
-        title: 'Away from the keyboard',
-        rows: {
-            from: {
-                title: 'From',
-                body: ['Grew up in Ostend, on the Belgian coast. Living in Oslo since 2022, moving back to Flanders.'],
-            },
-            sport: { title: 'Sport', body: ['CrossFit since 2024.'] },
-            boardGames: {
-                title: 'Board games',
-                body: [
-                    'There is a shelf of them. ',
-                    {
-                        text: 'See which ones I own',
-                        href: 'https://boardgamegeek.com/collection/user/Lsvt?subtype=boardgame&own=1&ff=1',
-                    },
-                    ' on BoardGameGeek.',
-                ],
-            },
-            beforeSoftware: {
-                title: 'Before software',
-                body: [
-                    'I studied electricity in secondary school, with an extra year on green energy. That year was mostly wind turbines.',
-                ],
-            },
-            languages: {
-                title: 'Languages',
-                body: ['Dutch from home, English at work, and enough Norwegian to work in it.'],
-            },
+        beforeSoftware: {
+            title: 'Before software',
+            body: [
+                'I studied electricity in secondary school, with an extra year on green energy. That year was mostly wind turbines. After that I switched to digital design and development at Howest.',
+            ],
+        },
+        sinceThen: {
+            title: 'Since then',
+            body: [
+                'My first job was building themes for client websites. Then came accounting software, then bank integrations. These days I look after the pipelines and tooling other developers build on.',
+            ],
+        },
+        teaching: {
+            title: 'Teaching',
+            body: [
+                'I helped create and run a two-day frontend course for developers at work. Accessibility was part of it.',
+            ],
+        },
+        sport: { title: 'Sport', body: ['CrossFit since 2024, to stay active.'] },
+        boardGames: {
+            title: 'Board games',
+            body: [
+                'There is a shelf of them. ',
+                {
+                    text: 'See which ones I own',
+                    href: 'https://boardgamegeek.com/collection/user/Lsvt?subtype=boardgame&own=1&ff=1',
+                },
+                ' on BoardGameGeek.',
+            ],
+        },
+        languages: {
+            title: 'Languages',
+            body: ['Dutch from home, English at work, and enough Norwegian to work in it.'],
         },
     },
     company: {

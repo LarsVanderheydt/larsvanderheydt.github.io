@@ -20,11 +20,10 @@ export const OnHome: StoryObj<typeof SiteHeader> = {
         await expect(linksIn(canvasElement)).toEqual([
             ['Lars Vanderheydt', '/'],
             ['Projects', '#projects'],
-            ['About', '/about/'],
+            ['About', '#about'],
             ['Contact', '#contact'],
             ['CV', '/cv/'],
         ]);
-        await expect(canvas.getByRole('link', { name: 'About' })).not.toHaveAttribute('aria-current');
         await userEvent.click(canvas.getByRole('button', { name: 'Nederlands' }));
         await expect(args.onToggleLang).toHaveBeenCalledOnce();
         await userEvent.click(canvas.getByRole('button', { name: 'Light mode' }));
@@ -32,18 +31,14 @@ export const OnHome: StoryObj<typeof SiteHeader> = {
     },
 };
 
-export const OnAbout: StoryObj<typeof SiteHeader> = {
-    args: { page: 'about' },
-    play: async ({ canvas, canvasElement }) => {
-        await expect(linksIn(canvasElement)[1]).toEqual(['Projects', '/#projects']);
-        await expect(linksIn(canvasElement)[3]).toEqual(['Contact', '/#contact']);
-        await expect(canvas.getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page');
-    },
-};
-
 export const OnCv: StoryObj<typeof SiteHeader> = {
     args: { page: 'cv' },
-    play: async ({ canvas }) => {
+    play: async ({ canvas, canvasElement }) => {
+        await expect(linksIn(canvasElement).slice(1, 4)).toEqual([
+            ['Projects', '/#projects'],
+            ['About', '/#about'],
+            ['Contact', '/#contact'],
+        ]);
         await expect(canvas.getByRole('link', { name: 'CV' })).toHaveAttribute('aria-current', 'page');
     },
 };

@@ -17,8 +17,7 @@ pnpm pdf              # render pdf/template.ts from src/content to the EN and NL
 
 | Path                     | Shows                                                      |
 | ------------------------ | ---------------------------------------------------------- |
-| `/`                      | Home: the dialog, projects, do and don’t, contact          |
-| `/about/`                | About                                                      |
+| `/`                      | Home: the dialog, projects, do and don’t, about, contact   |
 | `/cv/`                   | The CV; old links such as `/#skills` forward to it         |
 | `/tripletex/`            | The company page                                           |
 | `/projects/<id>/`        | One page per project                                       |

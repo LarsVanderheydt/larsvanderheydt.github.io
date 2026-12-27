@@ -8,8 +8,8 @@ describe('scrollAfter a link', () => {
         expect(scrollAfter({ from, to: 'cv', hash: '', via: 'link', saved: undefined })).toEqual({ top: 0 });
     });
 
-    it.each(['home', 'about'] as const)('opens the CV at the top when coming from %s', (from) => {
-        expect(scrollAfter({ from, to: 'cv', hash: '', via: 'link', saved: 800 })).toEqual({ top: 0 });
+    it('opens the CV at the top when coming from home', () => {
+        expect(scrollAfter({ from: 'home', to: 'cv', hash: '', via: 'link', saved: 800 })).toEqual({ top: 0 });
     });
 
     it('opens every other page at the top', () => {

@@ -9,7 +9,6 @@ import { useLang } from './i18n/useLang';
 import { projectOf } from './routing/page';
 import { usePage } from './routing/usePage';
 import { useTheme } from './theme/useTheme';
-import { AboutPage } from './ui/AboutPage/AboutPage';
 import { AiSection } from './ui/AiSection/AiSection';
 import { CompanyPage } from './ui/CompanyPage/CompanyPage';
 import { ExperienceSection } from './ui/ExperienceSection/ExperienceSection';
@@ -32,7 +31,6 @@ export function App() {
     const page = usePage();
     const cv = cvs[lang];
     const projectId = projectOf(page);
-    const isWebsitePage = page === 'home' || page === 'about';
 
     useEffect(() => {
         const { title, description } = pageMeta(cv, page);
@@ -51,12 +49,8 @@ export function App() {
                 {cv.labels.skipLink}
             </a>
             <SiteHeader page={page} theme={theme} lang={lang} onToggleTheme={toggleTheme} onToggleLang={toggleLang} />
-            {isWebsitePage ? (
-                page === 'home' ? (
-                    <HomePage />
-                ) : (
-                    <AboutPage />
-                )
+            {page === 'home' ? (
+                <HomePage />
             ) : (
                 <>
                     <Hero
@@ -84,7 +78,7 @@ export function App() {
                     </div>
                 </>
             )}
-            <Footer hasLinks={!isWebsitePage} />
+            <Footer hasLinks={page !== 'home'} />
         </CvContext>
     );
 }

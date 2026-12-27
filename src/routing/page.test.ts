@@ -6,7 +6,6 @@ describe('pageFromPath', () => {
     it.each([
         ['/', 'home'],
         ['/index.html', 'home'],
-        ['/about/', 'about'],
         ['/cv/', 'cv'],
         ['/cv', 'cv'],
         ['/cv/index.html', 'cv'],
@@ -29,7 +28,6 @@ describe('pageFromPath', () => {
     it('round-trips every page path', () => {
         expect(Object.entries(pagePaths).map(([page, path]) => [page, pageFromPath(path)])).toEqual([
             ['home', 'home'],
-            ['about', 'about'],
             ['cv', 'cv'],
             ['company', 'company'],
             ['project:lsvt-ui', 'project:lsvt-ui'],

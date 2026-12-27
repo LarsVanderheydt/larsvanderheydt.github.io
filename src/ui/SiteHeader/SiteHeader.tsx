@@ -24,9 +24,7 @@ export function SiteHeader({ page, theme, lang, onToggleTheme, onToggleLang }: P
                     <a className="site-header__section" href={`${home}#projects`}>
                         {sections.projects.nav}
                     </a>
-                    <a href={pagePaths.about} aria-current={currentOn('about')}>
-                        {labels.about}
-                    </a>
+                    <a href={`${home}#about`}>{labels.about}</a>
                     <a className="site-header__section" href={`${home}#contact`}>
                         {labels.contact}
                     </a>

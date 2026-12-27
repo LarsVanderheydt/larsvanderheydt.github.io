@@ -144,13 +144,10 @@ export type Home = {
     checks: { title: string; passed: string; href: string; reasons: Record<CheckName, string> };
 };
 
-export type AboutRowId = 'from' | 'sport' | 'boardGames' | 'beforeSoftware' | 'languages';
+export type AboutRowId = 'from' | 'beforeSoftware' | 'sinceThen' | 'teaching' | 'sport' | 'boardGames' | 'languages';
 
-export type About = {
-    meta: PageMeta;
-    title: string;
-    rows: Record<AboutRowId, { title: string; body: RichText }>;
-};
+// The home page lists the rows in key order.
+export type About = Record<AboutRowId, { title: string; body: RichText }>;
 
 export type SectionId = 'experience' | 'work' | 'projects' | 'strengths' | 'skills' | 'ai' | 'personal';
 
