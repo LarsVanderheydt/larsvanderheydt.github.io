@@ -9,6 +9,7 @@ import { useLang } from './i18n/useLang';
 import { projectOf } from './routing/page';
 import { usePage } from './routing/usePage';
 import { useTheme } from './theme/useTheme';
+import { AboutPage } from './ui/AboutPage/AboutPage';
 import { AiSection } from './ui/AiSection/AiSection';
 import { CompanyPage } from './ui/CompanyPage/CompanyPage';
 import { ExperienceSection } from './ui/ExperienceSection/ExperienceSection';
@@ -51,6 +52,8 @@ export function App() {
             <SiteHeader page={page} theme={theme} lang={lang} onToggleTheme={toggleTheme} onToggleLang={toggleLang} />
             {page === 'home' ? (
                 <HomePage />
+            ) : page === 'about' ? (
+                <AboutPage />
             ) : (
                 <>
                     <Hero

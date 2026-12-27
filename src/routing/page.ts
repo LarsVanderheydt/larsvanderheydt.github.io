@@ -3,10 +3,11 @@ export const projectIds = ['lsvt-ui', 'ds-pulse', 'text-pulse', 'agent-review-pi
 
 export type ProjectId = (typeof projectIds)[number];
 
-export type Page = 'home' | 'cv' | 'company' | `project:${ProjectId}`;
+export type Page = 'home' | 'about' | 'cv' | 'company' | `project:${ProjectId}`;
 
 export const pagePaths: Record<Page, string> = {
     home: '/',
+    about: '/about/',
     cv: '/cv/',
     company: '/tripletex/',
     ...(Object.fromEntries(projectIds.map((id) => [`project:${id}`, `/projects/${id}/`])) as Record<

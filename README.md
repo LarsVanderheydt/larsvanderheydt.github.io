@@ -17,7 +17,8 @@ pnpm pdf              # render pdf/template.ts from src/content to the EN and NL
 
 | Path                     | Shows                                                      |
 | ------------------------ | ---------------------------------------------------------- |
-| `/`                      | Home: the dialog, projects, do and don’t, about, contact   |
+| `/`                      | Home: the dialog, projects, do and don’t, contact          |
+| `/about/`                | Where I have lived and been, and board games               |
 | `/cv/`                   | The CV; old links such as `/#skills` forward to it         |
 | `/tripletex/`            | The company page                                           |
 | `/projects/<id>/`        | One page per project                                       |
@@ -31,6 +32,7 @@ All copy lives in one file per language, [`src/content/en.ts`](src/content/en.ts
 
 - New piece of work: add an object to `work` (`title`, `period`, `summary`, `details`, `tags`). Order is display order.
 - The PDF prints a work entry only when it has `pdf: { title, bullets }`. Copy only the PDF uses (profile, core skills, headings) lives under `pdf`. Run `pnpm pdf` after a content change and commit both PDFs.
+- Coordinates, trips and the values still to fill in (a trip’s `year` and `mountain`, a place’s `photo`) live once, in [`src/content/places.ts`](src/content/places.ts), and the board games in [`src/content/games.ts`](src/content/games.ts); their names and texts are under `about`.
 - The home and About copy lives under `home` and `about`; a project's text on the home page is its `line`. Copy with links in it is a list of strings and `{ text, href }`.
 - The Checks list on the home page names the steps of the `ci` job in `.github/workflows/deploy.yml`. After adding or renaming a step, update `src/content/checks.ts` and the reasons under `home.checks`; `checks.test.ts` fails until they match.
 - New role: add to the top of `roles`. Leave `details` empty for a role that should not expand.
@@ -42,7 +44,7 @@ The site is public: no colleague names, internal links or customer data.
 
 ```
 src/
-  content/   cv.ts (types), en.ts and nl.ts: every word on the page; plainText.ts for the two text files
+  content/   cv.ts (types), en.ts and nl.ts: every word on the page; places.ts and games.ts; plainText.ts for the two text files
   routing/   which page an address shows, old links, where a page opens, and which links open a new tab (SiteLink)
   i18n/      language resolution (pure, tested), the useLang hook and the CvContext the sections read
   theme/     light/dark resolution (pure, tested) and the useTheme hook

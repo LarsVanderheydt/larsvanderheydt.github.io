@@ -2,7 +2,9 @@ import type { Lang } from '../i18n/lang';
 import type { ProjectId } from '../routing/page';
 import type { CheckName } from './checks';
 import { en } from './en';
+import type { FavouriteGameId } from './games';
 import { nl } from './nl';
+import type { GlobeView, PlaceId, Region, StopId, TripId } from './places';
 
 // Bracketed writing prompts (`[Why: …`, `[Waarom: …`) and bare `[n]` number placeholders still wait for Lars's own words.
 const promptPattern = /\[\p{L}+:|^\s*\[n\]\s*$/iu;
@@ -144,10 +146,60 @@ export type Home = {
     checks: { title: string; passed: string; href: string; reasons: Record<CheckName, string> };
 };
 
-export type AboutRowId = 'from' | 'beforeSoftware' | 'sinceThen' | 'teaching' | 'sport' | 'boardGames' | 'languages';
+// Sentences with a name or number in them are split around it, since {@link unfilledPrompts} cannot look inside a function.
+export type GlobeLabels = {
+    canvas: string;
+    viewsLabel: string;
+    views: Record<GlobeView, string>;
+    // Stop and start the slow turn of the whole globe.
+    pause: string;
+    turn: string;
+    tripsLabel: string;
+    // The button that opens the trip, and the short name beside its line on the map.
+    openTrip: Record<TripId, string>;
+    tripNames: Record<TripId, string>;
+    // "stop 2 of 6".
+    stop: string;
+    of: string;
+    // Followed by the first stop's name, on the last step of a loop.
+    backIn: string;
+    endOfTrip: string;
+    previous: string;
+    next: string;
+    notExact: string;
+    dragHint: string;
+    // Follows the number of places.
+    outsideEurope: string;
+};
 
-// The home page lists the rows in key order.
-export type About = Record<AboutRowId, { title: string; body: RichText }>;
+type TripCopy = { name: string };
+
+export type About = {
+    meta: PageMeta;
+    lead: string;
+    placesTitle: string;
+    placesIntro: string;
+    regions: Record<Region, string>;
+    names: Record<StopId, string>;
+    countries: Record<PlaceId, string>;
+    // Beside the name in the list, for the places Lars has lived.
+    livedNotes: { ostend: string; oslo: string };
+    favouriteSpot: { place: PlaceId; name: string; note: string; text: string };
+    trips: {
+        // `and` leads up to `back`, the button for the last step of the loop.
+        west: TripCopy & { how: string; and: string; back: string };
+        // Followed by the mountain, once content/places.ts has one.
+        senja: TripCopy & { hiked: string };
+    };
+    globe: GlobeLabels;
+    games: {
+        title: string;
+        intro: string;
+        why: Record<FavouriteGameId, string>;
+        collection: RichText;
+        otherTitle: string;
+    };
+};
 
 export type SectionId = 'experience' | 'work' | 'projects' | 'strengths' | 'skills' | 'ai' | 'personal';
 
@@ -169,6 +221,7 @@ export type Cv = {
         // Read out after the name of a link to another site.
         newTab: string;
         mainNav: string;
+        home: string;
         about: string;
         cv: string;
         backToProjects: string;

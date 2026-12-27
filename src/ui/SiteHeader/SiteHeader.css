@@ -29,12 +29,11 @@
     text-decoration: none;
 }
 
-.site-header__nav a:hover,
-.site-header__nav a[aria-current] {
+.site-header__nav a:hover {
     color: var(--text);
 }
 
-.site-header__nav .site-header__cv {
+.site-header__nav a[aria-current] {
     color: var(--text);
     font-weight: 600;
     text-decoration: underline;
@@ -51,8 +50,8 @@
         gap: 0.75rem 1rem;
     }
 
-    .site-header__section {
-        display: none;
+    .site-header__nav {
+        gap: 1.1rem;
     }
 
     .site-header__toggles {

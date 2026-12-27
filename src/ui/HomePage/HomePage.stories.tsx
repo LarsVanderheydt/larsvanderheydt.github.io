@@ -20,14 +20,12 @@ export const Default: StoryObj<typeof HomePage> = {
         await expect(headings(canvasElement)).toEqual([
             'Projects',
             'Do and don’t',
-            'About',
             'Contact',
             'For agents',
             'Reviewers',
             'Checks',
         ]);
         await expect(canvas.getByRole('region', { name: 'Projects' })).toHaveAttribute('id', 'projects');
-        await expect(canvas.getByRole('region', { name: 'About' })).toHaveAttribute('id', 'about');
         await expect(canvas.getByRole('region', { name: 'Contact' })).toHaveAttribute('id', 'contact');
         await expect(canvas.getByRole('link', { name: 'Read my CV' })).toHaveAttribute('href', '/cv/');
         await expect(canvas.getByRole('link', { name: '/llms.txt' })).toHaveAttribute('href', '/llms.txt');
@@ -42,7 +40,6 @@ export const Dutch: StoryObj<typeof HomePage> = {
         await expect(headings(canvasElement)).toEqual([
             'Projecten',
             'Wel en niet',
-            'Over mij',
             'Contact',
             'Voor agents',
             'Reviewers',

@@ -11,7 +11,7 @@ export type Navigation = {
 
 export type ScrollTo = { hash: string } | { top: number } | 'browser';
 
-const keepsScroll = (page: Page): boolean => page === 'home' || page === 'cv';
+const keepsScroll = (page: Page): boolean => page === 'home' || page === 'about' || page === 'cv';
 
 const isSubPageOfCv = (page: Page): boolean => page === 'company' || page.startsWith('project:');
 

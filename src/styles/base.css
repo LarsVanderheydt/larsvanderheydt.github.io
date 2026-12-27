@@ -142,7 +142,7 @@ a {
     font-size: 0.9375rem;
 }
 
-/* Shared by ProjectList and AboutSection: title left, text right. */
+/* Used by ProjectList: title left, text right. */
 .row-list li {
     display: grid;
     grid-template-columns: 12rem minmax(0, 1fr);

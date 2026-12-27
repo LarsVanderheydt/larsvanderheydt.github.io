@@ -24,7 +24,7 @@ describe('scrollAfter a link', () => {
 });
 
 describe('scrollAfter Back or Forward', () => {
-    it.each(['home', 'cv'] as const)('restores %s, over a section in its address', (to) => {
+    it.each(['home', 'about', 'cv'] as const)('restores %s, over a section in its address', (to) => {
         const back = { from: 'project:ds-pulse', to, hash: '#projects', via: 'history' } as const;
         expect(scrollAfter({ ...back, saved: 800 })).toEqual({ top: 800 });
         expect(scrollAfter({ ...back, saved: undefined })).toEqual({ hash: '#projects' });

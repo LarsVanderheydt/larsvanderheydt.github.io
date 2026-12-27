@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>About · Lars Vanderheydt</title>
+        <meta
+            name="description"
+            content="Where I’ve lived and where I’ve been so far, on a globe, and my favourite board games."
+        />
+        <link rel="canonical" href="https://larsvanderheydt.github.io/about/" />
+        <link rel="alternate" hreflang="en" href="https://larsvanderheydt.github.io/about/?lang=en" />
+        <link rel="alternate" hreflang="nl" href="https://larsvanderheydt.github.io/about/?lang=nl" />
+        <link rel="alternate" hreflang="x-default" href="https://larsvanderheydt.github.io/about/" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
+        <meta property="og:type" content="profile" />
+        <meta property="og:title" content="About · Lars Vanderheydt" />
+        <meta
+            property="og:description"
+            content="Where I’ve lived and where I’ve been so far, on a globe, and my favourite board games."
+        />
+        <meta property="og:url" content="https://larsvanderheydt.github.io/about/" />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "Person",
+                "name": "Lars Vanderheydt",
+                "jobTitle": "Software Engineer",
+                "address": { "@type": "PostalAddress", "addressLocality": "Oslo", "addressCountry": "NO" },
+                "url": "https://larsvanderheydt.github.io/",
+                "sameAs": ["https://www.linkedin.com/in/lars-vanderheydt/", "https://github.com/LarsVanderheydt"]
+            }
+        </script>
+        <!-- Sets the theme before first paint; keep in sync with resolveTheme in src/theme/theme.ts. -->
+        <script>
+            (() => {
+                let stored = null;
+                try {
+                    stored = localStorage.getItem('theme');
+                } catch {}
+                const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.theme =
+                    stored === 'light' || stored === 'dark' ? stored : dark ? 'dark' : 'light';
+            })();
+        </script>
+    </head>
+    <body>
+        <div id="root"></div>
+        <script type="module" src="/src/main.tsx"></script>
+    </body>
+</html>

@@ -1,0 +1,25 @@
+.about-page {
+    padding-block: 2.5rem 1rem;
+}
+
+.about-page__title {
+    font: 650 3.125rem / 1.08 var(--font-sans);
+    letter-spacing: -0.035em;
+}
+
+.about-page__lead {
+    max-width: 44rem;
+    margin-top: 1.25rem;
+    font-size: 1.25rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 56rem) {
+    .about-page {
+        padding-top: 1rem;
+    }
+
+    .about-page__title {
+        font-size: 2.125rem;
+    }
+}

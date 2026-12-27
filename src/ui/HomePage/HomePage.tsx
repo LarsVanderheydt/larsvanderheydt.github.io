@@ -1,6 +1,5 @@
 import { useCv } from '../../i18n/CvContext';
 import { pagePaths } from '../../routing/page';
-import { AboutSection } from '../AboutSection/AboutSection';
 import { CopyField } from '../CopyField/CopyField';
 import { DocSection } from '../DocSection/DocSection';
 import { DocsLayout } from '../DocsLayout/DocsLayout';
@@ -48,7 +47,6 @@ export function HomePage() {
                         donts={home.doDont.donts}
                     />
                 </DocSection>
-                <AboutSection />
                 <DocSection id="contact" title={cv.labels.contact}>
                     <CopyField value={cv.email} href={`mailto:${cv.email}`} labels={home.contact} />
                     <p className="home-page__links">

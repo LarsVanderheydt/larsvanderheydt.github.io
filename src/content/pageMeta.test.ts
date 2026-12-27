@@ -9,7 +9,7 @@ const site = 'https://larsvanderheydt.github.io';
 
 // Every HTML entry by its path on the site; /projects/crew-ui/ lives in public/ and only redirects.
 const entries: Record<string, string> = import.meta.glob(
-    ['/index.html', '/cv/index.html', '/tripletex/index.html', '/projects/*/index.html'],
+    ['/index.html', '/about/index.html', '/cv/index.html', '/tripletex/index.html', '/projects/*/index.html'],
     { query: '?raw', import: 'default', eager: true },
 );
 
@@ -18,7 +18,7 @@ const pages = Object.entries(entries).map(([file, html]) => ({
     html: html.replaceAll(/\s+/g, ' '),
 }));
 
-const mainPages = pages.filter(({ page }) => ['home', 'cv'].includes(page));
+const mainPages = pages.filter(({ page }) => ['home', 'about', 'cv'].includes(page));
 
 const contentOf = (html: string, name: string): string | undefined =>
     html.match(new RegExp(`<meta (?:name|property)="${name}" content="([^"]*)"`))?.[1];

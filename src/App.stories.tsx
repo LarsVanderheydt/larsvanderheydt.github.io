@@ -77,23 +77,17 @@ export const Home: Story = {
         // A link to the open page keeps the language.
         await userEvent.click(canvas.getByRole('link', { name: cvs.nl.name }));
         await expect(address()).toBe('/?lang=nl');
-        await expect(within(canvas.getByRole('banner')).getByRole('link', { name: 'Projecten' })).toHaveAttribute(
-            'href',
-            '#projects',
-        );
 
         await userEvent.click(canvas.getByRole('button', { name: 'English' }));
         await expect(canvas.getByRole('heading', { level: 1, name: cvs.en.home.headline })).toBeVisible();
     },
 };
 
-export const OpensAboutFromAnAddress: Story = {
-    beforeEach: at('/?lang=en#about'),
+export const About: Story = {
+    beforeEach: at('/about/?lang=en'),
     play: async ({ canvas }) => {
-        await expect(canvas.getByRole('heading', { level: 1, name: cvs.en.home.headline })).toBeInTheDocument();
-        const about = canvas.getByRole('region', { name: cvs.en.labels.about });
-        await waitFor(() => expect(Math.abs(about.getBoundingClientRect().top)).toBeLessThan(50));
-        await expect(address()).toBe('/?lang=en#about');
+        await expect(canvas.getByRole('heading', { level: 1, name: cvs.en.labels.about })).toBeVisible();
+        await expect(document.title).toBe(cvs.en.about.meta.title);
     },
 };
 
@@ -101,9 +95,9 @@ export const OpensAboutFromAnotherPage: Story = {
     beforeEach: at('/cv/?lang=nl'),
     play: async ({ canvas, userEvent }) => {
         await userEvent.click(canvas.getByRole('link', { name: cvs.nl.labels.about }));
-        const about = await canvas.findByRole('region', { name: cvs.nl.labels.about });
-        await waitFor(() => expect(Math.abs(about.getBoundingClientRect().top)).toBeLessThan(50));
-        await expect(address()).toBe('/?lang=nl#about');
+        await expect(await canvas.findByRole('heading', { level: 1, name: cvs.nl.labels.about })).toBeInTheDocument();
+        await expect(address()).toBe('/about/?lang=nl');
+        await waitFor(() => expect(scrollY).toBe(0));
     },
 };
 

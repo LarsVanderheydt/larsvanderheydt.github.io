@@ -58,6 +58,7 @@ export default defineConfig({
         rollupOptions: {
             input: {
                 main: 'index.html',
+                about: 'about/index.html',
                 cv: 'cv/index.html',
                 tripletex: 'tripletex/index.html',
                 ...Object.fromEntries(projectIds.map((id) => [`project-${id}`, `projects/${id}/index.html`])),
