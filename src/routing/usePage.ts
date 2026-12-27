@@ -63,9 +63,11 @@ export const usePage = (): Page => {
 
         // Also runs when the hash of the open page changes, which the browser scrolls to by itself.
         const onPop = (): void => {
-            const via = forwardLegacyHash() ? 'link' : 'history';
+            const isForwarded = forwardLegacyHash();
             const next = currentPage();
-            if (next !== shown.current) show(next, location.hash, via);
+            if (next !== shown.current) show(next, location.hash, isForwarded ? 'link' : 'history');
+            // The browser looked for the old id, which is gone.
+            else if (isForwarded) document.getElementById(location.hash.slice(1))?.scrollIntoView();
         };
 
         document.addEventListener('click', onClick);

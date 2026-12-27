@@ -189,6 +189,27 @@ export const ForwardsAnOldSectionLink: Story = {
     },
 };
 
+export const ForwardsASectionThatMovedWithinTheCv: Story = {
+    beforeEach: at('/cv/?lang=en'),
+    play: async ({ canvas }) => {
+        await canvas.findByRole('region', { name: cvs.en.sections.skills.title });
+        location.hash = '#ai';
+        const skills = canvas.getByRole('region', { name: cvs.en.sections.skills.title });
+        await waitFor(() => expect(address()).toBe('/cv/?lang=en#skills'));
+        await waitFor(() => expect(skills.getBoundingClientRect().top).toBeLessThan(innerHeight));
+        await expect(scrollY).toBeGreaterThan(0);
+    },
+};
+
+export const ForwardsAnOldPersonalLinkToAbout: Story = {
+    beforeEach: at('/?lang=nl'),
+    play: async ({ canvas }) => {
+        location.hash = '#personal';
+        await expect(await canvas.findByRole('heading', { level: 1, name: cvs.nl.labels.about })).toBeInTheDocument();
+        await expect(address()).toBe('/about/?lang=nl');
+    },
+};
+
 export const OpensOnlyOtherSitesInANewTab: Story = {
     beforeEach: at('/?lang=en'),
     play: async ({ canvasElement }) => {
