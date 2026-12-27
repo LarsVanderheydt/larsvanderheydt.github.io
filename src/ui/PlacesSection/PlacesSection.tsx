@@ -5,8 +5,8 @@ import type { Place, PlaceId, Trip } from '../../content/places';
 import { useCv } from '../../i18n/CvContext';
 import type { Lang } from '../../i18n/lang';
 import type { Theme } from '../../theme/theme';
-import { GlobeSlot } from '../AboutPage/GlobeSlot';
 import { DocSection } from '../DocSection/DocSection';
+import { Globe } from '../Globe/Globe';
 import type { GlobeState } from '../Globe/GlobeProps';
 import { PlaceList } from '../PlaceList/PlaceList';
 import { ScreenshotDialog } from '../ScreenshotDialog/ScreenshotDialog';
@@ -47,7 +47,7 @@ export function PlacesSection({ theme, lang, places = allPlaces, trips = allTrip
         <DocSection id="places" title={about.placesTitle}>
             <p className="section-intro">{about.placesIntro}</p>
             <div className="places">
-                <GlobeSlot
+                <Globe
                     places={places}
                     trips={trips}
                     names={names}
@@ -69,7 +69,7 @@ export function PlacesSection({ theme, lang, places = allPlaces, trips = allTrip
                             </div>
                         )}
                     </div>
-                </GlobeSlot>
+                </Globe>
                 <PlaceList
                     places={places}
                     trips={trips}

@@ -21,7 +21,9 @@ export const Default: Story = {
         await expect(canvas.getByRole('region', { name: 'Places' })).toBeVisible();
         // Oslo is marked until another choice is made, and its favourite place with it.
         await expect(canvas.getByText(favouriteSpot.text)).toBeVisible();
-        await expect(canvas.queryByRole('button', { pressed: true })).toBeNull();
+        await expect(canvas.getAllByRole('button', { pressed: true })).toEqual([
+            canvas.getByRole('button', { name: 'Europe' }),
+        ]);
     },
 };
 
