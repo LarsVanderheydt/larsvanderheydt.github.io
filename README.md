@@ -1,6 +1,6 @@
 # larsvanderheydt.github.io
 
-Personal CV site. React + TypeScript + Vite, deployed to GitHub Pages from `main`.
+Personal website and CV. React + TypeScript + Vite, deployed to GitHub Pages from `main`.
 
 ## Commands
 
@@ -13,12 +13,27 @@ pnpm storybook        # component workbench on :6006
 pnpm pdf              # render pdf/template.ts from src/content to the EN and NL PDFs in public/ (committed, not built in CI)
 ```
 
+## Pages
+
+| Path                     | Shows                                                      |
+| ------------------------ | ---------------------------------------------------------- |
+| `/`                      | Home: the dialog, projects, do and don’t, contact          |
+| `/about/`                | About                                                      |
+| `/cv/`                   | The CV; old links such as `/#skills` forward to it         |
+| `/tripletex/`            | The company page                                           |
+| `/projects/<id>/`        | One page per project                                       |
+| `/llms.txt` and `/cv.md` | Plain text in English, written from `src/content` at build |
+
+Every page has its own `index.html`, listed in `vite.config.ts`, with a hand-written title, description and address. `src/content/pageMeta.test.ts` compares them with the content. `/storybook/` belongs to another repository; never add a page there. The PDFs link to `/#projects`, so the home page keeps that id.
+
 ## Adding an entry
 
 All copy lives in one file per language, [`src/content/en.ts`](src/content/en.ts) and [`src/content/nl.ts`](src/content/nl.ts), both typed by `Cv` in [`src/content/cv.ts`](src/content/cv.ts). Add every entry to both: `src/content/cv.test.ts` fails when the two drift apart.
 
 - New piece of work: add an object to `work` (`title`, `period`, `summary`, `details`, `tags`). Order is display order.
 - The PDF prints a work entry only when it has `pdf: { title, bullets }`. Copy only the PDF uses (profile, core skills, headings) lives under `pdf`. Run `pnpm pdf` after a content change and commit both PDFs.
+- The home and About copy lives under `home` and `about`; a project's text on the home page is its `line`. Copy with links in it is a list of strings and `{ text, href }`.
+- The Checks list on the home page names the steps of the `ci` job in `.github/workflows/deploy.yml`. After adding or renaming a step, update `src/content/checks.ts` and the reasons under `home.checks`; `checks.test.ts` fails until they match.
 - New role: add to the top of `roles`. Leave `details` empty for a role that should not expand.
 - Periods are `YYYY`, `YYYY–YYYY` or `YYYY–now` (`YYYY–nu` in Dutch); `src/content/cv.test.ts` enforces this and unique titles.
 
@@ -28,7 +43,8 @@ The site is public: no colleague names, internal links or customer data.
 
 ```
 src/
-  content/   cv.ts (types), en.ts and nl.ts: every word on the page
+  content/   cv.ts (types), en.ts and nl.ts: every word on the page; plainText.ts for the two text files
+  routing/   which page an address shows, old links, and where a page opens
   i18n/      language resolution (pure, tested), the useLang hook and the CvContext the sections read
   theme/     light/dark resolution (pure, tested) and the useTheme hook
   shaders/   WebGL/WebGPU effects, lazy-loaded; telemetry off, still under reduced motion
