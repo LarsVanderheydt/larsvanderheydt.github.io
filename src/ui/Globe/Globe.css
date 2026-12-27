@@ -1,8 +1,3 @@
-.globe {
-    position: sticky;
-    top: 1rem;
-}
-
 .globe__stage {
     position: relative;
     overflow: hidden;
@@ -115,16 +110,20 @@
 }
 
 @media (max-width: 56rem) {
-    .globe {
-        position: static;
-        min-width: 0;
-    }
-
     .globe .pill-button {
         padding-block: 0.7rem;
     }
 
     .globe__bar {
         margin-top: 0.5rem;
+    }
+
+    /* The step has its own line and the buttons keep to the top, so that a long name does not move them. */
+    .globe__trip {
+        align-items: start;
+    }
+
+    .globe__step {
+        display: block;
     }
 }

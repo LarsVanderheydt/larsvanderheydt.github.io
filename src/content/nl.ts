@@ -119,8 +119,8 @@ export const nl: Cv = {
         },
         lead: 'Ik ben opgegroeid in Oostende, aan zee. Sinds 2022 woon ik in Oslo, en in 2027 verhuis ik terug naar Vlaanderen. Deze pagina gaat over wat ik doe als ik niet werk: nieuwe plekken ontdekken en veel bordspellen spelen.',
         placesTitle: 'Plaatsen',
-        placesIntro:
-            'Waar ik gewoond heb en waar ik al geweest ben. Kies een plaats of een reis om ze op de kaart te zien.',
+        placesIntro: 'Waar ik gewoond heb en waar ik al geweest ben.',
+        placesHint: 'Kies een plaats of een reis om ze op de kaart te zien.',
         regions: { norway: 'Noorwegen', belgium: 'België', europe: 'Rest van Europa', america: 'Noord-Amerika' },
         names: {
             ostend: 'Oostende',
@@ -202,7 +202,7 @@ export const nl: Cv = {
             senja: { name: 'Senja, vanuit Tromsø', hiked: 'Gewandeld op' },
         },
         globe: {
-            canvas: 'Wereldbol met een speld op elke plaats in de lijst',
+            canvas: 'Wereldbol met een speld op elke plaats in de lijst. Draai hem met de pijltjestoetsen.',
             viewsLabel: 'Toon op de kaart',
             views: {
                 europe: 'Europa',

@@ -192,6 +192,8 @@ export type About = {
     lead: string;
     placesTitle: string;
     placesIntro: string;
+    // Left out when the map cannot load.
+    placesHint: string;
     regions: Record<Region, string>;
     names: Record<StopId, string>;
     countries: Record<PlaceId, string>;

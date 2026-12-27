@@ -1,11 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, waitFor } from 'storybook/test';
+import { expect, spyOn, waitFor } from 'storybook/test';
 
 import { cvs } from '../../content/cv';
 import { places } from '../../content/places';
+import { mapFiles } from '../Globe/mapFiles';
 import { PlacesSection } from './PlacesSection';
 
-const { favouriteSpot } = cvs.en.about;
+const { favouriteSpot, globe, placesHint, placesIntro } = cvs.en.about;
 
 const meta: Meta<typeof PlacesSection> = {
     title: 'Sections/Places',
@@ -19,6 +20,7 @@ type Story = StoryObj<typeof PlacesSection>;
 export const Default: Story = {
     play: async ({ canvas }) => {
         await expect(canvas.getByRole('region', { name: 'Places' })).toBeVisible();
+        await expect(canvas.getByText(`${placesIntro} ${placesHint}`)).toBeVisible();
         // Oslo is marked until another choice is made, and its favourite place with it.
         await expect(canvas.getByText(favouriteSpot.text)).toBeVisible();
         await expect(canvas.getAllByRole('button', { pressed: true })).toEqual([
@@ -52,6 +54,39 @@ export const OpensATrip: Story = {
         await userEvent.click(canvas.getByRole('button', { name: 'Senja, from Tromsø' }));
         await expect(canvas.queryByRole('button', { name: 'Trolltunga' })).toBeNull();
         await expect(canvas.getByRole('button', { name: 'Senja' })).toBeVisible();
+    },
+};
+
+export const PromisesNoMapWithoutOne: Story = {
+    beforeEach: () => {
+        spyOn(mapFiles, 'engine').mockRejectedValue(new Error('offline'));
+    },
+    play: async ({ canvas, userEvent }) => {
+        await expect(await canvas.findByText(placesIntro)).toBeVisible();
+        await expect(canvas.queryByText(placesHint, { exact: false })).toBeNull();
+        await userEvent.click(canvas.getByRole('button', { name: 'Ghent' }));
+        await expect(canvas.getByText('Ghent, Belgium')).toBeVisible();
+    },
+};
+
+export const KeepsTheViewButtonsUnderThePointer: Story = {
+    globals: { viewport: { value: 'desktop' } },
+    decorators: [
+        (Story) => (
+            <div style={{ paddingBottom: '100vh' }}>
+                <Story />
+            </div>
+        ),
+    ],
+    play: async ({ canvas, userEvent }) => {
+        await userEvent.click(canvas.getByRole('button', { name: globe.views.norway }));
+        const belgium = canvas.getByRole('button', { name: globe.views.belgium });
+        // Near the end of the section, where the map column is as tall as the space left for it.
+        scrollBy({ top: belgium.getBoundingClientRect().top - 200, behavior: 'instant' });
+        const { top } = belgium.getBoundingClientRect();
+        await userEvent.click(belgium);
+        await expect(belgium).toHaveAttribute('aria-pressed', 'true');
+        await expect(belgium.getBoundingClientRect().top).toBe(top);
     },
 };
 

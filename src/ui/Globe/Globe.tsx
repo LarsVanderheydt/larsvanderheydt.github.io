@@ -64,7 +64,9 @@ export function Globe(props: GlobeProps) {
             });
         };
         start().catch(() => {
-            if (!isGone) setHasFailed(true);
+            if (isGone) return;
+            setHasFailed(true);
+            latest.current.props.onFail?.();
         });
         return () => {
             isGone = true;
@@ -126,8 +128,9 @@ export function Globe(props: GlobeProps) {
                         <canvas
                             ref={canvas}
                             className="globe__map"
-                            // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a drawing, not an image file
-                            role="img"
+                            // Not an image: a screen reader keeps the arrow keys to itself on one.
+                            // oxlint-disable-next-line jsx-a11y/no-interactive-element-to-noninteractive-role -- it takes keys
+                            role="application"
                             aria-label={labels.canvas}
                             aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"
                         />

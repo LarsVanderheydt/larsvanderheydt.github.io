@@ -24,6 +24,7 @@ const markedPlace = ({ selected, trip, view }: GlobeState): PlaceId | null => {
 export function PlacesSection({ theme, lang, places = allPlaces, trips = allTrips }: Props) {
     const { about } = useCv();
     const [state, setState] = useState<GlobeState>(firstState);
+    const [hasMap, setHasMap] = useState(true);
     const [photoOf, setPhotoOf] = useState<Place | null>(null);
     const { names, countries, favouriteSpot } = about;
     const nameOf = (id: PlaceId): string => `${names[id]}, ${countries[id]}`;
@@ -45,7 +46,7 @@ export function PlacesSection({ theme, lang, places = allPlaces, trips = allTrip
 
     return (
         <DocSection id="places" title={about.placesTitle}>
-            <p className="section-intro">{about.placesIntro}</p>
+            <p className="section-intro">{hasMap ? `${about.placesIntro} ${about.placesHint}` : about.placesIntro}</p>
             <div className="places">
                 <Globe
                     places={places}
@@ -57,6 +58,7 @@ export function PlacesSection({ theme, lang, places = allPlaces, trips = allTrip
                     onPick={onPick}
                     onTripStep={(trip, step) => setState(openTrip(trip, step))}
                     onView={(view) => setState(openView(view))}
+                    onFail={() => setHasMap(false)}
                 >
                     <p className="places__now" aria-live="polite">
                         {state.selected && nameOf(state.selected)}

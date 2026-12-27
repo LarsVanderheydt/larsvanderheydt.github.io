@@ -88,7 +88,7 @@ type User = Parameters<NonNullable<Story['play']>>[0]['userEvent'];
 const { globe: labels, names } = cvs.en.about;
 
 const mapOf = (canvas: Canvas): HTMLCanvasElement =>
-    canvas.getByRole<HTMLCanvasElement>('img', { name: labels.canvas });
+    canvas.getByRole<HTMLCanvasElement>('application', { name: labels.canvas });
 
 // The engine makes the map focusable once it runs.
 const loaded = async (canvas: Canvas): Promise<HTMLCanvasElement> => {
@@ -185,6 +185,20 @@ export const RoadTrip: Story = {
     },
 };
 
+export const KeepsNextInPlaceOnAPhone: Story = {
+    args: { start: onTrip('west', 4) },
+    globals: { viewport: { value: 'mobile1' } },
+    play: async ({ canvas, userEvent }) => {
+        await loaded(canvas);
+        const next = canvas.getByRole('button', { name: labels.next });
+        const { top } = next.getBoundingClientRect();
+        // The longest name of the trip.
+        await userEvent.click(next);
+        await expect(canvas.getByText(names['tveit-camping'])).toBeVisible();
+        await expect(next.getBoundingClientRect().top).toBe(top);
+    },
+};
+
 export const SenjaTrip: Story = {
     args: { start: onTrip('senja', 0) },
     play: async ({ canvas }) => {
@@ -242,6 +256,7 @@ export const DragsWithoutPicking: Story = {
 export const TurnsWithTheArrowKeys: Story = {
     play: async ({ canvas, userEvent }) => {
         const map = await loaded(canvas);
+        await expect(map).toHaveAccessibleName(/arrow keys/);
         const before = pixels(map);
         map.focus();
         await userEvent.keyboard('{ArrowRight}');
@@ -372,7 +387,7 @@ export const WorksWithoutTheMap: Story = {
         spyOn(mapFiles, 'engine').mockRejectedValue(new Error('offline'));
     },
     play: async ({ canvas, userEvent, args }) => {
-        await waitFor(() => expect(canvas.queryByRole('img', { name: labels.canvas })).toBeNull());
+        await waitFor(() => expect(canvas.queryByRole('application', { name: labels.canvas })).toBeNull());
         await expect(canvas.queryByRole('button', { name: labels.views.europe })).toBeNull();
         await userEvent.click(canvas.getByRole('button', { name: labels.next }));
         await expect(args.onTripStep).toHaveBeenCalledOnce();

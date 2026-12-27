@@ -31,6 +31,8 @@ export type GlobeProps = {
     onTripStep: (trip: TripId, step: number) => void;
     /** A view button was pressed. Closes the trip and clears the selected place. */
     onView: (view: GlobeView) => void;
+    /** The map cannot be drawn: no view or trip buttons, only the steps and the children. */
+    onFail?: () => void;
     /** Shown between the trip bar and the hint: the name of the selected place and the favourite spot. */
     children?: ReactNode;
 };

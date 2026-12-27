@@ -112,7 +112,8 @@ export const en: Cv = {
         },
         lead: 'I grew up in Ostend, on the Belgian coast. I’ve lived in Oslo since 2022, and in 2027 I’m moving back to Flanders. This page is about what I do when I’m not working: discovering new places and playing a lot of board games.',
         placesTitle: 'Places',
-        placesIntro: 'Where I’ve lived and where I’ve been so far. Pick a place or a trip to see it on the map.',
+        placesIntro: 'Where I’ve lived and where I’ve been so far.',
+        placesHint: 'Pick a place or a trip to see it on the map.',
         regions: { norway: 'Norway', belgium: 'Belgium', europe: 'Rest of Europe', america: 'North America' },
         names: {
             ostend: 'Ostend',
@@ -194,7 +195,7 @@ export const en: Cv = {
             senja: { name: 'Senja, from Tromsø', hiked: 'Hiked' },
         },
         globe: {
-            canvas: 'Globe with a pin on every place in the list',
+            canvas: 'Globe with a pin on every place in the list. Turn it with the arrow keys.',
             viewsLabel: 'Show on the map',
             views: {
                 europe: 'Europe',
