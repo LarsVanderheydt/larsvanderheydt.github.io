@@ -5,5 +5,5 @@
     "singleQuote": true,
     "semi": true,
     "trailingComma": "all",
-    "ignorePatterns": ["pnpm-lock.yaml", "dist", "storybook-static"]
+    "ignorePatterns": ["pnpm-lock.yaml", "dist", "storybook-static", "src/ui/Globe/data"]
 }
