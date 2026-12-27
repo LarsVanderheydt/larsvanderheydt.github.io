@@ -94,6 +94,8 @@ export const createEngine = (options: Options): Engine => {
     // On the route, in legs from the first stop: 1.5 is halfway the second leg.
     let position = state.step;
     let isDrivingBack = false;
+    // Counts the picks, so the glow flares again when the same place is picked twice.
+    let pickCount = 0;
     let car: { angle: number; drawnAt: number } | null = null;
 
     const glow = createGlow(stage);
@@ -166,7 +168,7 @@ export const createEngine = (options: Options): Engine => {
         drawnTrips = drawn.trips;
         glow.moveTo(
             drawn.lit && {
-                key: drawn.lit.pin.id,
+                key: `${drawn.lit.pin.id} ${pickCount}`,
                 x: drawn.lit.pin.x,
                 y: drawn.lit.pin.y,
                 scale: drawn.lit.scale,
@@ -278,6 +280,7 @@ export const createEngine = (options: Options): Engine => {
     const setState = (next: GlobeState, isFromMap: boolean): void => {
         const previous = state;
         state = next;
+        if (next.selected || next.trip) pickCount += 1;
         setTurning(false);
         loadForState();
 

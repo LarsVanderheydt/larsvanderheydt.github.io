@@ -223,6 +223,8 @@ export const PicksNothingInTheSea: Story = {
         await tap(userEvent, map, positionOf(map, cameraFor('europe', undefined, undefined), [-20, 47]));
         await expect(args.onPick).not.toHaveBeenCalled();
         await expect(args.onTripStep).not.toHaveBeenCalled();
+        await expect(canvas.getByText(/Drag to turn/)).toBeVisible();
+        await expect(canvas.getByRole('button', { name: labels.views.europe })).toHaveAttribute('aria-pressed', 'true');
     },
 };
 
@@ -314,13 +316,23 @@ export const LoadsTheDetailWhenAViewNeedsIt: Story = {
         await userEvent.click(canvas.getByRole('button', { name: labels.views.america }));
         await expect(mapFiles.norway).not.toHaveBeenCalled();
         await expect(mapFiles.belgium).not.toHaveBeenCalled();
+        await expect(canvas.getByRole('button', { name: labels.views.america })).toHaveAttribute(
+            'aria-pressed',
+            'true',
+        );
 
         await userEvent.click(canvas.getByRole('button', { name: names.bruges }));
         await waitFor(() => expect(mapFiles.belgium).toHaveBeenCalledOnce());
         await expect(mapFiles.norway).not.toHaveBeenCalled();
+        await expect(canvas.getByRole('button', { name: labels.views.belgium })).toHaveAttribute(
+            'aria-pressed',
+            'true',
+        );
+        await expect(canvas.getByText(names.bruges, { selector: 'p' })).toBeVisible();
 
         await userEvent.click(canvas.getByRole('button', { name: labels.views.norway }));
         await waitFor(() => expect(mapFiles.norway).toHaveBeenCalledOnce());
+        await expect(canvas.getByRole('button', { name: labels.openTrip.senja })).toBeVisible();
     },
 };
 
@@ -334,6 +346,8 @@ export const LoadsTheDetailForATrip: Story = {
         await loaded(canvas);
         await waitFor(() => expect(mapFiles.norway).toHaveBeenCalledOnce());
         await expect(mapFiles.belgium).not.toHaveBeenCalled();
+        await expect(canvas.getByText('stop 1 of 2')).toBeVisible();
+        await expect(canvas.getByText(labels.notExact)).toBeVisible();
     },
 };
 
@@ -398,6 +412,78 @@ export const FollowsTheTheme: Story = {
         await waitFor(() => expect(pixels(map)).not.toBe(before));
         await userEvent.click(canvas.getByRole('button', { name: 'Dark mode' }));
         await waitFor(() => expect(pixels(map)).toBe(before));
+    },
+};
+
+// Every frame of the glow, as a picture. A WebGL canvas can only be read right after it was painted.
+const glowFrames: string[] = [];
+
+const settled = (frames: string[]): Promise<void> =>
+    waitFor(
+        async () => {
+            const count = frames.length;
+            await new Promise((resolve) => setTimeout(resolve, 300));
+            await expect(frames).toHaveLength(count);
+        },
+        { timeout: 7000 },
+    );
+
+const recordGlow = (): (() => void) => {
+    glowFrames.length = 0;
+    const draw = WebGLRenderingContext.prototype.drawArrays;
+    spyOn(WebGLRenderingContext.prototype, 'drawArrays').mockImplementation(function record(
+        this: WebGLRenderingContext,
+        ...args
+    ) {
+        draw.apply(this, args);
+        glowFrames.push((this.canvas as HTMLCanvasElement).toDataURL());
+    });
+    return () => localStorage.removeItem('theme');
+};
+
+export const GlowsUntilItRests: Story = {
+    beforeEach: recordGlow,
+    play: async ({ canvas, canvasElement, userEvent }) => {
+        const map = await loaded(canvas);
+        const started = performance.now();
+        await waitFor(() => expect(new Set(glowFrames).size).toBeGreaterThan(10));
+        await settled(glowFrames);
+        await expect(performance.now() - started).toBeLessThan(5500);
+        await expect(canvasElement.querySelector('.globe__glow')).toBeVisible();
+        const rest = glowFrames.at(-1);
+
+        // A drag only moves the light along.
+        glowFrames.length = 0;
+        await dragBy(userEvent, map, 20);
+        await settled(glowFrames);
+        await expect(new Set(glowFrames)).toEqual(new Set([rest]));
+
+        // Another theme gives it another colour, still at rest.
+        glowFrames.length = 0;
+        await userEvent.click(canvas.getByRole('button', { name: 'Light mode' }));
+        await waitFor(() => expect(glowFrames.at(-1)).not.toBe(rest));
+        await settled(glowFrames);
+        await expect(new Set(glowFrames).size).toBe(1);
+    },
+};
+
+export const FlaresForEveryPick: Story = {
+    beforeEach: recordGlow,
+    play: async ({ canvas, canvasElement, userEvent }) => {
+        await loaded(canvas);
+        const bruges = canvas.getByRole('button', { name: names.bruges });
+        const pickAndRest = async (): Promise<string | undefined> => {
+            glowFrames.length = 0;
+            await userEvent.click(bruges);
+            await waitFor(() => expect(new Set(glowFrames).size).toBeGreaterThan(10));
+            await settled(glowFrames);
+            return glowFrames.at(-1);
+        };
+        const rest = await pickAndRest();
+        await expect(canvasElement.querySelector('.globe__glow')).toBeVisible();
+        // The same place again is a new pick too.
+        await expect(await pickAndRest()).toBe(rest);
+        await expect(canvas.getByText(names.bruges, { selector: 'p' })).toBeVisible();
     },
 };
 

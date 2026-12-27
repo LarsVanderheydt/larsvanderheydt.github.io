@@ -4,17 +4,17 @@ const size = 200;
 
 const vertexShader = 'attribute vec2 a;varying vec2 v;void main(){v=a;gl_Position=vec4(a,0.,1.);}';
 
-// A halo, slowly turning rays and one streak; the ring spreads out once when the light lands on a new place.
+// A halo, turning rays and one streak; the ring spreads out once when the light lands on a new place.
 const fragmentShader = `precision highp float;
 varying vec2 v;
-uniform float time, age;
+uniform float time, age, flare;
 uniform vec3 colour;
 void main() {
     vec2 p = v * ${size / 2}.;
     float r = length(p), a = atan(p.y, p.x);
     float halo = .62 * exp(-r / 13.) + .2 * exp(-r * r / 900.);
     float w = .5 + .5 * sin(a * 7. + time * .35 + 1.6 * sin(a * 3. - time * .5));
-    float rays = pow(w, 5.) * exp(-r / 24.) * .75 * (.8 + .2 * sin(time * 1.3 + a * 2.));
+    float rays = pow(w, 5.) * exp(-r / (24. + 14. * flare)) * (.75 + .35 * flare) * (.8 + .2 * sin(time * 1.3 + a * 2.));
     float k = .35 + .12 * sin(time * .3);
     vec2 q = vec2(cos(k) * p.x + sin(k) * p.y, cos(k) * p.y - sin(k) * p.x);
     float streak = exp(-abs(q.y) / 1.3) * exp(-abs(q.x) / 26.) * .7;
@@ -23,8 +23,22 @@ void main() {
     gl_FragColor = vec4(colour * alpha, alpha);
 }`;
 
+// Motion that starts by itself may last five seconds at most, or it needs a pause button (WCAG 2.2.2).
+export const restAfter = 4500;
+
+/** The light so many milliseconds after it landed. It slows down to the frame it rests on, so it stops without a jump. */
+export const glowAt = (elapsed: number): { time: number; age: number; flare: number } => {
+    const left = (1 - Math.max(0, Math.min(1, elapsed / restAfter))) ** 3;
+    return {
+        // What the rays and the streak turn with.
+        time: 2 - 4 * left,
+        age: Math.max(0, Math.min(1, elapsed / 1100)),
+        flare: left * Math.max(0, Math.min(1, elapsed / 250)),
+    };
+};
+
 export type Glow = {
-    /** Moves the light to a pin, or puts it out. A new `key` lets the ring spread again. */
+    /** Moves the light to a pin, or puts it out. A new `key` lets it flare again. */
     moveTo: (target: { key: string; x: number; y: number; scale: number; opacity: number } | null) => void;
     setColour: (colour: string) => void;
     setStill: (isStill: boolean) => void;
@@ -87,22 +101,29 @@ export const createGlow = (stage: HTMLElement): Glow => {
     gl.enableVertexAttribArray(corner);
     gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
     gl.viewport(0, 0, canvas.width, canvas.height);
-    const [time, age, colour] = ['time', 'age', 'colour'].map((name) => gl.getUniformLocation(program, name));
+    const [time, age, flare, colour] = ['time', 'age', 'flare', 'colour'].map((name) =>
+        gl.getUniformLocation(program, name),
+    );
 
     let isLit = false;
     let isStill = false;
     let isOnScreen = false;
-    let landed = 0;
+    // Null until the light is first seen in its place.
+    let landed: number | null = null;
     let key = '';
     let frame = 0;
 
     const paint = (now: number): void => {
         frame = 0;
         if (!isLit || !isOnScreen) return;
-        gl.uniform1f(time, isStill ? 2 : now / 1000);
-        gl.uniform1f(age, isStill ? 1 : Math.max(0, Math.min(1, (now - landed) / 1100)));
+        landed ??= now;
+        const elapsed = isStill ? restAfter : now - landed;
+        const light = glowAt(elapsed);
+        gl.uniform1f(time, light.time);
+        gl.uniform1f(age, light.age);
+        gl.uniform1f(flare, light.flare);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
-        if (!isStill) frame = requestAnimationFrame(paint);
+        if (elapsed < restAfter) frame = requestAnimationFrame(paint);
     };
     const wake = (): void => {
         if (!frame) frame = requestAnimationFrame(paint);
@@ -115,7 +136,7 @@ export const createGlow = (stage: HTMLElement): Glow => {
             if (!target) return;
             if (target.key !== key) {
                 key = target.key;
-                landed = performance.now();
+                landed = null;
             }
             canvas.style.opacity = String(target.opacity);
             canvas.style.transform = `translate(${target.x - size / 2}px, ${target.y - size / 2}px) scale(${target.scale})`;
