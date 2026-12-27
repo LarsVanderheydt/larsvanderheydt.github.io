@@ -50,11 +50,11 @@ export const nl: Cv = {
                 'Software engineer in Oslo, verhuist naar Vlaanderen. Werkt aan buildpipelines, testtooling, een design system en tools die de git-geschiedenis van een codebase lezen.',
         },
         eyebrow: 'Software engineer',
-        headline: 'Ik bouw pipelines en tooling waar een team op kan rekenen, zodat ze met een gerust hart live gaan.',
+        headline: 'Ik bouw pipelines en tooling waar een team op kan rekenen, zodat het met een gerust hart live gaat.',
         intro: [
-            'Ik werk aan het deel van software dat je pas opmerkt als het misloopt: de checks voor een merge, tests die elke keer hetzelfde antwoord geven, fouten die je kunt lezen. Daarnaast bouw ik ',
+            'Ik werk aan het deel van software dat je pas opmerkt als het misloopt: de checks voor een merge, tests die elke keer hetzelfde antwoord geven, foutmeldingen die je begrijpt. Daarnaast bouw ik ',
             { text: 'een design system', href: '/projects/lsvt-ui/' },
-            ' en tools die vragen over een codebase beantwoorden vanuit haar eigen geschiedenis. Ik woon in Oslo en verhuis naar Vlaanderen.',
+            ' en tools die vragen over een codebase beantwoorden op basis van de eigen geschiedenis. Ik woon in Oslo en verhuis naar Vlaanderen.',
         ],
         dialog: {
             question: 'Software engineer. Wil je het cv?',
@@ -69,20 +69,20 @@ export const nl: Cv = {
             flat: { label: 'Plat', caption: 'Is dat een knop? Moeilijk te zeggen.' },
             tokens: {
                 label: 'Tokens',
-                caption: 'Deze haalt zijn kleuren van de pagina. Wissel van thema en hij kleurt mee.',
+                caption: 'Dit venster haalt zijn kleuren uit de pagina. Wissel van thema en het kleurt mee.',
             },
         },
         doDont: {
             title: 'Wel en niet',
             lead: [
-                'De vorm komt van de docspagina’s van ',
+                'De opzet komt uit de docspagina’s van ',
                 { text: 'mijn componentenbibliotheek', href: 'https://larsvanderheydt.github.io/storybook/' },
                 '.',
             ],
             doTitle: 'Wel',
             dos: [
                 ['De build laten falen als een regel ertoe doet.'],
-                ['Een lintregel in de gedeelde config zetten, dan heeft elke app hem.'],
+                ['Een lintregel in de gedeelde config zetten, dan geldt hij voor elke app.'],
                 [
                     { text: 'Tellen waar iets gebruikt wordt', href: '/projects/text-pulse/' },
                     ' voor je het verwijdert.',
@@ -125,7 +125,7 @@ export const nl: Cv = {
             passed: 'Alle checks zijn geslaagd',
             href: 'https://github.com/LarsVanderheydt/larsvanderheydt.github.io/actions',
             reasons: {
-                TypeScript: 'Vangt een verkeerde waarde op voor de code draait.',
+                TypeScript: 'Haalt waarden van het verkeerde type eruit voor de code draait.',
                 Lint: 'Zegt wat een reviewer anders had moeten zeggen.',
                 Format: 'Geen discussies over spaties in de review.',
                 'Unit tests': 'Elke functie doet nog altijd wat ze belooft.',
@@ -138,9 +138,9 @@ export const nl: Cv = {
         meta: {
             title: 'Over mij · Lars Vanderheydt',
             description:
-                'Waar Lars Vanderheydt vandaan komt en wat hij doet als hij niet achter zijn toetsenbord zit: sport, bordspellen, talen, en wat er vóór de software kwam.',
+                'Waar Lars Vanderheydt vandaan komt en wat hij naast het werk doet: sport en bordspellen, plus zijn talen en wat er vóór de software kwam.',
         },
-        title: 'Weg van het toetsenbord',
+        title: 'Als ik niet achter mijn toetsenbord zit',
         rows: {
             from: {
                 title: 'Thuis',
@@ -166,7 +166,7 @@ export const nl: Cv = {
             },
             languages: {
                 title: 'Talen',
-                body: ['Nederlands van thuis uit, Engels op het werk, en genoeg Noors om in te werken.'],
+                body: ['Nederlands van thuis uit, Engels op het werk, en genoeg Noors om ermee te werken.'],
             },
         },
     },
@@ -372,7 +372,7 @@ export const nl: Cv = {
                 period: '2026',
                 line: 'Zo vind ik dat een bedrijf zijn design system moet bouwen: met een duidelijke mening, maar flexibel. Het team achter het design system heeft het laatste woord, zodat de hele app één geheel blijft. Het is een React-bibliotheek op npm, met regels en lintchecks voor elke component.',
                 what: 'Een React-componentenbibliotheek met een eigen Storybook, tests en een regelpagina voor elke component, gepubliceerd op npm onder de MIT-licentie.',
-                why: 'Zo vind ik dat een bedrijf zijn design system moet bouwen: met een duidelijke mening, maar flexibel, en met het laatste woord voor het team achter het design system, zodat de hele app één geheel blijft. Ik wilde ook testen hoe dat werkt als de code grotendeels met een AI-assistent geschreven wordt. Een assistent kan geen collega vragen wanneer je een component gebruikt, dus elk component krijgt een pagina met regels, en een linter bewaakt de meeste daarvan.',
+                why: 'Zo vind ik dat een bedrijf zijn design system moet bouwen: met een duidelijke mening, maar flexibel, en met het laatste woord voor het team achter het design system, zodat de hele app één geheel blijft. Ik wilde ook testen hoe dat werkt als de code grotendeels met een AI-assistent geschreven wordt. Een assistent kan geen collega vragen wanneer je een component gebruikt, dus elke component krijgt een pagina met regels, en een linter bewaakt de meeste daarvan.',
                 how: [
                     {
                         title: 'Eén regelpagina per component',
@@ -403,17 +403,17 @@ export const nl: Cv = {
                 screenshots: [
                     {
                         src: '/projects/lsvt-ui-overview.png',
-                        alt: 'Het overzicht van @lsvt/ui in Storybook: dekkingscijfers en een live weergave van elk component',
+                        alt: 'Het overzicht van @lsvt/ui in Storybook: dekkingscijfers en een live weergave van elke component',
                         placeholder: 'Screenshot: het overzicht van @lsvt/ui in Storybook',
                         caption:
-                            'Het overzicht in Storybook: elk component met een live weergave, en of de docspagina, regels, stories en tests er zijn.',
+                            'Het overzicht in Storybook: elke component met een live weergave, en of de docspagina, regels, stories en tests er zijn.',
                     },
                     {
                         src: '/projects/lsvt-ui-button.png',
                         alt: 'De docspagina van Button in de Storybook van @lsvt/ui: de importregel, het pad naar het regelbestand voor agents en een live voorbeeld',
                         placeholder: 'Screenshot: de docspagina van Button in de Storybook van @lsvt/ui',
                         caption:
-                            'De docspagina van Button: de import, het regelbestand voor agents en het component in een echte layout.',
+                            'De docspagina van Button: de import, het regelbestand voor agents en de component in een echte layout.',
                     },
                 ],
                 links: [
