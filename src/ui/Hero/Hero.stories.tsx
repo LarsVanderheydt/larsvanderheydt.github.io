@@ -23,6 +23,17 @@ export const Default: StoryObj<typeof Hero> = {
         await expect(canvas.getByText(cv.status.employer)).toBeVisible();
         await expect(canvas.getByRole('link', { name: cv.labels.downloadCv })).toHaveAttribute('href', '/cv-en.pdf');
         await expect(canvas.getByRole('link', { name: cv.labels.otherLanguageCv })).toHaveAttribute('lang', 'nl');
+        await expect(canvas.getByText('Ready to merge')).toBeVisible();
+        await expect(canvas.getByRole('link', { name: 'Tripletex' })).toHaveAttribute('href', '/tripletex/');
+        await expect(canvas.getByRole('link', { name: 'Tripletex' })).not.toHaveAttribute('aria-current');
         await expect(canvas.getByRole('link', { name: cv.email })).toHaveAttribute('href', `mailto:${cv.email}`);
+    },
+};
+
+export const OnCompanyPage: StoryObj<typeof Hero> = {
+    args: { page: 'company' },
+    play: async ({ canvas }) => {
+        await expect(canvas.queryByText('Ready to merge')).toBeNull();
+        await expect(canvas.getByRole('link', { name: 'Tripletex' })).toHaveAttribute('aria-current', 'page');
     },
 };

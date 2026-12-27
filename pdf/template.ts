@@ -32,7 +32,7 @@ const link = (href: string, text: string): string => `<a href="${escapeHtml(href
 const job = (role: Role): string => `
     <div class="job">
         <p class="job-head">${escapeHtml(role.title)} <span>${escapeHtml(role.period)}</span></p>
-        <p>${escapeHtml(role.summary)}</p>
+        <p>${escapeHtml([role.summary, role.pdfSummaryEnd].filter(Boolean).join(' '))}</p>
         ${bullets(role.details)}
     </div>`;
 
@@ -118,8 +118,7 @@ export const renderCvHtml = (cv: Cv, lang: Lang, fonts: PdfFonts): string => {
         `<dt>${escapeHtml(pdf.projects.label)}</dt><dd>${escapeHtml(pdf.projects.line)} ${link(projectsUrl, shortUrl(projectsUrl))}</dd>`,
     ];
     const education = cv.education.map(
-        (e) =>
-            `<dt>${escapeHtml(e.period)}</dt><dd>${escapeHtml(e.school ? `${e.degree}, ${e.school}` : e.degree)}</dd>`,
+        (e) => `<dt>${escapeHtml(e.period)}</dt><dd>${escapeHtml(`${e.degree}, ${e.school}`)}</dd>`,
     );
 
     return `<!doctype html>

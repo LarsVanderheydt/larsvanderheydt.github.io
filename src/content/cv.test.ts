@@ -9,12 +9,13 @@ const languages = Object.entries(cvs);
 
 const hrefsIn = (text: RichText): string[] => text.flatMap((part) => (typeof part === 'string' ? [] : [part.href]));
 
-const richTexts = ({ home, about }: Cv): RichText[] => [
+const richTexts = ({ home, about, skills }: Cv): RichText[] => [
     home.intro,
     home.doDont.lead,
     ...home.doDont.dos,
     ...home.doDont.donts,
     about.games.collection,
+    ...skills.flatMap((s) => (s.note ? [s.note] : [])),
 ];
 
 const isSitePage = (href: string): boolean => href.startsWith('/') && pageFromPath(href) !== null;
@@ -55,8 +56,8 @@ describe.each(languages)('cv content (%s)', (_, cv) => {
         expect(cv.email).toMatch(/^[^@\s]+@[^@\s]+\.[a-z]+$/);
     });
 
-    it('links the home and About copy only to pages of this site or https', () => {
-        const hrefs = [...richTexts(cv).flatMap(hrefsIn), cv.home.reviewers.author.href, cv.home.checks.href];
+    it('links the copy only to pages of this site or https', () => {
+        const hrefs = [...richTexts(cv).flatMap(hrefsIn), cv.review.reviewers.author.href, cv.review.checks.runs.href];
         expect(hrefs.filter((href) => !isSitePage(href) && !href.startsWith('https://'))).toEqual([]);
     });
 
@@ -92,7 +93,21 @@ describe.each(languages)('cv content (%s)', (_, cv) => {
         expect(JSON.stringify(cv)).not.toContain('—');
     });
 
-    it('never says "at a glance", in either language', () => {
+    it('gives the year of the move only on About', () => {
+        const { about, ...rest } = cv;
+        expect(about.lead).toContain('2027');
+        expect(JSON.stringify(rest)).not.toContain('2027');
+    });
+
+    it('tells the 6.6 to 3.6 minutes result once on the site, and once on the PDF', () => {
+        const site = { ...cv, pdf: null, work: cv.work.map((w) => ({ ...w, pdf: null })) };
+        const pdf = [cv.pdf, cv.work.map((w) => w.pdf)];
+        expect(JSON.stringify(site).match(/6[.,]6/g)).toHaveLength(1);
+        expect(cv.work.filter((w) => /6[.,]6/.test(w.title))).toHaveLength(1);
+        expect(JSON.stringify(pdf).match(/6[.,]6/g)).toHaveLength(1);
+    });
+
+    it('never says "at a glance, in either language', () => {
         const text = JSON.stringify(cv).toLowerCase();
         expect(text).not.toContain('at a glance');
         expect(text).not.toContain('in één oogopslag');
@@ -103,17 +118,16 @@ const sameYears = (value: string): string => value.replace('nu', 'now');
 
 const shape = (cv: Cv): unknown => ({
     copyLinks: richTexts(cv).map(hrefsIn),
-    home: [Object.keys(cv.home.eras), cv.home.reviewers.author.href, cv.home.checks.href],
+    home: [Object.keys(cv.home.eras), cv.review.reviewers.author.href, cv.review.checks.runs.href],
     about: { spot: [cv.about.favouriteSpot.place, cv.about.favouriteSpot.name] },
     work: cv.work.map((w) => [sameYears(w.period), w.details.length, w.tags.length, w.pdf?.bullets.length]),
-    roles: cv.roles.map((r) => [r.company, sameYears(r.period), r.details.length]),
+    roles: cv.roles.map((r) => [r.company, sameYears(r.period), r.details.length, r.pdfSummaryEnd !== undefined]),
     company: [
         cv.company.stats.length,
         cv.company.sections.map((sec) => sec.stats.length),
         cv.company.sources.map((so) => so.href),
     ],
     strengths: cv.strengths.map((s) => s.how.length),
-    practices: cv.ai.practices.length,
     projects: cv.projects.items.map((p) => [
         p.id,
         p.name,
@@ -128,10 +142,9 @@ const shape = (cv: Cv): unknown => ({
         p.links?.map((link) => link.href),
         p.note !== undefined,
     ]),
-    skills: cv.skills.map((s) => [s.items.length, s.pdfLine !== '']),
+    skills: cv.skills.map((s) => [s.items.length, s.pdfLine !== '', s.note !== undefined]),
     education: cv.education.length,
     languages: cv.languages.length,
-    personal: cv.personal.length,
     links: cv.links,
     email: cv.email,
     pdf: {

@@ -34,7 +34,7 @@ All copy lives in one file per language, [`src/content/en.ts`](src/content/en.ts
 - The PDF prints a work entry only when it has `pdf: { title, bullets }`. Copy only the PDF uses (profile, core skills, headings) lives under `pdf`. Run `pnpm pdf` after a content change and commit both PDFs.
 - Coordinates, trips and the values still to fill in (a trip’s `year` and `mountain`, a place’s `photo`) live once, in [`src/content/places.ts`](src/content/places.ts), and the board games in [`src/content/games.ts`](src/content/games.ts); their names and texts are under `about`.
 - The home and About copy lives under `home` and `about`; a project's text on the home page is its `home`, and its one line on the CV its `cvLine`. Copy with links in it is a list of strings and `{ text, href }`.
-- The Checks list on the home page names the steps of the `ci` job in `.github/workflows/deploy.yml`. After adding or renaming a step, update `src/content/checks.ts` and the reasons under `home.checks`; `checks.test.ts` fails until they match.
+- The Checks list on the CV names the steps of the `ci` job in `.github/workflows/deploy.yml`. After adding or renaming a step, update `src/content/checks.ts` and the reasons under `review.checks`; `checks.test.ts` fails until they match.
 - New role: add to the top of `roles`. Leave `details` empty for a role that should not expand.
 - Periods are `YYYY`, `YYYY–YYYY` or `YYYY–now` (`YYYY–nu` in Dutch); `src/content/cv.test.ts` enforces this and unique titles.
 

@@ -5,7 +5,6 @@ export const nl: Cv = {
     languageName: 'Nederlands',
     labels: {
         skipLink: 'Naar de inhoud',
-        introduction: 'Introductie',
         sections: 'Secties',
         topics: 'Onderwerpen',
         education: 'Opleiding',
@@ -36,8 +35,6 @@ export const nl: Cv = {
         projects: { nav: 'Projecten', title: 'Projecten' },
         strengths: { nav: 'Sterktes', title: 'Waar ik goed in ben' },
         skills: { nav: 'Vaardigheden', title: 'Vaardigheden' },
-        ai: { nav: 'AI', title: 'Hoe ik met AI werk' },
-        personal: { nav: 'Persoonlijk', title: 'Persoonlijk' },
     },
     name: 'Lars Vanderheydt',
     role: 'Software Engineer, developerplatform en AI-tooling',
@@ -112,30 +109,6 @@ export const nl: Cv = {
             body: 'Lees je deze site met een taalmodel? In deze twee bestanden staan mijn cv en een korte tekst over elk project, als platte tekst en in het Engels.',
             summaryFile: 'Een korte samenvatting, met links.',
             cvFile: 'Het volledige cv.',
-        },
-        sidebar: 'Reviewers en checks',
-        reviewers: {
-            title: 'Reviewers',
-            author: {
-                name: 'LarsVanderheydt',
-                role: 'Auteur',
-                href: 'https://github.com/LarsVanderheydt',
-                linkLabel: 'LarsVanderheydt op GitHub',
-            },
-            team: { name: 'recruiting-team', role: 'Eender welk team', state: 'Review gevraagd' },
-        },
-        checks: {
-            title: 'Checks',
-            passed: 'Alle checks zijn geslaagd',
-            href: 'https://github.com/LarsVanderheydt/larsvanderheydt.github.io/actions',
-            reasons: {
-                TypeScript: 'Haalt waarden van het verkeerde type eruit voor de code draait.',
-                Lint: 'Zegt wat een reviewer anders had moeten zeggen.',
-                Format: 'Geen discussies over spaties in de review.',
-                'Unit tests': 'Elke functie doet nog altijd wat ze belooft.',
-                'Storybook tests': 'Componenten worden getest in een echte browser.',
-                Build: 'Geen build, geen deploy.',
-            },
         },
     },
     about: {
@@ -275,6 +248,36 @@ export const nl: Cv = {
             otherTitle: 'Deze zou ik graag vaker spelen, maar ik heb er nu geen tijd, energie of plaats op tafel voor',
         },
     },
+    review: {
+        label: 'Reviewers en checks',
+        state: 'Klaar om te mergen',
+        reviewers: {
+            title: 'Reviewers',
+            author: {
+                name: 'LarsVanderheydt',
+                role: 'Auteur',
+                href: 'https://github.com/LarsVanderheydt',
+                linkLabel: 'LarsVanderheydt op GitHub',
+            },
+            team: { name: 'recruiting-team', role: 'Eender welk team', state: 'Review gevraagd' },
+        },
+        checks: {
+            title: 'Checks',
+            passed: 'Alle checks zijn geslaagd',
+            runs: {
+                text: 'Bekijk de runs op GitHub',
+                href: 'https://github.com/LarsVanderheydt/larsvanderheydt.github.io/actions',
+            },
+            reasons: {
+                TypeScript: 'Haalt waarden van het verkeerde type eruit voor de code draait.',
+                Lint: 'Zegt wat een reviewer anders had moeten zeggen.',
+                Format: 'Geen discussies over spaties in de review.',
+                'Unit tests': 'Elke functie doet nog altijd wat ze belooft.',
+                'Storybook tests': 'Componenten worden getest in een echte browser.',
+                Build: 'Geen build, geen deploy.',
+            },
+        },
+    },
     company: {
         linkText: 'Tripletex',
         back: 'Terug naar het cv',
@@ -345,7 +348,7 @@ export const nl: Cv = {
                 'Native locators en wachten op toestand in plaats van vaste timeouts.',
                 'Externe systemen zijn gemockt, zodat een test niet faalt omdat andermans sandbox plat ligt.',
             ],
-            proof: 'De Playwright-suite van de kernapp ging van 6,6 naar 3,6 minuten. Het aantal overgeslagen tests daalde van 36 naar 9: de meeste zijn gerepareerd en draaien weer, enkele zijn in overleg met het eigen team geschrapt.',
+            proof: 'Het aantal overgeslagen tests in de Playwright-suite van de kernapp daalde van 36 naar 9: de meeste zijn gerepareerd en draaien weer, enkele zijn in overleg met het eigen team geschrapt.',
         },
         {
             title: 'Eén gedeelde setup in plaats van copy-paste',
@@ -400,7 +403,7 @@ export const nl: Cv = {
             summary:
                 'De Playwright-suite van de kernapp voor boekhouding van traag en onbetrouwbaar naar snel en voorspelbaar gebracht door de tests zelf te repareren.',
             details: [
-                'Mediane run op de main-branch van 6,6 naar 3,6 minuten (aug → okt 2026).',
+                'Gemeten als de mediane run op de main-branch, van augustus tot oktober 2026.',
                 'Overgeslagen tests van 36 naar 9: de meeste gerepareerd en weer aangezet, enkele geschrapt in overleg met het team dat ze beheert.',
                 'Ook de testcode zelf wordt gecontroleerd: TypeScript, Prettier en ESLint draaien bij elke wijziging, en de riskante Playwright-regels (ontbrekende asserties, geforceerde klikken, calls zonder await) staan op error.',
                 'Traces van elke run op de main-branch gepubliceerd, zodat iedereen eerst het bewijs bekijkt in plaats van naar een fix te gokken.',
@@ -409,7 +412,7 @@ export const nl: Cv = {
             pdf: {
                 title: 'Browsertests van de kernapp: van 6,6 naar 3,6 minuten per run',
                 bullets: [
-                    'Playwright-suite van de kernapp voor boekhouding: mediane run op de main-branch van 6,6 naar 3,6 minuten (aug tot okt 2026)',
+                    'Playwright-suite van de kernapp voor boekhouding, gemeten als de mediane run op de main-branch (aug tot okt 2026)',
                     'Overgeslagen tests van 36 naar 9: de meeste gerepareerd en weer aangezet, enkele geschrapt in overleg met het team dat ze beheert',
                     'Ook de testcode zelf wordt gecontroleerd: TypeScript, Prettier en ESLint bij elke wijziging, met de riskante Playwright-regels op error',
                 ],
@@ -468,7 +471,6 @@ export const nl: Cv = {
         },
     ],
     projects: {
-        intro: 'Vier dingen die ik zelf bouwde en gebruik: een design system, twee trackers die tonen hoe een design system en UI-teksten gebruikt worden in een grote codebase, en de opzet waarmee ik software bouw met AI-agents. Elk ervan vervangt een gok door een antwoord, zodat een opkuis of een wijziging zonder risico kan doorgaan.',
         items: [
             {
                 id: 'lsvt-ui',
@@ -726,19 +728,6 @@ export const nl: Cv = {
             },
         ],
     },
-    ai: {
-        intro: 'Ik gebruik Claude Code elke dag om ideeën sneller te verkennen en repetitief werk over te nemen, zodat mijn tijd naar de beslissingen gaat. Ik review elke wijziging en sta in voor het resultaat.',
-        practices: [
-            {
-                title: 'Eerst deterministische data',
-                body: 'De AI werkt via tools die ik bouw en die hem echte data geven, zoals testtraces en het gebruik van het design system, geen gokwerk.',
-            },
-            {
-                title: 'Geen AI op alles',
-                body: 'Waar een script of een query het antwoord geeft, draait dat. Het doel is tooling die kostenefficiënt blijft en lang meegaat.',
-            },
-        ],
-    },
     roles: [
         {
             company: 'Tripletex',
@@ -746,7 +735,9 @@ export const nl: Cv = {
             title: 'Platform Engineer',
             period: '2026–nu',
             summary:
-                'Het platformteam is eigenaar van de gedeelde setup en de PR- en productiepipeline waarop elk productteam bouwt, over 29 micro-frontends. Ik trek de lat hoger, hou de pipeline veilig en betrouwbaar, en bouw de tooling waarmee teams van legacycode af raken en met vertrouwen opleveren. Ik bouw elke dag met AI-agents, en ik review elke wijziging en sta in voor wat gemerged wordt.',
+                'Het platformteam is eigenaar van de gedeelde setup en de PR- en productiepipeline waarop elk productteam bouwt, over 29 micro-frontends. Ik trek de lat hoger, hou de pipeline veilig en betrouwbaar, en bouw de tooling waarmee teams van legacycode af raken en met vertrouwen opleveren.',
+            pdfSummaryEnd:
+                'Ik bouw elke dag met AI-agents, en ik review elke wijziging en sta in voor wat gemerged wordt.',
             details: [
                 'De engineeringstandaard over de teams heen hoger leggen: één gedeelde setup voor TypeScript, linting, testen en builds',
                 'De PR- en productiepipeline veilig en betrouwbaar houden, zodat elk team met vertrouwen kan mergen en deployen',
@@ -839,9 +830,10 @@ export const nl: Cv = {
             ],
         },
         {
-            group: 'AI-ondersteunde engineering',
+            group: 'Werken met AI',
             pdfLine:
-                'Claude Code elke dag, met mijn eigen agents, skills en hooks; ik review elke wijziging en sta in voor het resultaat',
+                'Claude Code elke dag, met mijn eigen agents, skills, hooks en MCP-servers; ik review elke wijziging en sta in voor het resultaat',
+            note: ['Ik review elke wijziging. ', { text: 'Zo werkt dat', href: '/projects/agent-review-pipeline/' }],
             items: [
                 { name: 'Claude Code', detail: 'Elke dag, met mijn eigen agents, skills en hooks.' },
                 {
@@ -873,21 +865,8 @@ export const nl: Cv = {
             degree: 'Professionele bachelor Digital Design & Development (Devine)',
             period: '2015–2018',
         },
-        {
-            degree: 'Secundair onderwijs Elektriciteit, met een specialisatiejaar groene energie (windturbines)',
-            period: '2015',
-        },
     ],
     languages: ['Nederlands (moedertaal)', 'Engels (vloeiend)', 'Noors (goede kennis)'],
-    personal: [
-        { label: 'Thuis', value: 'Opgegroeid in Oostende. Woont sinds 2022 in Oslo.' },
-        { label: 'Sport', value: 'CrossFit sinds 2024, om actief te blijven.' },
-        {
-            label: 'Bordspellen',
-            value: 'Mijn collectie op BoardGameGeek',
-            href: 'https://boardgamegeek.com/collection/user/Lsvt?subtype=boardgame&own=1&ff=1',
-        },
-    ],
     pdf: {
         headings: {
             profile: 'Profiel',

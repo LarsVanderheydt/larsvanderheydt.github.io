@@ -2,7 +2,7 @@ import { useCv } from '../../i18n/CvContext';
 import { SiteLink } from '../SiteLink/SiteLink';
 import './Footer.css';
 
-// The home page already has a contact section, so it leaves the links out.
+// Left out on a page that has its own contact section.
 type Props = { hasLinks?: boolean };
 
 export function Footer({ hasLinks = true }: Props) {

@@ -1,5 +1,5 @@
 import { pagePaths } from '../routing/page';
-import type { Cv, Project, Role, Work } from './cv';
+import type { Cv, Project, RichText, Role, Work } from './cv';
 import { cvPdfs } from './cvPdfs';
 
 const lines = (items: string[]): string => items.map((item) => `- ${item}`).join('\n');
@@ -9,6 +9,9 @@ const blocks = (...parts: string[]): string => parts.filter((part) => part !== '
 const linkOf = (label: string, href: string): string => `[${label}](${href})`;
 
 const urlOf = (cv: Cv, path: string): string => new URL(path, cv.pdf.siteUrl).href;
+
+const richTextOf = (cv: Cv, text: RichText): string =>
+    text.map((part) => (typeof part === 'string' ? part : linkOf(part.text, urlOf(cv, part.href)))).join('');
 
 const contactLines = (cv: Cv): string =>
     lines([`Email: ${cv.email}`, ...cv.links.map((link) => linkOf(link.label, link.href))]);
@@ -73,21 +76,17 @@ export const cvMarkdown = (cv: Cv): string =>
         `## ${cv.sections.work.title}`,
         ...cv.work.map(workBlock),
         `## ${cv.sections.projects.title}`,
-        cv.projects.intro,
         ...cv.projects.items.map((project) => projectBlock(cv, project)),
         `## ${cv.sections.strengths.title}`,
         ...cv.strengths.map((s) => blocks(`### ${s.title}`, s.body, lines(s.how), s.proof)),
         `## ${cv.sections.skills.title}`,
-        ...cv.skills.map((s) => blocks(`### ${s.group}`, lines(s.items.map((i) => `${i.name}: ${i.detail}`)))),
+        ...cv.skills.map((s) =>
+            blocks(`### ${s.group}`, lines(s.items.map((i) => `${i.name}: ${i.detail}`)), richTextOf(cv, s.note ?? [])),
+        ),
         `## ${cv.labels.education}`,
-        lines(cv.education.map((e) => [e.degree, e.school, e.period].filter(Boolean).join(', '))),
+        lines(cv.education.map((e) => `${e.degree}, ${e.school}, ${e.period}`)),
         `## ${cv.labels.languages}`,
         lines(cv.languages),
-        `## ${cv.sections.ai.title}`,
-        cv.ai.intro,
-        lines(cv.ai.practices.map((p) => `${p.title}: ${p.body}`)),
-        `## ${cv.sections.personal.title}`,
-        lines(cv.personal.map((p) => `${p.label}: ${p.href ? linkOf(p.value, p.href) : p.value}`)),
     )}\n`;
 
 /** The generated files by file name, always in English. */

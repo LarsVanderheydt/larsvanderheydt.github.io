@@ -53,9 +53,8 @@ describe('cv.md', () => {
             ...cv.work.flatMap((w) => [w.title, w.summary, ...w.details]),
             ...cv.strengths.flatMap((s) => [s.title, s.body, ...s.how, s.proof]),
             ...cv.skills.flatMap((s) => s.items.flatMap((i) => [i.name, i.detail])),
-            ...cv.ai.practices.flatMap((p) => [p.title, p.body]),
             ...cv.education.map((e) => e.degree),
-            ...cv.personal.map((p) => p.value),
+            `[How that works](${site}/projects/agent-review-pipeline/)`,
         ];
         expect(missingFrom(cvMarkdown(cv), facts)).toEqual([]);
     });

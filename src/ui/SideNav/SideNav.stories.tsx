@@ -19,8 +19,6 @@ export const Default: StoryObj<typeof SideNav> = {
             'Projects',
             'Strengths',
             'Skills',
-            'AI',
-            'Personal',
         ]);
     },
 };
@@ -29,7 +27,6 @@ export const OnCompanyPage: StoryObj<typeof SideNav> = {
     args: { page: 'company' },
     play: async ({ canvas }) => {
         await expect(canvas.getByRole('link', { name: 'Work' })).toHaveAttribute('href', '/cv/#work');
-        await expect(canvas.getByRole('link', { name: 'Tripletex' })).toHaveAttribute('aria-current', 'page');
         await expect(canvas.getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/cv/#projects');
     },
 };

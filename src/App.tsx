@@ -10,13 +10,13 @@ import { projectOf } from './routing/page';
 import { usePage } from './routing/usePage';
 import { useTheme } from './theme/useTheme';
 import { AboutPage } from './ui/AboutPage/AboutPage';
-import { AiSection } from './ui/AiSection/AiSection';
 import { CompanyPage } from './ui/CompanyPage/CompanyPage';
+import { ContactSection } from './ui/ContactSection/ContactSection';
 import { ExperienceSection } from './ui/ExperienceSection/ExperienceSection';
 import { Footer } from './ui/Footer/Footer';
 import { Hero } from './ui/Hero/Hero';
 import { HomePage } from './ui/HomePage/HomePage';
-import { PersonalSection } from './ui/PersonalSection/PersonalSection';
+import { PrSidebar } from './ui/PrSidebar/PrSidebar';
 import { ProjectPage } from './ui/ProjectPage/ProjectPage';
 import { ProjectsSection } from './ui/ProjectsSection/ProjectsSection';
 import { SideNav } from './ui/SideNav/SideNav';
@@ -32,6 +32,7 @@ export function App() {
     const page = usePage();
     const cv = cvs[lang];
     const projectId = projectOf(page);
+    const { label, reviewers, checks } = cv.review;
 
     useEffect(() => {
         const { title, description } = pageMeta(cv, page);
@@ -62,26 +63,34 @@ export function App() {
                         theme={theme}
                         cvPdf={cvPdfs[lang]}
                         otherCvPdf={{ href: cvPdfs[otherLang(lang)], lang: otherLang(lang) }}
+                        page={page === 'company' ? 'company' : 'cv'}
                     />
-                    <div className="layout page">
-                        <SideNav page={page === 'company' ? 'company' : 'cv'} />
-                        {page === 'company' ? (
+                    {page === 'company' ? (
+                        <div className="layout page">
+                            <SideNav page="company" />
                             <CompanyPage />
-                        ) : (
-                            <main id="main" className="layout__main">
-                                <ExperienceSection />
-                                <WorkSection />
-                                <ProjectsSection />
-                                <StrengthsSection />
-                                <SkillsSection />
-                                <AiSection />
-                                <PersonalSection />
-                            </main>
-                        )}
-                    </div>
+                        </div>
+                    ) : (
+                        <>
+                            <div className="layout page">
+                                <SideNav />
+                                <main id="main" className="layout__main">
+                                    <ExperienceSection />
+                                    <WorkSection />
+                                    <ProjectsSection />
+                                    <StrengthsSection />
+                                    <SkillsSection />
+                                </main>
+                                <PrSidebar label={label} reviewers={reviewers} checks={checks} />
+                            </div>
+                            <div className="contact-end page">
+                                <ContactSection />
+                            </div>
+                        </>
+                    )}
                 </>
             )}
-            <Footer hasLinks={page !== 'home'} />
+            <Footer hasLinks={page !== 'home' && page !== 'cv'} />
         </CvContext>
     );
 }

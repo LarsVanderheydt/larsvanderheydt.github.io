@@ -21,6 +21,6 @@ describe('checkNames', () => {
     });
 
     it.each(Object.entries(cvs))('gives the reasons in that order (%s)', (_, cv) => {
-        expect(Object.keys(cv.home.checks.reasons)).toEqual([...checkNames]);
+        expect(Object.keys(cv.review.checks.reasons)).toEqual([...checkNames]);
     });
 });

@@ -5,7 +5,6 @@ export const en: Cv = {
     languageName: 'English',
     labels: {
         skipLink: 'Skip to content',
-        introduction: 'Introduction',
         sections: 'Sections',
         topics: 'Topics',
         education: 'Education',
@@ -36,8 +35,6 @@ export const en: Cv = {
         projects: { nav: 'Projects', title: 'Projects' },
         strengths: { nav: 'Strengths', title: 'What I am good at' },
         skills: { nav: 'Skills', title: 'Skills' },
-        ai: { nav: 'AI', title: 'How I work with AI' },
-        personal: { nav: 'Personal', title: 'Personal' },
     },
     name: 'Lars Vanderheydt',
     role: 'Software Engineer, developer platform and AI tooling',
@@ -106,30 +103,6 @@ export const en: Cv = {
             body: 'If you read this site with a language model, these two files have my CV and a short text about each project, in plain text.',
             summaryFile: 'A short summary, with links.',
             cvFile: 'The full CV.',
-        },
-        sidebar: 'Reviewers and checks',
-        reviewers: {
-            title: 'Reviewers',
-            author: {
-                name: 'LarsVanderheydt',
-                role: 'Author',
-                href: 'https://github.com/LarsVanderheydt',
-                linkLabel: 'LarsVanderheydt on GitHub',
-            },
-            team: { name: 'recruiting-team', role: 'Any team, really', state: 'Review requested' },
-        },
-        checks: {
-            title: 'Checks',
-            passed: 'All checks have passed',
-            href: 'https://github.com/LarsVanderheydt/larsvanderheydt.github.io/actions',
-            reasons: {
-                TypeScript: 'Catches the wrong kind of value before the code runs.',
-                Lint: 'Catches what a reviewer would otherwise have to point out.',
-                Format: 'No spacing debates in review.',
-                'Unit tests': 'Each function still does what it says.',
-                'Storybook tests': 'Components are tested in a real browser.',
-                Build: 'No build, no deploy.',
-            },
         },
     },
     about: {
@@ -265,6 +238,36 @@ export const en: Cv = {
             otherTitle: 'I’d love to play these more, but I’m out of time, energy or table space right now',
         },
     },
+    review: {
+        label: 'Reviewers and checks',
+        state: 'Ready to merge',
+        reviewers: {
+            title: 'Reviewers',
+            author: {
+                name: 'LarsVanderheydt',
+                role: 'Author',
+                href: 'https://github.com/LarsVanderheydt',
+                linkLabel: 'LarsVanderheydt on GitHub',
+            },
+            team: { name: 'recruiting-team', role: 'Any team, really', state: 'Review requested' },
+        },
+        checks: {
+            title: 'Checks',
+            passed: 'All checks have passed',
+            runs: {
+                text: 'See the runs on GitHub',
+                href: 'https://github.com/LarsVanderheydt/larsvanderheydt.github.io/actions',
+            },
+            reasons: {
+                TypeScript: 'Catches the wrong kind of value before the code runs.',
+                Lint: 'Catches what a reviewer would otherwise have to point out.',
+                Format: 'No spacing debates in review.',
+                'Unit tests': 'Each function still does what it says.',
+                'Storybook tests': 'Components are tested in a real browser.',
+                Build: 'No build, no deploy.',
+            },
+        },
+    },
     company: {
         linkText: 'Tripletex',
         back: 'Back to the CV',
@@ -335,7 +338,7 @@ export const en: Cv = {
                 'Native locators and waiting on state instead of fixed timeouts.',
                 'External systems are mocked, so a test doesn’t fail because someone else’s sandbox is down.',
             ],
-            proof: 'The core app’s Playwright suite went from 6.6 to 3.6 minutes. Skipped tests went from 36 to 9: most fixed and running again, a few retired with the team that owns them.',
+            proof: 'Skipped tests in the core app’s Playwright suite went from 36 to 9: most fixed and running again, a few retired with the team that owns them.',
         },
         {
             title: 'One shared setup instead of copy-paste',
@@ -390,7 +393,7 @@ export const en: Cv = {
             summary:
                 'Took the core accounting app’s Playwright suite from slow and flaky to fast and predictable by fixing the tests themselves.',
             details: [
-                'Median main-branch run 6.6 → 3.6 minutes (Aug → Oct 2026).',
+                'Measured as the median run on the main branch, from August to October 2026.',
                 'Skipped tests 36 → 9: most fixed and switched back on, a few retired with the owning team’s agreement.',
                 'The test code itself is checked: TypeScript, Prettier and ESLint run on every change, and the risky Playwright rules (missing assertions, forced clicks, un-awaited calls) are errors.',
                 'Traces from every main-branch run published so anyone checks the evidence before guessing at a fix.',
@@ -399,7 +402,7 @@ export const en: Cv = {
             pdf: {
                 title: 'Browser tests of the core app: 6.6 to 3.6 minutes per run',
                 bullets: [
-                    'Playwright suite for the core accounting app: median main-branch run from 6.6 to 3.6 minutes (Aug to Oct 2026)',
+                    'Playwright suite for the core accounting app, measured as the median run on the main branch (Aug to Oct 2026)',
                     'Skipped tests from 36 to 9: most fixed and switched back on, a few retired with the owning team’s agreement',
                     'The test code itself is checked: TypeScript, Prettier and ESLint on every change, with the risky Playwright rules as errors',
                 ],
@@ -456,7 +459,6 @@ export const en: Cv = {
         },
     ],
     projects: {
-        intro: 'Four things I built and use myself: a design system, two trackers that show how a design system and UI text are used across a large codebase, and the setup I use to build software with AI agents. Each one replaces a guess with an answer, so a cleanup or a change can go ahead without risk.',
         items: [
             {
                 id: 'lsvt-ui',
@@ -707,19 +709,6 @@ export const en: Cv = {
             },
         ],
     },
-    ai: {
-        intro: 'I use Claude Code every day to explore ideas faster and take on repetitive work, so my time goes to the decisions. I review every change and own the result.',
-        practices: [
-            {
-                title: 'Deterministic data first',
-                body: 'The AI works through tools I build, which give it real data such as test traces and design system usage, never guesses.',
-            },
-            {
-                title: 'Not AI on everything',
-                body: 'Where a script or a query gives the answer, that is what runs. The aim is tooling that stays cost-efficient and lasts.',
-            },
-        ],
-    },
     roles: [
         {
             company: 'Tripletex',
@@ -727,7 +716,8 @@ export const en: Cv = {
             title: 'Platform Engineer',
             period: '2026–now',
             summary:
-                'The platform team owns the shared setup and the PR and production pipeline that every product team builds on, across 29 micro-frontends. I raise its standard, keep the pipeline secure and reliable, and build the tooling that helps teams move off legacy code and ship with confidence. I build with AI agents every day, and I review every change and own what merges.',
+                'The platform team owns the shared setup and the PR and production pipeline that every product team builds on, across 29 micro-frontends. I raise its standard, keep the pipeline secure and reliable, and build the tooling that helps teams move off legacy code and ship with confidence.',
+            pdfSummaryEnd: 'I build with AI agents every day, and I review every change and own what merges.',
             details: [
                 'Raise the engineering standard across teams: one shared setup for TypeScript, linting, testing and builds',
                 'Keep the PR and production pipeline secure and reliable, so every team can merge and deploy with confidence',
@@ -817,9 +807,10 @@ export const en: Cv = {
             ],
         },
         {
-            group: 'AI-assisted engineering',
+            group: 'Working with AI',
             pdfLine:
-                'Claude Code daily, with my own agents, skills and hooks; I review every change and own the result',
+                'Claude Code daily, with my own agents, skills, hooks and MCP servers; I review every change and own the result',
+            note: ['I review every change. ', { text: 'How that works', href: '/projects/agent-review-pipeline/' }],
             items: [
                 { name: 'Claude Code', detail: 'Every day, with my own agents, skills and hooks.' },
                 { name: 'Agents & skills', detail: 'Each agent has its own role, a brief and acceptance criteria.' },
@@ -839,23 +830,8 @@ export const en: Cv = {
             ],
         },
     ],
-    education: [
-        { school: 'Howest', degree: 'Bachelor, Digital Design & Development (Devine)', period: '2015–2018' },
-        {
-            degree: 'Secondary school, Electricity, with a specialisation year in green energy (wind turbines)',
-            period: '2015',
-        },
-    ],
+    education: [{ school: 'Howest', degree: 'Bachelor, Digital Design & Development (Devine)', period: '2015–2018' }],
     languages: ['Dutch (native)', 'English (fluent)', 'Norwegian (working)'],
-    personal: [
-        { label: 'Home', value: 'Grew up in Ostend, Belgium. Living in Oslo since 2022.' },
-        { label: 'Sport', value: 'CrossFit since 2024, to stay active.' },
-        {
-            label: 'Board games',
-            value: 'My collection on BoardGameGeek',
-            href: 'https://boardgamegeek.com/collection/user/Lsvt?subtype=boardgame&own=1&ff=1',
-        },
-    ],
     pdf: {
         headings: {
             profile: 'Profile',

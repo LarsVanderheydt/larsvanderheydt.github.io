@@ -11,9 +11,43 @@
     min-width: 0;
 }
 
+/* The review stands in the column of SideNav, under its links; it comes last in the document, and so on a phone. */
+.layout > .side-nav,
+.layout > .pr-sidebar {
+    grid-area: 1 / 1;
+}
+
+.layout > .layout__main {
+    grid-area: 1 / 2;
+}
+
+.layout > .pr-sidebar {
+    position: sticky;
+    top: 16.5rem;
+    align-self: start;
+    max-height: calc(100vh - 17.5rem);
+    margin-top: 14.5rem;
+    overflow: auto;
+}
+
+.contact-end {
+    padding-bottom: 4rem;
+}
+
 @media (max-width: 56rem) {
     .layout {
         grid-template-columns: 1fr;
         gap: 3rem;
+    }
+
+    .layout > .layout__main,
+    .layout > .pr-sidebar {
+        grid-area: auto;
+    }
+
+    .layout > .pr-sidebar {
+        position: static;
+        max-height: none;
+        margin-top: 0;
     }
 }

@@ -1,16 +1,16 @@
 import { GithubIcon, PassedIcon, PullRequestIcon, UsersIcon } from '@storybook/icons';
 
-import type { Home } from '../../content/cv';
+import type { Review } from '../../content/cv';
 import { SiteLink } from '../SiteLink/SiteLink';
 import './PrSidebar.css';
 
-type Props = { label: string; reviewers: Home['reviewers']; checks: Home['checks'] };
+type Props = Omit<Review, 'state'>;
 
 export function PrSidebar({ label, reviewers, checks }: Props) {
     const { author, team } = reviewers;
 
     return (
-        <aside className="pr-sidebar" aria-label={label}>
+        <aside className="pr-sidebar" aria-label={label} data-print="hide">
             <section aria-labelledby="reviewers-title">
                 <h2 id="reviewers-title" className="pr-sidebar__title">
                     {reviewers.title} <PullRequestIcon size={14} aria-hidden="true" />
@@ -42,20 +42,25 @@ export function PrSidebar({ label, reviewers, checks }: Props) {
                 <h2 id="checks-title" className="pr-sidebar__title">
                     {checks.title}
                 </h2>
-                <p className="pr-sidebar__passed">
-                    <PassedIcon size={16} aria-hidden="true" />
-                    <SiteLink href={checks.href}>{checks.passed}</SiteLink>
-                </p>
-                <ul className="pr-sidebar__checks">
-                    {Object.entries(checks.reasons).map(([name, reason]) => (
-                        <li key={name}>
-                            <PassedIcon size={14} aria-hidden="true" />
-                            <p>
-                                <strong>{name}</strong> <span>{reason}</span>
-                            </p>
-                        </li>
-                    ))}
-                </ul>
+                <details className="pr-sidebar__details">
+                    <summary className="pr-sidebar__passed">
+                        <PassedIcon size={16} aria-hidden="true" />
+                        <span>{checks.passed}</span>
+                    </summary>
+                    <ul className="pr-sidebar__checks">
+                        {Object.entries(checks.reasons).map(([name, reason]) => (
+                            <li key={name}>
+                                <PassedIcon size={14} aria-hidden="true" />
+                                <p>
+                                    <strong>{name}</strong> <span>{reason}</span>
+                                </p>
+                            </li>
+                        ))}
+                    </ul>
+                    <p className="pr-sidebar__runs">
+                        <SiteLink href={checks.runs.href}>{checks.runs.text}</SiteLink>
+                    </p>
+                </details>
             </section>
         </aside>
     );

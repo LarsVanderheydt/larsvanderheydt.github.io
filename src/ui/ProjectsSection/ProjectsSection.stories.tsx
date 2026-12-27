@@ -12,12 +12,9 @@ export default meta;
 export const Default: StoryObj<typeof ProjectsSection> = {
     play: async ({ canvas }) => {
         await expect(canvas.getByRole('heading', { level: 2, name: 'Projects' })).toBeVisible();
-        await expect(canvas.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(
-            cv.projects.items.map((p) => p.name),
+        await expect(canvas.getAllByRole('listitem').map((li) => li.textContent)).toEqual(
+            cv.projects.items.map((p) => p.name + p.cvLine),
         );
-        await expect(canvas.getByRole('link', { name: 'Read more about text-pulse' })).toHaveAttribute(
-            'href',
-            '/projects/text-pulse/',
-        );
+        await expect(canvas.getByRole('link', { name: 'text-pulse' })).toHaveAttribute('href', '/projects/text-pulse/');
     },
 };

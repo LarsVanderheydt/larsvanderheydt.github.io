@@ -84,6 +84,7 @@
     gap: 0.35rem;
     color: var(--wait);
     font-size: 0.8125rem;
+    grid-column: 2 / -1;
     font-weight: 600;
     white-space: nowrap;
 }
@@ -100,10 +101,48 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    margin-bottom: 0.5rem;
     color: var(--ok);
     font-size: 0.9375rem;
     font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.pr-sidebar__passed::-webkit-details-marker {
+    display: none;
+}
+
+/* The sidebar scrolls on a low screen and would cut off an outline outside it. */
+.pr-sidebar__passed:focus-visible {
+    outline-offset: -2px;
+}
+
+.pr-sidebar__passed::after {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    margin: -0.2rem 0.3rem 0 auto;
+    border: solid var(--muted);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+}
+
+.pr-sidebar__details[open] .pr-sidebar__passed {
+    margin-bottom: 0.5rem;
+}
+
+.pr-sidebar__details[open] .pr-sidebar__passed::after {
+    margin-top: 0.2rem;
+    transform: rotate(-135deg);
+}
+
+.pr-sidebar__runs {
+    padding-top: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.pr-sidebar__runs a:hover {
+    color: var(--accent);
 }
 
 .pr-sidebar__checks li {

@@ -95,6 +95,8 @@ export type Role = {
     title: string;
     period: string;
     summary: string;
+    // The PDF ends the summary with it; the CV page says it under skills instead.
+    pdfSummaryEnd?: string;
     details: string[];
 };
 
@@ -137,13 +139,24 @@ export type Home = {
     contact: { copy: string; copied: string; copyFailed: string };
     // The two files vite.config.ts writes from this content.
     agents: { title: string; body: string; summaryFile: string; cvFile: string };
-    sidebar: string;
+};
+
+// The CV read as a pull request; none of it is on the PDF.
+export type Review = {
+    label: string;
+    // The pill above the role in the CV's intro.
+    state: string;
     reviewers: {
         title: string;
         author: Reviewer & { href: string; linkLabel: string };
         team: Reviewer & { state: string };
     };
-    checks: { title: string; passed: string; href: string; reasons: Record<CheckName, string> };
+    checks: {
+        title: string;
+        passed: string;
+        runs: { text: string; href: string };
+        reasons: Record<CheckName, string>;
+    };
 };
 
 // Sentences with a name or number in them are split around it, since {@link unfilledPrompts} cannot look inside a function.
@@ -201,13 +214,12 @@ export type About = {
     };
 };
 
-export type SectionId = 'experience' | 'work' | 'projects' | 'strengths' | 'skills' | 'ai' | 'personal';
+export type SectionId = 'experience' | 'work' | 'projects' | 'strengths' | 'skills';
 
 export type Cv = {
     languageName: string;
     labels: {
         skipLink: string;
-        introduction: string;
         sections: string;
         topics: string;
         education: string;
@@ -245,21 +257,19 @@ export type Cv = {
     pitch: string;
     home: Home;
     about: About;
+    review: Review;
     intro: string;
     company: CompanyPage;
     email: string;
     links: { label: string; href: string }[];
     strengths: Strength[];
     work: Work[];
-    projects: { intro: string; items: Project[] };
-    ai: { intro: string; practices: { title: string; body: string }[] };
+    projects: { items: Project[] };
     roles: Role[];
-    // pdfLine is the group's one-line summary on the PDF.
-    skills: { group: string; pdfLine: string; items: Skill[] }[];
-    // School is optional because a secondary school entry reads fine on its track alone.
-    education: { school?: string; degree: string; period: string }[];
+    // pdfLine is the group's one-line summary on the PDF; the CV page prints the note after the skills' names.
+    skills: { group: string; pdfLine: string; note?: RichText; items: Skill[] }[];
+    education: { school: string; degree: string; period: string }[];
     languages: string[];
-    personal: { label: string; value: string; href?: string }[];
     pdf: CvPdf;
 };
 
