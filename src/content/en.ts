@@ -233,8 +233,8 @@ export const en: Cv = {
         intro: 'Four things I built and use myself: a design system, two trackers that show how a design system and UI text are used across a large codebase, and the setup I use to build software with AI agents. Each one replaces a guess with an answer, so a cleanup or a change can go ahead without risk.',
         items: [
             {
-                id: 'crew-ui',
-                name: '@crew/ui',
+                id: 'lsvt-ui',
+                name: '@lsvt/ui',
                 kind: 'Design system',
                 period: '2026',
                 what: 'A React component library with its own Storybook, tests and a rules page for every component, released as a versioned package.',
@@ -257,7 +257,7 @@ export const en: Cv = {
                         body: 'Each docs page lists the contrast of the component’s text on its fill in every theme, computed from the theme tokens.',
                     },
                 ],
-                fact: { value: '18', label: 'components, each with stories, tests and a rules page' },
+                fact: { value: '19', label: 'components, each with stories, tests and a rules page' },
                 tags: [
                     'React',
                     'TypeScript',
@@ -268,16 +268,16 @@ export const en: Cv = {
                 ],
                 screenshots: [
                     {
-                        src: '/projects/crew-ui-overview.png',
-                        alt: 'The @crew/ui overview in Storybook: coverage counts and a live render of each component',
-                        placeholder: 'Screenshot: the @crew/ui overview in Storybook',
+                        src: '/projects/lsvt-ui-overview.png',
+                        alt: 'The @lsvt/ui overview in Storybook: coverage counts and a live render of each component',
+                        placeholder: 'Screenshot: the @lsvt/ui overview in Storybook',
                         caption:
                             'The overview in Storybook: every component with a live render, and whether its docs page, rules, stories and tests are in place.',
                     },
                     {
-                        src: '/projects/crew-ui-button.png',
-                        alt: 'The Button docs page in the @crew/ui Storybook: the import line, the path to its agent rules file and a live example',
-                        placeholder: 'Screenshot: the Button docs page in the @crew/ui Storybook',
+                        src: '/projects/lsvt-ui-button.png',
+                        alt: 'The Button docs page in the @lsvt/ui Storybook: the import line, the path to its agent rules file and a live example',
+                        placeholder: 'Screenshot: the Button docs page in the @lsvt/ui Storybook',
                         caption:
                             'Button’s docs page: the import, its agent rules file, and the component in a real layout.',
                     },
@@ -633,7 +633,7 @@ export const en: Cv = {
         siteUrl: 'https://larsvanderheydt.github.io/',
         projects: {
             label: 'Projects',
-            line: 'A design system (@crew/ui), a design-system adoption tracker (ds-pulse) and a UI text usage tracker (text-pulse). More on',
+            line: 'A design system (@lsvt/ui), a design-system adoption tracker (ds-pulse) and a UI text usage tracker (text-pulse). More on',
         },
     },
 };

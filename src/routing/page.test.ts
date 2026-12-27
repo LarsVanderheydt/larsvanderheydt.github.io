@@ -9,7 +9,7 @@ describe('pageFromPath', () => {
         ['/tripletex/', 'company'],
         ['/tripletex', 'company'],
         ['/tripletex/index.html', 'company'],
-        ['/projects/crew-ui/', 'project:crew-ui'],
+        ['/projects/lsvt-ui/', 'project:lsvt-ui'],
         ['/projects/ds-pulse', 'project:ds-pulse'],
         ['/projects/text-pulse/index.html', 'project:text-pulse'],
         ['/projects/agent-review-pipeline/', 'project:agent-review-pipeline'],
@@ -24,7 +24,7 @@ describe('pageFromPath', () => {
         expect(Object.entries(pagePaths).map(([page, path]) => [page, pageFromPath(path)])).toEqual([
             ['cv', 'cv'],
             ['company', 'company'],
-            ['project:crew-ui', 'project:crew-ui'],
+            ['project:lsvt-ui', 'project:lsvt-ui'],
             ['project:ds-pulse', 'project:ds-pulse'],
             ['project:text-pulse', 'project:text-pulse'],
             ['project:agent-review-pipeline', 'project:agent-review-pipeline'],

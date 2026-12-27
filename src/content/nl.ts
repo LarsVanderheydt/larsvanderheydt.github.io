@@ -235,8 +235,8 @@ export const nl: Cv = {
         intro: 'Vier dingen die ik zelf bouwde en gebruik: een design system, twee trackers die tonen hoe een design system en UI-teksten gebruikt worden in een grote codebase, en de opzet waarmee ik software bouw met AI-agents. Elk ervan vervangt een gok door een antwoord, zodat een opkuis of een wijziging zonder risico kan doorgaan.',
         items: [
             {
-                id: 'crew-ui',
-                name: '@crew/ui',
+                id: 'lsvt-ui',
+                name: '@lsvt/ui',
                 kind: 'Design system',
                 period: '2026',
                 what: 'Een React-componentenbibliotheek met een eigen Storybook, tests en een regelpagina voor elke component, uitgebracht als package met een versienummer.',
@@ -259,7 +259,7 @@ export const nl: Cv = {
                         body: 'Elke docspagina toont het contrast van de tekst van de component op zijn achtergrond, in elk thema, berekend uit de thematokens.',
                     },
                 ],
-                fact: { value: '18', label: 'componenten, elk met stories, tests en een regelpagina' },
+                fact: { value: '19', label: 'componenten, elk met stories, tests en een regelpagina' },
                 tags: [
                     'React',
                     'TypeScript',
@@ -270,16 +270,16 @@ export const nl: Cv = {
                 ],
                 screenshots: [
                     {
-                        src: '/projects/crew-ui-overview.png',
-                        alt: 'Het overzicht van @crew/ui in Storybook: dekkingscijfers en een live weergave van elk component',
-                        placeholder: 'Screenshot: het overzicht van @crew/ui in Storybook',
+                        src: '/projects/lsvt-ui-overview.png',
+                        alt: 'Het overzicht van @lsvt/ui in Storybook: dekkingscijfers en een live weergave van elk component',
+                        placeholder: 'Screenshot: het overzicht van @lsvt/ui in Storybook',
                         caption:
                             'Het overzicht in Storybook: elk component met een live weergave, en of de docspagina, regels, stories en tests er zijn.',
                     },
                     {
-                        src: '/projects/crew-ui-button.png',
-                        alt: 'De docspagina van Button in de Storybook van @crew/ui: de importregel, het pad naar het regelbestand voor agents en een live voorbeeld',
-                        placeholder: 'Screenshot: de docspagina van Button in de Storybook van @crew/ui',
+                        src: '/projects/lsvt-ui-button.png',
+                        alt: 'De docspagina van Button in de Storybook van @lsvt/ui: de importregel, het pad naar het regelbestand voor agents en een live voorbeeld',
+                        placeholder: 'Screenshot: de docspagina van Button in de Storybook van @lsvt/ui',
                         caption:
                             'De docspagina van Button: de import, het regelbestand voor agents en het component in een echte layout.',
                     },
@@ -655,7 +655,7 @@ export const nl: Cv = {
         siteUrl: 'https://larsvanderheydt.github.io/',
         projects: {
             label: 'Projecten',
-            line: 'Een design system (@crew/ui), een tracker voor de adoptie van een design system (ds-pulse) en een tracker voor het gebruik van UI-teksten (text-pulse). Meer op',
+            line: 'Een design system (@lsvt/ui), een tracker voor de adoptie van een design system (ds-pulse) en een tracker voor het gebruik van UI-teksten (text-pulse). Meer op',
         },
     },
 };

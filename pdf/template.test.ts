@@ -38,9 +38,9 @@ describe('renderCvHtml', () => {
 
     it('ends the skills with one projects row that links to the site section, without screenshots', () => {
         expect(en).toContain(
-            '<dt>Projects</dt><dd>A design system (@crew/ui), a design-system adoption tracker (ds-pulse) and a UI text usage tracker (text-pulse). More on <a href="https://larsvanderheydt.github.io/#projects">larsvanderheydt.github.io/#projects</a></dd></dl>',
+            '<dt>Projects</dt><dd>A design system (@lsvt/ui), a design-system adoption tracker (ds-pulse) and a UI text usage tracker (text-pulse). More on <a href="https://larsvanderheydt.github.io/#projects">larsvanderheydt.github.io/#projects</a></dd></dl>',
         );
-        expect(nl).toContain('<dt>Projecten</dt><dd>Een design system (@crew/ui)');
+        expect(nl).toContain('<dt>Projecten</dt><dd>Een design system (@lsvt/ui)');
         expect(en).not.toContain('<img');
     });
 

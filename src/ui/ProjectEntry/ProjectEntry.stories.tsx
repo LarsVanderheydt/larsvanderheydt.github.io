@@ -4,31 +4,31 @@ import { expect, waitFor } from 'storybook/test';
 import { cvs } from '../../content/cv';
 import { ProjectEntry } from './ProjectEntry';
 
-const [crewUi, dsPulse, textPulse, pipeline] = cvs.en.projects.items;
-const { screenshots: crewUiShots } = crewUi;
+const [lsvtUi, dsPulse, textPulse, pipeline] = cvs.en.projects.items;
+const { screenshots: lsvtUiShots } = lsvtUi;
 const { screenshots: dsPulseShots } = dsPulse;
 const { screenshots: textPulseShots } = textPulse;
-if (!crewUiShots || !dsPulseShots || !textPulseShots) throw new Error('A screenshot project has no screenshots.');
+if (!lsvtUiShots || !dsPulseShots || !textPulseShots) throw new Error('A screenshot project has no screenshots.');
 const pipelineFlow = pipeline.flow;
 
 const meta: Meta<typeof ProjectEntry> = { title: 'UI/ProjectEntry', component: ProjectEntry };
 export default meta;
 
 export const WithoutNote: StoryObj<typeof ProjectEntry> = {
-    args: { project: crewUi },
+    args: { project: lsvtUi },
     play: async ({ canvas }) => {
         await expect(canvas.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
             'Why I built it',
             'How it works',
         ]);
         await expect(canvas.getAllByRole('term').map((t) => t.textContent)).toEqual([
-            ...(crewUi.fact ? [crewUi.fact.label] : []),
-            ...crewUi.how.map((p) => p.title),
+            ...(lsvtUi.fact ? [lsvtUi.fact.label] : []),
+            ...lsvtUi.how.map((p) => p.title),
         ]);
         await expect(canvas.getByRole('list', { name: 'Built with' })).toBeVisible();
         // The only links are the screenshots' full-size links.
         await expect(canvas.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(
-            crewUiShots.map((shot) => shot.src),
+            lsvtUiShots.map((shot) => shot.src),
         );
     },
 };
