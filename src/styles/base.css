@@ -125,6 +125,13 @@ a {
     font-variant-numeric: tabular-nums;
 }
 
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    margin-top: 0.25rem;
+}
+
 .project-link {
     color: var(--accent);
     font-weight: 500;

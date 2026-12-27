@@ -35,7 +35,7 @@ describe.each(languages)('cv content (%s)', (_, cv) => {
     });
 
     it('links only to https or mailto', () => {
-        const projectLinks = cv.projects.items.flatMap((p) => (p.link ? [p.link] : []));
+        const projectLinks = cv.projects.items.flatMap((p) => p.links ?? []);
         expect(
             [...cv.links, ...cv.company.sources, ...projectLinks].filter((l) => !l.href.startsWith('https://')),
         ).toEqual([]);
@@ -55,8 +55,8 @@ describe.each(languages)('cv content (%s)', (_, cv) => {
         expect(cv.projects.items.filter((p) => p.how.length < 2 || p.how.length > 5)).toEqual([]);
     });
 
-    it('gives every project either a public link or a note on why there is none', () => {
-        expect(cv.projects.items.filter((p) => (p.link === undefined) === (p.note === undefined))).toEqual([]);
+    it('gives every project either public links or a note on why there are none', () => {
+        expect(cv.projects.items.filter((p) => !p.links?.length === (p.note === undefined))).toEqual([]);
     });
 
     it('gives every project a flow or at least one screenshot, each screenshot with a caption', () => {
@@ -104,7 +104,7 @@ const shape = (cv: Cv): unknown => ({
         p.screenshots?.map((shot) => [shot.src, shot.caption !== undefined]),
         p.flow?.steps.map((step) => step.owner),
         p.flow?.loop && [p.flow.loop.from, p.flow.loop.to],
-        p.link?.href,
+        p.links?.map((link) => link.href),
         p.note !== undefined,
     ]),
     skills: cv.skills.map((s) => [s.items.length, s.pdfLine !== '']),
@@ -172,7 +172,7 @@ describe('unfilledPrompts', () => {
                 t: '[1, 2]',
             }),
         ).toEqual([]);
-        expect(unfilledPrompts({ why: 'Why: a reason', count: 18, link: undefined })).toEqual([]);
+        expect(unfilledPrompts({ why: 'Why: a reason', count: 18, links: undefined })).toEqual([]);
     });
 });
 

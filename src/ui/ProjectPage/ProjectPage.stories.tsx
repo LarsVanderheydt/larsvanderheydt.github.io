@@ -15,6 +15,10 @@ export const LsvtUi: StoryObj<typeof ProjectPage> = {
         await expect(canvas.getByRole('heading', { level: 2, name: '@lsvt/ui' })).toBeVisible();
         await expect(canvas.getByRole('link', { name: '← Back to the CV' })).toHaveAttribute('href', '/#projects');
         await expect(canvas.getAllByRole('link', { name: 'Browse the components in Storybook' })).toHaveLength(1);
+        await expect(canvas.getByRole('link', { name: 'See the package on npm' })).toHaveAttribute(
+            'href',
+            'https://www.npmjs.com/package/@lsvt/ui',
+        );
     },
 };
 

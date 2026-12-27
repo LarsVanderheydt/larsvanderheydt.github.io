@@ -43,13 +43,6 @@
     font-variant-numeric: tabular-nums;
 }
 
-.project-summary__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.75rem;
-    margin-top: 0.25rem;
-}
-
 @media (max-width: 56rem) {
     .project-summary {
         grid-template-columns: 1fr;

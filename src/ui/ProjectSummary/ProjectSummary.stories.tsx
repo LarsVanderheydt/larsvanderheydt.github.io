@@ -9,7 +9,7 @@ const [lsvtUi, dsPulse, , pipeline] = cvs.en.projects.items;
 const meta: Meta<typeof ProjectSummary> = { title: 'UI/ProjectSummary', component: ProjectSummary };
 export default meta;
 
-export const WithPublicLink: StoryObj<typeof ProjectSummary> = {
+export const WithPublicLinks: StoryObj<typeof ProjectSummary> = {
     args: { project: lsvtUi },
     play: async ({ canvas }) => {
         await expect(canvas.getByRole('heading', { name: '@lsvt/ui' })).toBeVisible();
@@ -17,10 +17,11 @@ export const WithPublicLink: StoryObj<typeof ProjectSummary> = {
             'href',
             '/projects/lsvt-ui/',
         );
-        await expect(canvas.getByRole('link', { name: lsvtUi.link?.label })).toHaveAttribute(
-            'href',
+        await expect(canvas.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual([
+            '/projects/lsvt-ui/',
             'https://larsvanderheydt.github.io/storybook/',
-        );
+            'https://www.npmjs.com/package/@lsvt/ui',
+        ]);
         await expect(canvas.getAllByRole('img').map((img) => img.getAttribute('alt'))).toEqual([
             lsvtUi.screenshots?.[0].alt,
         ]);

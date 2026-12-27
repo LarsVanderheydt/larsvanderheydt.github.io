@@ -239,7 +239,7 @@ export const nl: Cv = {
                 name: '@lsvt/ui',
                 kind: 'Design system',
                 period: '2026',
-                what: 'Een React-componentenbibliotheek met een eigen Storybook, tests en een regelpagina voor elke component, uitgebracht als package met een versienummer.',
+                what: 'Een React-componentenbibliotheek met een eigen Storybook, tests en een regelpagina voor elke component, gepubliceerd op npm onder de MIT-licentie.',
                 why: 'Ik wilde een plek om te testen hoe een design system moet werken als de code grotendeels met een AI-assistent geschreven wordt. Een assistent kan geen collega vragen wanneer je een component gebruikt, dus elk component krijgt een pagina met regels, en een linter bewaakt de meeste daarvan.',
                 how: [
                     {
@@ -284,10 +284,13 @@ export const nl: Cv = {
                             'De docspagina van Button: de import, het regelbestand voor agents en het component in een echte layout.',
                     },
                 ],
-                link: {
-                    label: 'Blader door de componenten in Storybook',
-                    href: 'https://larsvanderheydt.github.io/storybook/',
-                },
+                links: [
+                    {
+                        label: 'Blader door de componenten in Storybook',
+                        href: 'https://larsvanderheydt.github.io/storybook/',
+                    },
+                    { label: 'Bekijk het package op npm', href: 'https://www.npmjs.com/package/@lsvt/ui' },
+                ],
             },
             {
                 id: 'ds-pulse',

@@ -237,7 +237,7 @@ export const en: Cv = {
                 name: '@lsvt/ui',
                 kind: 'Design system',
                 period: '2026',
-                what: 'A React component library with its own Storybook, tests and a rules page for every component, released as a versioned package.',
+                what: 'A React component library with its own Storybook, tests and a rules page for every component, published on npm under the MIT licence.',
                 why: 'I wanted a place to test how a design system should work when the code is mostly written with an AI assistant. An assistant can’t ask a colleague when to use a component, so each one ships a rules page, and a linter enforces most rules.',
                 how: [
                     {
@@ -282,10 +282,13 @@ export const en: Cv = {
                             'Button’s docs page: the import, its agent rules file, and the component in a real layout.',
                     },
                 ],
-                link: {
-                    label: 'Browse the components in Storybook',
-                    href: 'https://larsvanderheydt.github.io/storybook/',
-                },
+                links: [
+                    {
+                        label: 'Browse the components in Storybook',
+                        href: 'https://larsvanderheydt.github.io/storybook/',
+                    },
+                    { label: 'See the package on npm', href: 'https://www.npmjs.com/package/@lsvt/ui' },
+                ],
             },
             {
                 id: 'ds-pulse',

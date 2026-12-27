@@ -32,17 +32,16 @@ export function ProjectSummary({ project }: Props) {
                         <strong>{project.fact.value}</strong> {project.fact.label}
                     </p>
                 )}
-                <p className="project-summary__links">
+                <p className="project-links">
                     <a className="project-link" href={pagePaths[`project:${project.id}`]}>
                         {labels.readMore} {project.name} <span aria-hidden="true">→</span>
                     </a>
-                    {project.link ? (
-                        <a className="project-link" href={project.link.href}>
-                            {project.link.label} <span aria-hidden="true">→</span>
+                    {project.links?.map((link) => (
+                        <a key={link.href} className="project-link" href={link.href}>
+                            {link.label} <span aria-hidden="true">→</span>
                         </a>
-                    ) : (
-                        <span className="project-note">{project.note}</span>
-                    )}
+                    ))}
+                    {project.note && <span className="project-note">{project.note}</span>}
                 </p>
             </div>
             {shot && <Screenshot {...shot} caption={undefined} size="small" />}

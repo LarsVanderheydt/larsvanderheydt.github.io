@@ -27,11 +27,13 @@ export function ProjectPage({ id }: Props) {
                     {project.kind} · {project.period}
                 </p>
                 <p className="company__lead">{project.what}</p>
-                {project.link && (
-                    <p>
-                        <a className="project-link" href={project.link.href}>
-                            {project.link.label} <span aria-hidden="true">→</span>
-                        </a>
+                {project.links && (
+                    <p className="project-links">
+                        {project.links.map((link) => (
+                            <a key={link.href} className="project-link" href={link.href}>
+                                {link.label} <span aria-hidden="true">→</span>
+                            </a>
+                        ))}
                     </p>
                 )}
             </section>

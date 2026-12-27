@@ -74,8 +74,8 @@ export type Project = {
     flow?: Flow;
     // The CV shows only the first, small; the project page shows them all. A project without any needs a flow.
     screenshots?: [ScreenshotContent, ...ScreenshotContent[]];
-    // A public link, or a note on why there is none.
-    link?: { label: string; href: string };
+    // Public links, or a note on why there are none.
+    links?: { label: string; href: string }[];
     note?: string;
 };
 
