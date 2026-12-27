@@ -20,7 +20,7 @@ export const WithPublicLinks: StoryObj<typeof ProjectSummary> = {
         await expect(canvas.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual([
             '/projects/lsvt-ui/',
             'https://larsvanderheydt.github.io/storybook/',
-            'https://www.npmjs.com/package/@lsvt/ui',
+            'https://github.com/LarsVanderheydt/lsvt-ui',
         ]);
         await expect(canvas.getAllByRole('img').map((img) => img.getAttribute('alt'))).toEqual([
             lsvtUi.screenshots?.[0].alt,

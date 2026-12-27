@@ -289,7 +289,7 @@ export const nl: Cv = {
                         label: 'Blader door de componenten in Storybook',
                         href: 'https://larsvanderheydt.github.io/storybook/',
                     },
-                    { label: 'Bekijk het package op npm', href: 'https://www.npmjs.com/package/@lsvt/ui' },
+                    { label: 'Bekijk het package op GitHub', href: 'https://github.com/LarsVanderheydt/lsvt-ui' },
                 ],
             },
             {
