@@ -142,6 +142,13 @@ a {
     font-size: 0.9375rem;
 }
 
+/* Shared by PlacesSection and BoardGames. */
+.section-intro {
+    max-width: 44rem;
+    margin-bottom: 1.5rem;
+    color: var(--muted);
+}
+
 /* Used by ProjectList: title left, text right. */
 .row-list li {
     display: grid;

@@ -14,6 +14,10 @@
     line-height: 1.6;
 }
 
+.about-page__games {
+    padding-top: 2rem;
+}
+
 @media (max-width: 56rem) {
     .about-page {
         padding-top: 1rem;

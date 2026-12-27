@@ -185,6 +185,7 @@ export const nl: Cv = {
             waterloo: 'België',
         },
         livedNotes: { ostend: 'hier ben ik opgegroeid', oslo: 'hier woon ik sinds 2022' },
+        photo: 'foto',
         favouriteSpot: {
             place: 'oslo',
             name: 'Spilloteket',

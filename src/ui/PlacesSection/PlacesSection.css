@@ -1,0 +1,33 @@
+.places {
+    display: grid;
+    grid-template-columns: minmax(0, 40fr) minmax(0, 28fr);
+    gap: 4rem;
+    align-items: start;
+    padding-top: 0.75rem;
+}
+
+.places__now {
+    min-height: 1.6rem;
+    margin-top: 0.5rem;
+    font-weight: 600;
+}
+
+.places__now:empty {
+    display: none;
+}
+
+.places__spot {
+    margin-top: 0.75rem;
+}
+
+.places__spot h3 {
+    font-size: 1rem;
+    font-weight: 650;
+}
+
+@media (max-width: 56rem) {
+    .places {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+}

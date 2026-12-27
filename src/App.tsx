@@ -54,7 +54,7 @@ export function App() {
             {page === 'home' ? (
                 <HomePage />
             ) : page === 'about' ? (
-                <AboutPage />
+                <AboutPage theme={theme} lang={lang} />
             ) : projectId ? (
                 <ProjectPage id={projectId} />
             ) : (
@@ -71,26 +71,26 @@ export function App() {
                             <CompanyPage />
                         </div>
                     ) : (
-                        <>
-                            <div className="layout page">
-                                <SideNav />
-                                <main id="main" className="layout__main">
-                                    <ExperienceSection />
-                                    <WorkSection />
-                                    <ProjectsSection />
-                                    <StrengthsSection />
-                                    <SkillsSection />
-                                </main>
-                                <PrSidebar label={label} reviewers={reviewers} checks={checks} />
-                            </div>
-                            <div className="contact-end page">
-                                <ContactSection />
-                            </div>
-                        </>
+                        <div className="layout page">
+                            <SideNav />
+                            <main id="main" className="layout__main">
+                                <ExperienceSection />
+                                <WorkSection />
+                                <ProjectsSection />
+                                <StrengthsSection />
+                                <SkillsSection />
+                            </main>
+                            <PrSidebar label={label} reviewers={reviewers} checks={checks} />
+                        </div>
                     )}
                 </>
             )}
-            <Footer hasLinks={page !== 'home' && page !== 'cv'} />
+            {(page === 'about' || page === 'cv') && (
+                <div className="contact-end page">
+                    <ContactSection />
+                </div>
+            )}
+            <Footer hasLinks={page === 'company' || projectId !== null} />
         </CvContext>
     );
 }

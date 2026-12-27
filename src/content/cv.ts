@@ -197,6 +197,8 @@ export type About = {
     countries: Record<PlaceId, string>;
     // Beside the name in the list, for the places Lars has lived.
     livedNotes: { ostend: string; oslo: string };
+    // The button beside a place that has a photo.
+    photo: string;
     favouriteSpot: { place: PlaceId; name: string; note: string; text: string };
     trips: {
         // `and` leads up to `back`, the button for the last step of the loop.

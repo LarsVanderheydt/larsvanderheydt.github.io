@@ -1,0 +1,97 @@
+.board-games__favourites {
+    counter-reset: game;
+}
+
+.board-games__favourites li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 33fr) minmax(0, 34fr);
+    gap: 0 1.5rem;
+    align-items: baseline;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--line);
+    counter-increment: game;
+}
+
+.board-games__favourites li:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.board-games__favourites li::before,
+.board-games__favourites h3 {
+    font: 650 1.75rem/1.2 var(--font-sans);
+    letter-spacing: -0.025em;
+}
+
+.board-games__favourites li::before {
+    content: counter(game);
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+.board-games__favourites p {
+    font-size: 1.0625rem;
+}
+
+.board-games__link {
+    text-decoration-color: var(--muted);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+}
+
+.board-games__link:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+}
+
+.board-games__collection {
+    margin-top: 1rem;
+}
+
+.board-games__other-title {
+    margin-top: 4rem;
+    font: 500 1.25rem/1.45 var(--font-sans);
+}
+
+.board-games__others {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 0.25rem 3rem;
+    justify-content: start;
+    margin-top: 0.75rem;
+    font-weight: 600;
+}
+
+.board-games__others .board-games__link {
+    display: inline-block;
+    padding-block: 0.2rem;
+}
+
+@media (max-width: 56rem) {
+    .board-games__favourites li {
+        grid-template-columns: 1.5rem minmax(0, 1fr);
+        gap: 0.35rem 0.5rem;
+    }
+
+    .board-games__favourites li::before,
+    .board-games__favourites h3 {
+        font-size: 1.375rem;
+    }
+
+    .board-games__favourites p {
+        grid-column: 2;
+    }
+
+    .board-games__other-title {
+        font-size: 1.125rem;
+    }
+
+    .board-games__others {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .board-games__others .board-games__link {
+        padding-block: 0.45rem;
+    }
+}
