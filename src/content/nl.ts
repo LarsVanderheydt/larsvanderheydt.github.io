@@ -184,13 +184,13 @@ export const nl: Cv = {
             tromso: 'Noorwegen',
             waterloo: 'België',
         },
-        livedNotes: { ostend: 'hier ben ik opgegroeid', oslo: 'hier woon ik sinds 2022' },
+        livedNotes: { ostend: 'opgegroeid', oslo: 'hier woon ik sinds 2022' },
         photo: 'foto',
         favouriteSpot: {
             place: 'oslo',
             name: 'Spilloteket',
             note: 'favoriete plek',
-            text: 'Mijn favoriete plek in Oslo. Ik zit er regelmatig met vrienden, om een pint te drinken en ons vast te bijten in nieuwe spellen.',
+            text: 'Mijn favoriete plek in Oslo. Ik zit er regelmatig met vrienden. We drinken een pint en storten ons op nieuwe spellen.',
         },
         trips: {
             west: {
@@ -230,8 +230,8 @@ export const nl: Cv = {
             title: 'Bordspellen',
             intro: 'Mijn grootste hobby. Dit zijn mijn vijf favorieten, en waarom.',
             why: {
-                'dune-uprising': 'Elke kleine beslissing telt. Je moet streng kiezen wat je wilt doen.',
-                seti: 'Heel veel halen uit heel weinig geeft zoveel voldoening. Er zijn verschillende manieren om te winnen en je valt elkaar niet rechtstreeks aan, maar iedereen verandert het bord, dus je moet je plan kunnen omgooien.',
+                'dune-uprising': 'Elke kleine beslissing telt. Je moet heel bewust kiezen wat je doet.',
+                seti: 'Met heel weinig toch veel bereiken: dat geeft enorm veel voldoening. Er zijn verschillende manieren om te winnen en je valt elkaar niet rechtstreeks aan, maar iedereen verandert het bord, dus je moet je plan kunnen omgooien.',
                 'castles-of-burgundy':
                     'Ontspannend, en je bent er vlot mee weg. Deze editie is ook nog eens prachtig gemaakt.',
                 harmonies:
@@ -349,7 +349,7 @@ export const nl: Cv = {
                 'Native locators en wachten op toestand in plaats van vaste timeouts.',
                 'Externe systemen zijn gemockt, zodat een test niet faalt omdat andermans sandbox plat ligt.',
             ],
-            proof: 'Het aantal overgeslagen tests in de Playwright-suite van de kernapp daalde van 36 naar 9: de meeste zijn gerepareerd en draaien weer, enkele zijn in overleg met het eigen team geschrapt.',
+            proof: 'Het aantal overgeslagen tests in de Playwright-suite van de kernapp daalde van 36 naar 9: de meeste zijn gerepareerd en draaien weer, enkele zijn geschrapt in overleg met het team dat ze beheert.',
         },
         {
             title: 'Eén gedeelde setup in plaats van copy-paste',
@@ -479,17 +479,17 @@ export const nl: Cv = {
                 kind: 'Design system',
                 period: '2026',
                 home: {
-                    lead: 'Zo vind ik dat een bedrijf zijn design system moet bouwen: met een duidelijke mening, maar flexibel. Het team achter het design system heeft het laatste woord, zodat de hele app één geheel blijft.',
+                    lead: 'Hoe een bedrijf volgens mij zijn design system moet bouwen: met duidelijke keuzes, maar flexibel. Het team achter het design system heeft het laatste woord, zodat de hele app één geheel blijft.',
                     body: [
                         'Ik wilde testen hoe dat werkt als de code grotendeels met een AI-assistent geschreven wordt. Een assistent kan geen collega vragen wanneer je een component gebruikt, dus elke component krijgt een pagina met regels, en een linter bewaakt de meeste daarvan.',
                     ],
                     link: 'Hoe @lsvt/ui werkt',
                 },
-                cvLine: 'React-componentenbibliotheek op npm, met een regelpagina voor elke component.',
-                what: 'Een React-componentenbibliotheek met een eigen Storybook, tests en een regelpagina voor elke component, gepubliceerd op npm onder de MIT-licentie.',
+                cvLine: 'React-componentenbibliotheek op npm, met een pagina met regels voor elke component.',
+                what: 'Een React-componentenbibliotheek met een eigen Storybook, tests en een pagina met regels voor elke component, gepubliceerd op npm onder de MIT-licentie.',
                 how: [
                     {
-                        title: 'Eén regelpagina per component',
+                        title: 'Eén pagina met regels per component',
                         body: 'Elke pagina zegt wanneer je de component gebruikt, wanneer niet, en welk label hij krijgt. De regels zitten in elke release, dus een app leest de regels van de versie die ze installeerde.',
                     },
                     {
@@ -546,7 +546,7 @@ export const nl: Cv = {
                 home: {
                     lead: 'Hoe weet het team achter een design system of het goed bezig is?',
                     body: [
-                        'ds-pulse leest de git-geschiedenis en telt waar elke component gebruikt wordt, en waar mensen eromheen werken. Omdat het de volledige geschiedenis leest, zie je of een component een tijd gebruikt is en daarna niet meer, of nooit gebruikt is.',
+                        'ds-pulse leest de git-geschiedenis en telt waar elke component gebruikt wordt, en waar mensen hem omzeilen. Omdat het de volledige geschiedenis leest, zie je of een component een tijd gebruikt is en daarna niet meer, of nooit gebruikt is.',
                         'Elk cijfer is een query op opgeslagen data. Geen enkel AI-model berekent of scoort iets, dus dezelfde geschiedenis geeft altijd hetzelfde antwoord.',
                     ],
                     link: 'Hoe ds-pulse werkt',
@@ -603,9 +603,9 @@ export const nl: Cv = {
                 kind: 'Analyse van UI-teksten',
                 period: '2026',
                 home: {
-                    lead: 'Niemand durft een tekstsleutel te verwijderen: misschien wordt hij pas tijdens het draaien uit stukken samengesteld. Dus stapelt ongebruikte tekst zich op, en ze wordt nog altijd vertaald.',
+                    lead: 'Niemand durft een tekstsleutel te verwijderen: misschien stelt de code hem pas in runtime samen. Zo stapelt ongebruikte tekst zich op, en die wordt nog altijd vertaald.',
                     body: [
-                        'text-pulse toont waar elke sleutel gebruikt, geïmporteerd of samengesteld wordt, en zegt van elke ongebruikte sleutel of je hem veilig kunt verwijderen of eerst moet nakijken. Het telt ook de plaatsen die geen enkele tool kan lezen, zodat je weet hoe ver je dat oordeel kunt vertrouwen.',
+                        'text-pulse toont waar elke sleutel gebruikt, geïmporteerd of samengesteld wordt, en zegt van elke ongebruikte sleutel of je hem veilig kunt verwijderen of eerst moet nakijken. Het telt ook de plaatsen die geen enkele tool kan lezen, zodat je weet in hoeverre je dat oordeel kunt vertrouwen.',
                     ],
                     link: 'Hoe text-pulse werkt',
                 },
@@ -646,14 +646,14 @@ export const nl: Cv = {
                 kind: 'AI-ontwikkelworkflow',
                 period: '2026',
                 home: {
-                    lead: 'Hoe ik met AI-codeeragents werk. Code die niemand gecontroleerd heeft, is een risico, geen winst.',
+                    lead: 'Hoe ik werk met AI-agents die code schrijven. Code die niemand gecontroleerd heeft, is een risico, geen winst.',
                     body: [
-                        'Ik wilde de snelheid, maar ook de controle over mijn werk houden. Daarom start alles met een briefing die ik zelf schrijf, en lees ik de diff na voor er iets gemerged wordt. Als de opzet iets fout doet, pas ik de opzet aan, zodat dezelfde fout niet terugkomt.',
+                        'Ik wilde sneller werken zonder de controle te verliezen. Daarom start alles met een briefing die ik zelf schrijf, en lees ik de diff na voor er iets gemerged wordt. Gaat er iets mis in de opzet, dan pas ik die aan, zodat dezelfde fout niet terugkomt.',
                     ],
                     link: 'Hoe de pipeline werkt',
                 },
-                cvLine: 'Mijn eigen opzet om software te bouwen met AI-codeeragents.',
-                what: 'Mijn eigen opzet om software te bouwen met AI-codeeragents. Ik schrijf de briefing; agents maken een plan, bouwen en proberen de wijziging kapot te maken; er wordt niets gemerged voor de checks slagen en ik het nagelezen heb.',
+                cvLine: 'Mijn eigen opzet om software te bouwen met AI-agents die code schrijven.',
+                what: 'Mijn eigen opzet om software te bouwen met AI-agents die code schrijven. Ik schrijf de briefing; agents maken een plan, bouwen en proberen de wijziging kapot te maken; er wordt niets gemerged voor de checks slagen en ik het nagelezen heb.',
                 how: [
                     {
                         title: 'Een briefing, dan een plan',
