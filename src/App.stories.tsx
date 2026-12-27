@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, waitFor } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 
 import { App } from './App';
 import { cvs } from './content/cv';
@@ -45,7 +45,10 @@ export const Home: Story = {
         // A link to the open page keeps the language.
         await userEvent.click(canvas.getByRole('link', { name: cvs.nl.name }));
         await expect(address()).toBe('/?lang=nl');
-        await expect(canvas.getByRole('link', { name: 'Projecten' })).toHaveAttribute('href', '#projects');
+        await expect(within(canvas.getByRole('banner')).getByRole('link', { name: 'Projecten' })).toHaveAttribute(
+            'href',
+            '#projects',
+        );
 
         await userEvent.click(canvas.getByRole('button', { name: 'English' }));
         await expect(canvas.getByRole('heading', { level: 1, name: cvs.en.home.headline })).toBeVisible();
@@ -53,7 +56,7 @@ export const Home: Story = {
 };
 
 export const About: Story = {
-    beforeEach: at('/about/'),
+    beforeEach: at('/about/?lang=en'),
     play: async ({ canvas }) => {
         await expect(canvas.getByRole('heading', { level: 1, name: cvs.en.about.title })).toBeVisible();
         await expect(document.title).toBe(cvs.en.about.meta.title);
@@ -61,7 +64,7 @@ export const About: Story = {
 };
 
 export const Cv: Story = {
-    beforeEach: at('/cv/'),
+    beforeEach: at('/cv/?lang=en'),
     play: async ({ canvas }) => {
         await expect(canvas.getByRole('main')).toBeVisible();
         await expect(canvas.getByRole('navigation', { name: 'Sections' })).toBeVisible();
