@@ -507,7 +507,7 @@ export const en: Cv = {
                         alt: 'The @lsvt/ui overview in Storybook: coverage counts and a live render of each component',
                         placeholder: 'Screenshot: the @lsvt/ui overview in Storybook',
                         caption:
-                            'The overview in Storybook: every component with a live render, and whether its docs page, rules, stories and tests are in place.',
+                            'The overview in Storybook: every component with a live render, and whether its docs page, rules, stories and tests are in place. Its 23 are the 22 components and UiProvider, which an app wraps around them.',
                     },
                     {
                         src: '/projects/lsvt-ui-button.png',

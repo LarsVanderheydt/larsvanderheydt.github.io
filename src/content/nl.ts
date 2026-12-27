@@ -519,7 +519,7 @@ export const nl: Cv = {
                         alt: 'Het overzicht van @lsvt/ui in Storybook: dekkingscijfers en een live weergave van elke component',
                         placeholder: 'Screenshot: het overzicht van @lsvt/ui in Storybook',
                         caption:
-                            'Het overzicht in Storybook: elke component met een live weergave, en of de docspagina, regels, stories en tests er zijn.',
+                            'Het overzicht in Storybook: elke component met een live weergave, en of de docspagina, regels, stories en tests er zijn. De 23 daar zijn de 22 componenten en UiProvider, die een app eromheen zet.',
                     },
                     {
                         src: '/projects/lsvt-ui-button.png',
