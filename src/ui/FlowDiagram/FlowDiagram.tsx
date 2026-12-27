@@ -4,7 +4,8 @@ import type { CSSProperties } from 'react';
 import type { Flow } from '../../content/cv';
 import './FlowDiagram.css';
 
-type Props = Flow;
+// The title is one level under the heading the flow stands below.
+type Props = Flow & { titleLevel?: 2 | 3 };
 
 type CssVars = Record<`--${string}`, number>;
 
@@ -12,14 +13,15 @@ type CssVars = Record<`--${string}`, number>;
 const cssVars = (vars: CssVars): CSSProperties => vars;
 
 // The owner is named in words on every step; the dot and the fill only repeat it. Dots and the loop line are decorative.
-export function FlowDiagram({ title, steps, loop, caption }: Props) {
+export function FlowDiagram({ title, steps, loop, caption, titleLevel = 3 }: Props) {
+    const Title = `h${titleLevel}` as const;
     const titleId = useId();
 
     return (
         <figure className="flow" style={cssVars({ '--steps': steps.length })}>
-            <h3 className="flow__title" id={titleId}>
+            <Title className="flow__title" id={titleId}>
                 {title}
-            </h3>
+            </Title>
             <ol className="flow__steps" aria-labelledby={titleId}>
                 {steps.map((step) => (
                     <li key={step.name} className={`flow__step flow__step--${step.owner}`}>

@@ -36,13 +36,8 @@
     text-decoration: none;
 }
 
-.side-nav__links a:hover,
-.side-nav__links a[aria-current] {
+.side-nav__links a:hover {
     color: var(--text);
-}
-
-.side-nav__links a[aria-current] {
-    font-weight: 500;
 }
 
 @media (max-width: 56rem) {

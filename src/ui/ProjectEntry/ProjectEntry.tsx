@@ -24,7 +24,7 @@ export function ProjectEntry({ project }: Props) {
 
     return (
         <article className="project-entry" aria-label={project.name}>
-            {project.flow && <FlowDiagram {...project.flow} />}
+            {project.flow && <FlowDiagram {...project.flow} titleLevel={2} />}
             {first && (
                 <div className="project-entry__shots">
                     <Screenshot {...first} enlarge={enlarge(first)} />
@@ -38,23 +38,17 @@ export function ProjectEntry({ project }: Props) {
                 </div>
             )}
             <ScreenshotDialog shots={viewable} index={open} onIndexChange={setOpen} onClose={() => setOpen(null)} />
-            <div className="project-entry__cols">
-                <div className="project-entry__col">
-                    <h3>{labels.projectWhy}</h3>
-                    <p className="project-entry__why">{project.why}</p>
-                    {project.fact && <StatList stats={[project.fact]} />}
-                </div>
-                <div className="project-entry__col">
-                    <h3>{labels.projectHow}</h3>
-                    <dl className="project-entry__points">
-                        {project.how.map((point) => (
-                            <div key={point.title}>
-                                <dt>{point.title}</dt>
-                                <dd>{point.body}</dd>
-                            </div>
-                        ))}
-                    </dl>
-                </div>
+            {project.fact && <StatList stats={[project.fact]} />}
+            <div className="project-entry__how">
+                <h2>{labels.projectHow}</h2>
+                <dl className="project-entry__points">
+                    {project.how.map((point) => (
+                        <div key={point.title}>
+                            <dt>{point.title}</dt>
+                            <dd>{point.body}</dd>
+                        </div>
+                    ))}
+                </dl>
             </div>
             <div className="project-entry__foot">
                 <ul className="tags" aria-label={labels.builtWith}>

@@ -17,16 +17,13 @@ const headings = (canvasElement: HTMLElement): (string | null)[] =>
 export const Default: StoryObj<typeof HomePage> = {
     play: async ({ canvas, canvasElement }) => {
         await expect(canvas.getByRole('heading', { level: 1, name: cvs.en.home.headline })).toBeVisible();
-        await expect(headings(canvasElement)).toEqual([
-            'Projects',
-            'Do and don’t',
-            'Contact',
-            'For agents',
-            'Reviewers',
-            'Checks',
-        ]);
+        await expect(headings(canvasElement)).toEqual(['Projects', 'Do and don’t', 'Contact', 'For agents']);
         await expect(canvas.getByRole('region', { name: 'Projects' })).toHaveAttribute('id', 'projects');
         await expect(canvas.getByRole('region', { name: 'Contact' })).toHaveAttribute('id', 'contact');
+        await expect(canvas.getByRole('link', { name: 'Based in Oslo, moving to Flanders' })).toHaveAttribute(
+            'href',
+            '/about/',
+        );
         await expect(canvas.getByRole('link', { name: 'Read my CV' })).toHaveAttribute('href', '/cv/');
         await expect(canvas.getByRole('link', { name: '/llms.txt' })).toHaveAttribute('href', '/llms.txt');
         await expect(canvas.getByRole('link', { name: '/cv.md' })).toHaveAttribute('href', '/cv.md');
@@ -37,20 +34,13 @@ export const Dutch: StoryObj<typeof HomePage> = {
     globals: { lang: 'nl' },
     play: async ({ canvas, canvasElement }) => {
         await expect(canvas.getByRole('heading', { level: 1, name: cvs.nl.home.headline })).toBeVisible();
-        await expect(headings(canvasElement)).toEqual([
-            'Projecten',
-            'Wel en niet',
-            'Contact',
-            'Voor agents',
-            'Reviewers',
-            'Checks',
-        ]);
+        await expect(headings(canvasElement)).toEqual(['Projecten', 'Wel en niet', 'Contact', 'Voor agents']);
     },
 };
 
 export const Light: StoryObj<typeof HomePage> = {
     globals: { theme: 'light' },
     play: async ({ canvas }) => {
-        await expect(canvas.getByText('Review requested')).toBeVisible();
+        await expect(canvas.getByRole('heading', { level: 3, name: 'Agent review pipeline' })).toBeVisible();
     },
 };

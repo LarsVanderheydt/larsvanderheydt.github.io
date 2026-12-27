@@ -21,7 +21,6 @@ export const nl: Cv = {
         about: 'Over mij',
         cv: 'Cv',
         backToProjects: 'Terug naar de projecten',
-        projectWhy: 'Waarom ik het bouwde',
         projectHow: 'Hoe het werkt',
         builtWith: 'Gebouwd met',
         readMore: 'Meer over',
@@ -57,7 +56,9 @@ export const nl: Cv = {
         intro: [
             'Ik werk aan het deel van software dat je pas opmerkt als het misloopt: de checks voor een merge, tests die elke keer hetzelfde antwoord geven, foutmeldingen die je begrijpt. Daarnaast bouw ik ',
             { text: 'een design system', href: '/projects/lsvt-ui/' },
-            ' en tools die vragen over een codebase beantwoorden op basis van de eigen geschiedenis. Ik woon in Oslo en verhuis naar Vlaanderen.',
+            ' en tools die vragen over een codebase beantwoorden op basis van de eigen geschiedenis. ',
+            { text: 'Ik woon in Oslo en verhuis naar Vlaanderen', href: '/about/' },
+            '.',
         ],
         dialog: {
             question: 'Software engineer. Wil je het cv?',
@@ -108,7 +109,7 @@ export const nl: Cv = {
         contact: { copy: 'Kopieer adres', copied: 'Gekopieerd', copyFailed: 'Kopiëren mislukt, selecteer het adres' },
         agents: {
             title: 'Voor agents',
-            body: 'Lees je deze site met een taalmodel? In deze twee bestanden staan dezelfde feiten als platte tekst, in het Engels.',
+            body: 'Lees je deze site met een taalmodel? In deze twee bestanden staan mijn cv en een korte tekst over elk project, als platte tekst en in het Engels.',
             summaryFile: 'Een korte samenvatting, met links.',
             cvFile: 'Het volledige cv.',
         },
@@ -474,9 +475,15 @@ export const nl: Cv = {
                 name: '@lsvt/ui',
                 kind: 'Design system',
                 period: '2026',
-                line: 'Zo vind ik dat een bedrijf zijn design system moet bouwen: met een duidelijke mening, maar flexibel. Het team achter het design system heeft het laatste woord, zodat de hele app één geheel blijft. Het is een React-bibliotheek op npm, met regels en lintchecks voor elke component.',
+                home: {
+                    lead: 'Zo vind ik dat een bedrijf zijn design system moet bouwen: met een duidelijke mening, maar flexibel. Het team achter het design system heeft het laatste woord, zodat de hele app één geheel blijft.',
+                    body: [
+                        'Ik wilde testen hoe dat werkt als de code grotendeels met een AI-assistent geschreven wordt. Een assistent kan geen collega vragen wanneer je een component gebruikt, dus elke component krijgt een pagina met regels, en een linter bewaakt de meeste daarvan.',
+                    ],
+                    link: 'Hoe @lsvt/ui werkt',
+                },
+                cvLine: 'React-componentenbibliotheek op npm, met een regelpagina voor elke component.',
                 what: 'Een React-componentenbibliotheek met een eigen Storybook, tests en een regelpagina voor elke component, gepubliceerd op npm onder de MIT-licentie.',
-                why: 'Zo vind ik dat een bedrijf zijn design system moet bouwen: met een duidelijke mening, maar flexibel, en met het laatste woord voor het team achter het design system, zodat de hele app één geheel blijft. Ik wilde ook testen hoe dat werkt als de code grotendeels met een AI-assistent geschreven wordt. Een assistent kan geen collega vragen wanneer je een component gebruikt, dus elke component krijgt een pagina met regels, en een linter bewaakt de meeste daarvan.',
                 how: [
                     {
                         title: 'Eén regelpagina per component',
@@ -533,9 +540,16 @@ export const nl: Cv = {
                 name: 'ds-pulse',
                 kind: 'Analyse van design systems',
                 period: '2026',
-                line: 'Hoe weet het team achter een design system of het goed bezig is? ds-pulse leest de git-geschiedenis en telt waar elke component gebruikt wordt, en waar mensen eromheen werken.',
+                home: {
+                    lead: 'Hoe weet het team achter een design system of het goed bezig is?',
+                    body: [
+                        'ds-pulse leest de git-geschiedenis en telt waar elke component gebruikt wordt, en waar mensen eromheen werken. Omdat het de volledige geschiedenis leest, zie je of een component een tijd gebruikt is en daarna niet meer, of nooit gebruikt is.',
+                        'Elk cijfer is een query op opgeslagen data. Geen enkel AI-model berekent of scoort iets, dus dezelfde geschiedenis geeft altijd hetzelfde antwoord.',
+                    ],
+                    link: 'Hoe ds-pulse werkt',
+                },
+                cvLine: 'Meet hoe een design system ingang vindt, op basis van de git-geschiedenis.',
                 what: 'Meet hoe een design system ingang vindt doorheen de git-geschiedenis van een bedrijf, commit per commit, zodat je ziet waar het gebruik groeit, stilvalt of omzeild wordt.',
-                why: 'Hoe weet het team achter een design system of het goed bezig is? ds-pulse geeft elke rol een snel overzicht, en via de MCP-server vraagt iedereen een AI-assistent om een eigen dashboard, zonder een querytaal te leren. Omdat het de volledige git-geschiedenis leest, zie je of een component gebruikt en weer verlaten werd, of nooit gebruikt is.',
                 how: [
                     {
                         title: 'Gebouwd uit de git-geschiedenis',
@@ -585,9 +599,15 @@ export const nl: Cv = {
                 name: 'text-pulse',
                 kind: 'Analyse van UI-teksten',
                 period: '2026',
-                line: 'Vindt UI-tekstsleutels die nergens meer gebruikt worden, en zegt welke je veilig kunt verwijderen.',
+                home: {
+                    lead: 'Niemand durft een tekstsleutel te verwijderen: misschien wordt hij pas tijdens het draaien uit stukken samengesteld. Dus stapelt ongebruikte tekst zich op, en ze wordt nog altijd vertaald.',
+                    body: [
+                        'text-pulse toont waar elke sleutel gebruikt, geïmporteerd of samengesteld wordt, en zegt van elke ongebruikte sleutel of je hem veilig kunt verwijderen of eerst moet nakijken. Het telt ook de plaatsen die geen enkele tool kan lezen, zodat je weet hoe ver je dat oordeel kunt vertrouwen.',
+                    ],
+                    link: 'Hoe text-pulse werkt',
+                },
+                cvLine: 'Vindt UI-tekstsleutels die nergens meer gebruikt worden.',
                 what: 'De tegenhanger van ds-pulse voor UI-teksten: toont waar elke tekstsleutel gebruikt, geïmporteerd of samengesteld wordt, en welke sleutels nergens meer gebruikt worden.',
-                why: 'Niemand durft een tekstsleutel te verwijderen: hij kan tijdens het draaien uit stukken opgebouwd worden, dus ongebruikte tekst stapelt zich op en wordt toch vertaald. text-pulse toont waar elke sleutel gebruikt, geïmporteerd of opgebouwd wordt, en beoordeelt elke ongebruikte sleutel als veilig te verwijderen of eerst na te kijken, zodat de opkuis elke keer slaagt. Het is een zusje van ds-pulse, met hetzelfde snelle overzicht en een MCP-server, omdat tekstsleutels anders in de code zitten dan componenten.',
                 how: [
                     {
                         title: 'Leest code zoals een compiler',
@@ -622,9 +642,15 @@ export const nl: Cv = {
                 name: 'Agent review pipeline',
                 kind: 'AI-ontwikkelworkflow',
                 period: '2026',
-                line: 'Hoe ik met AI-codeeragents werk. Ik schrijf de briefing, en ik lees de diff na voor er iets gemerged wordt.',
+                home: {
+                    lead: 'Hoe ik met AI-codeeragents werk. Code die niemand gecontroleerd heeft, is een risico, geen winst.',
+                    body: [
+                        'Ik wilde de snelheid, maar ook de controle over mijn werk houden. Daarom start alles met een briefing die ik zelf schrijf, en lees ik de diff na voor er iets gemerged wordt. Als de opzet iets fout doet, pas ik de opzet aan, zodat dezelfde fout niet terugkomt.',
+                    ],
+                    link: 'Hoe de pipeline werkt',
+                },
+                cvLine: 'Mijn eigen opzet om software te bouwen met AI-codeeragents.',
                 what: 'Mijn eigen opzet om software te bouwen met AI-codeeragents. Ik schrijf de briefing; agents maken een plan, bouwen en proberen de wijziging kapot te maken; er wordt niets gemerged voor de checks slagen en ik het nagelezen heb.',
-                why: 'AI-agents schrijven snel code, maar code die niemand gecontroleerd heeft is een risico, geen winst. Ik wilde de snelheid én de controle over mijn werk houden. Daarom start het werk vanuit een briefing die ik zelf schrijf, heeft een tweede agent als enige taak te zoeken wat er fout is, draaien dezelfde lint-, type- en testchecks als bij code die ik met de hand schrijf, en lees ik de diff na voor er iets gemerged wordt. Als de opzet iets fout doet, pas ik de opzet aan, zodat dezelfde fout niet terugkomt.',
                 how: [
                     {
                         title: 'Een briefing, dan een plan',

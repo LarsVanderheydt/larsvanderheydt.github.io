@@ -17,10 +17,7 @@ export default meta;
 export const WithoutNote: StoryObj<typeof ProjectEntry> = {
     args: { project: lsvtUi },
     play: async ({ canvas }) => {
-        await expect(canvas.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
-            'Why I built it',
-            'How it works',
-        ]);
+        await expect(canvas.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['How it works']);
         await expect(canvas.getAllByRole('term').map((t) => t.textContent)).toEqual([
             ...(lsvtUi.fact ? [lsvtUi.fact.label] : []),
             ...lsvtUi.how.map((p) => p.title),
@@ -87,9 +84,9 @@ export const FlowWithoutScreenshots: StoryObj<typeof ProjectEntry> = {
         await expect(canvas.queryByRole('img')).toBeNull();
         await expect(canvas.queryByRole('link')).toBeNull();
         await expect(canvas.getByText(pipeline.note ?? '')).toBeVisible();
-        // The flow comes first, ahead of the why and how columns.
+        // The flow comes first, ahead of how it works.
         const flow = canvas.getByRole('figure');
-        const why = canvas.getByRole('heading', { level: 3, name: 'Why I built it' });
-        await expect(flow.compareDocumentPosition(why) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        const how = canvas.getByRole('heading', { level: 2, name: 'How it works' });
+        await expect(flow.compareDocumentPosition(how) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     },
 };

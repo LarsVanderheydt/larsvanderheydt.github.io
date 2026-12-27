@@ -72,10 +72,10 @@ export type Project = {
     name: string;
     kind: string;
     period: string;
-    // The home page's text for the project.
-    line: string;
+    // The home page tells why the project exists; the project page starts from what it is, so nothing is said twice.
+    home: { lead: string; body: string[]; link: string };
+    cvLine: string;
     what: string;
-    why: string;
     how: { title: string; body: string }[];
     // Left out when the screenshot says more than one number would.
     fact?: Stat;
@@ -225,7 +225,6 @@ export type Cv = {
         about: string;
         cv: string;
         backToProjects: string;
-        projectWhy: string;
         projectHow: string;
         builtWith: string;
         // Followed by the project's name.

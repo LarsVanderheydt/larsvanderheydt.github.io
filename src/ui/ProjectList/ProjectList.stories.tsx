@@ -14,6 +14,6 @@ export const Default: StoryObj<typeof ProjectList> = {
         await expect(canvas.getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual(
             projects.map((p) => [p.name, `/projects/${p.id}/`]),
         );
-        await expect(canvas.getByText(projects[0].line)).toBeVisible();
+        await expect(canvas.getByText(projects[0].cvLine)).toBeVisible();
     },
 };

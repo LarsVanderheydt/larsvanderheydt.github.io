@@ -1,16 +1,18 @@
-.home-page__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    margin-top: 1rem;
+.home-page__projects {
+    padding-block: 1rem 5rem;
+    border-top: 1px solid var(--line);
 }
 
-.home-page__links a:hover {
-    color: var(--accent);
+.home-page__end {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 4.5rem;
+    padding-block: 1rem 5rem;
+    border-top: 1px solid var(--line);
 }
 
-.home-page__agents {
-    max-width: 38rem;
+.home-page__end > :first-child {
+    grid-column: 1 / -1;
 }
 
 .home-page__files {
@@ -38,6 +40,11 @@
 }
 
 @media (max-width: 56rem) {
+    .home-page__end {
+        grid-template-columns: minmax(0, 1fr);
+        padding-bottom: 3rem;
+    }
+
     .home-page__files li {
         grid-template-columns: minmax(0, 1fr);
         gap: 0;

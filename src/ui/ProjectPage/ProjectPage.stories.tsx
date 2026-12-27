@@ -6,13 +6,17 @@ import { cvs } from '../../content/cv';
 import type { ProjectId } from '../../routing/page';
 import { ProjectPage } from './ProjectPage';
 
-const meta: Meta<typeof ProjectPage> = { title: 'Pages/Project', component: ProjectPage };
+const meta: Meta<typeof ProjectPage> = {
+    title: 'Pages/Project',
+    component: ProjectPage,
+    parameters: { layout: 'fullscreen' },
+};
 export default meta;
 
 export const LsvtUi: StoryObj<typeof ProjectPage> = {
     args: { id: 'lsvt-ui' },
     play: async ({ canvas }) => {
-        await expect(canvas.getByRole('heading', { level: 2, name: '@lsvt/ui' })).toBeVisible();
+        await expect(canvas.getByRole('heading', { level: 1, name: '@lsvt/ui' })).toBeVisible();
         await expect(canvas.getByRole('link', { name: '← Back to projects' })).toHaveAttribute('href', '/#projects');
         await expect(
             canvas.getAllByRole('link', { name: 'Browse the components in Storybook (opens in a new tab)' }),
@@ -39,7 +43,7 @@ export const TextPulse: StoryObj<typeof ProjectPage> = {
 export const AgentReviewPipeline: StoryObj<typeof ProjectPage> = {
     args: { id: 'agent-review-pipeline' },
     play: async ({ canvas }) => {
-        await expect(canvas.getByRole('heading', { level: 2, name: 'Agent review pipeline' })).toBeVisible();
+        await expect(canvas.getByRole('heading', { level: 1, name: 'Agent review pipeline' })).toBeVisible();
         await expect(canvas.getByRole('list', { name: 'From brief to merge' })).toBeVisible();
         await expect(canvas.queryByRole('img')).toBeNull();
     },
@@ -68,7 +72,7 @@ export const ProjectChangeClosesDialog: StoryObj<typeof ProjectPage> = {
         await expect(canvas.getByRole('dialog')).toHaveAttribute('open');
         // The dialog is modal, so the switch happens the way popstate does it: outside the page's own UI.
         canvas.getByRole('button', { name: 'Go to ds-pulse', hidden: true }).click();
-        await expect(await canvas.findByRole('heading', { level: 2, name: 'ds-pulse' })).toBeVisible();
+        await expect(await canvas.findByRole('heading', { level: 1, name: 'ds-pulse' })).toBeVisible();
         await expect(canvas.queryByRole('dialog')).toBeNull();
         await expect(document.querySelector('dialog[open]')).toBeNull();
     },

@@ -21,7 +21,6 @@ export const en: Cv = {
         about: 'About',
         cv: 'CV',
         backToProjects: 'Back to projects',
-        projectWhy: 'Why I built it',
         projectHow: 'How it works',
         builtWith: 'Built with',
         readMore: 'Read more about',
@@ -57,7 +56,9 @@ export const en: Cv = {
         intro: [
             'I work on the part of software most people notice only when it breaks: the checks before a merge, tests that give the same answer every time, failures you can read. On the side I build ',
             { text: 'a design system', href: '/projects/lsvt-ui/' },
-            ' and tools that answer questions about a codebase from its own history. Based in Oslo, moving to Flanders.',
+            ' and tools that answer questions about a codebase from its own history. ',
+            { text: 'Based in Oslo, moving to Flanders', href: '/about/' },
+            '.',
         ],
         dialog: {
             question: 'Software engineer. Want the CV?',
@@ -102,7 +103,7 @@ export const en: Cv = {
         contact: { copy: 'Copy email', copied: 'Copied', copyFailed: 'Copy failed, select the address' },
         agents: {
             title: 'For agents',
-            body: 'If you read this site with a language model, these two files have the same facts in plain text.',
+            body: 'If you read this site with a language model, these two files have my CV and a short text about each project, in plain text.',
             summaryFile: 'A short summary, with links.',
             cvFile: 'The full CV.',
         },
@@ -462,9 +463,15 @@ export const en: Cv = {
                 name: '@lsvt/ui',
                 kind: 'Design system',
                 period: '2026',
-                line: 'My view on how a company should build its design system: opinionated, but flexible. The design system team has the final say, so the whole app stays consistent. It is a React library on npm, with rules and lint checks for each component.',
+                home: {
+                    lead: 'My view on how a company should build its design system: opinionated, but flexible. The design system team has the final say, so the whole app stays consistent.',
+                    body: [
+                        'I wanted to test how that works when the code is mostly written with an AI assistant. An assistant can’t ask a colleague when to use a component, so each one ships a rules page, and a linter enforces most rules.',
+                    ],
+                    link: 'How @lsvt/ui works',
+                },
+                cvLine: 'React component library on npm, with a rules page for every component.',
                 what: 'A React component library with its own Storybook, tests and a rules page for every component, published on npm under the MIT licence.',
-                why: 'This is my view on how a company should build its design system: opinionated, but flexible, with the final say for the design system team so the whole app stays consistent. I also wanted to test how that works when the code is mostly written with an AI assistant. An assistant can’t ask a colleague when to use a component, so each one ships a rules page, and a linter enforces most rules.',
                 how: [
                     {
                         title: 'One rules page per component',
@@ -521,9 +528,16 @@ export const en: Cv = {
                 name: 'ds-pulse',
                 kind: 'Design-system analytics',
                 period: '2026',
-                line: 'How does a design system team know it is on the right track? ds-pulse reads the git history and counts where each component is used, and where people work around it.',
+                home: {
+                    lead: 'How does a design system team know it is on the right track?',
+                    body: [
+                        'ds-pulse reads the git history and counts where each component is used, and where people work around it. Because it reads the whole history, it shows whether a component was used and then dropped, or never used at all.',
+                        'Every number is a query on stored data. No AI model computes or scores anything, so the same history always gives the same answer.',
+                    ],
+                    link: 'How ds-pulse works',
+                },
+                cvLine: 'Measures how a design system is adopted, from the git history.',
                 what: 'Measures how a design system is adopted across a company’s git history, commit by commit, so you can see where adoption grows, stalls or gets worked around.',
-                why: 'How does a design system team know it is on the right track? ds-pulse gives every role a quick overview, and through its MCP server anyone can ask an AI assistant for their own dashboard, without learning a query language. Because it reads the whole git history, it shows whether a component was used and then dropped, or never used at all.',
                 how: [
                     {
                         title: 'Built from git history',
@@ -572,9 +586,15 @@ export const en: Cv = {
                 name: 'text-pulse',
                 kind: 'UI text analytics',
                 period: '2026',
-                line: 'Finds UI text keys that nothing uses any more, and says which are safe to delete.',
+                home: {
+                    lead: 'Nobody dares to delete a text key: it might be built from parts at runtime, so unused text piles up and still gets translated.',
+                    body: [
+                        'text-pulse shows where each key is used, imported or built, and grades every unused key as safe to delete or one to check first. It also counts the places no tool can read, so an unused verdict says how far to trust it.',
+                    ],
+                    link: 'How text-pulse works',
+                },
+                cvLine: 'Finds UI text keys that nothing uses any more.',
                 what: 'The sibling of ds-pulse for UI text: shows where each text key is used, imported or built, and which keys nothing uses any more.',
-                why: 'Nobody dares to delete a text key: it might be built from parts at runtime, so unused text piles up and still gets translated. text-pulse shows where each key is used, imported or built, and grades every unused key as safe to delete or one to check first, so the cleanup succeeds every time. It is a sibling of ds-pulse, with the same quick overview and MCP server, because text keys hide in code differently from components.',
                 how: [
                     {
                         title: 'Reads code like a compiler',
@@ -608,9 +628,15 @@ export const en: Cv = {
                 name: 'Agent review pipeline',
                 kind: 'AI development workflow',
                 period: '2026',
-                line: 'How I work with AI coding agents. I write the brief, and I read the diff before anything merges.',
+                home: {
+                    lead: 'How I work with AI coding agents. Code nobody checked is a risk, not a saving.',
+                    body: [
+                        'I wanted the speed and to stay in control of my work. So work starts from a brief I write, and I read the diff before anything merges. When the setup gets something wrong, I fix the setup, so the same mistake does not come back.',
+                    ],
+                    link: 'How the pipeline works',
+                },
+                cvLine: 'My own setup for building software with AI coding agents.',
                 what: 'My own setup for building software with AI coding agents. I write the brief; agents plan, build and try to break the change; nothing merges until the checks pass and I have reviewed it.',
-                why: 'AI agents write code fast, but code nobody checked is a risk, not a saving. I wanted the speed and to stay in control of my work. So work starts from a brief I write, a second agent’s only job is to find what is wrong, the same lint, type and test checks run as on code I write by hand, and I read the diff before anything merges. When the setup gets something wrong, I fix the setup, so the same mistake does not come back.',
                 how: [
                     {
                         title: 'A brief, then a plan',

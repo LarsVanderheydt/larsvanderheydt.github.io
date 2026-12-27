@@ -48,7 +48,7 @@
 }
 
 @media (max-width: 56rem) {
-    .screenshot__frame {
+    .screenshot__frame:not(.screenshot__image) {
         padding: 1rem;
     }
 }

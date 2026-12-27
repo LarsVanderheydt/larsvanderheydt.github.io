@@ -1,15 +1,12 @@
 import { useCv } from '../../i18n/CvContext';
 import { pagePaths } from '../../routing/page';
-import { CopyField } from '../CopyField/CopyField';
+import { ContactSection } from '../ContactSection/ContactSection';
 import { DocSection } from '../DocSection/DocSection';
-import { DocsLayout } from '../DocsLayout/DocsLayout';
 import { DoDont } from '../DoDont/DoDont';
 import { EraDialog } from '../EraDialog/EraDialog';
 import { HomeHero } from '../HomeHero/HomeHero';
-import { PrSidebar } from '../PrSidebar/PrSidebar';
-import { ProjectList } from '../ProjectList/ProjectList';
+import { ProjectShowcase } from '../ProjectShowcase/ProjectShowcase';
 import { RichText } from '../RichText/RichText';
-import { SiteLink } from '../SiteLink/SiteLink';
 import './HomePage.css';
 
 export function HomePage() {
@@ -34,11 +31,13 @@ export function HomePage() {
                     />
                 }
             />
-            <DocsLayout aside={<PrSidebar label={home.sidebar} reviewers={home.reviewers} checks={home.checks} />}>
+            <div className="home-page__projects page">
                 {/* The PDFs link to this id. */}
                 <DocSection id="projects" title={cv.sections.projects.title}>
-                    <ProjectList projects={cv.projects.items} />
+                    <ProjectShowcase projects={cv.projects.items} />
                 </DocSection>
+            </div>
+            <div className="home-page__end page">
                 <DocSection id="do-dont" title={home.doDont.title} lead={<RichText text={home.doDont.lead} />}>
                     <DoDont
                         doTitle={home.doDont.doTitle}
@@ -47,18 +46,9 @@ export function HomePage() {
                         donts={home.doDont.donts}
                     />
                 </DocSection>
-                <DocSection id="contact" title={cv.labels.contact}>
-                    <CopyField value={cv.email} href={`mailto:${cv.email}`} labels={home.contact} />
-                    <p className="home-page__links">
-                        {cv.links.toReversed().map((link) => (
-                            <SiteLink key={link.href} href={link.href}>
-                                {link.label}
-                            </SiteLink>
-                        ))}
-                    </p>
-                </DocSection>
+                <ContactSection />
                 <DocSection id="agents" title={home.agents.title}>
-                    <p className="home-page__agents">{home.agents.body}</p>
+                    <p>{home.agents.body}</p>
                     <ul className="home-page__files">
                         <li>
                             <a href="/llms.txt">/llms.txt</a>
@@ -70,7 +60,7 @@ export function HomePage() {
                         </li>
                     </ul>
                 </DocSection>
-            </DocsLayout>
+            </div>
         </main>
     );
 }

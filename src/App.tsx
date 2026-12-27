@@ -54,6 +54,8 @@ export function App() {
                 <HomePage />
             ) : page === 'about' ? (
                 <AboutPage />
+            ) : projectId ? (
+                <ProjectPage id={projectId} />
             ) : (
                 <>
                     <Hero
@@ -62,10 +64,8 @@ export function App() {
                         otherCvPdf={{ href: cvPdfs[otherLang(lang)], lang: otherLang(lang) }}
                     />
                     <div className="layout page">
-                        <SideNav page={page} />
-                        {projectId ? (
-                            <ProjectPage id={projectId} />
-                        ) : page === 'company' ? (
+                        <SideNav page={page === 'company' ? 'company' : 'cv'} />
+                        {page === 'company' ? (
                             <CompanyPage />
                         ) : (
                             <main id="main" className="layout__main">

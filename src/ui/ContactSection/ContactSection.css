@@ -1,0 +1,10 @@
+.contact-section__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.contact-section__links a:hover {
+    color: var(--accent);
+}

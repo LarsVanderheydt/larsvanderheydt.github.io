@@ -1,6 +1,48 @@
+.project-page {
+    padding-block: 2.5rem 5rem;
+}
+
+.project-page__back {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    text-decoration: none;
+}
+
+.project-page__back:hover {
+    color: var(--text);
+}
+
+.project-page__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 40rem);
+    gap: 3.5rem;
+    align-items: start;
+    margin-block: 1.5rem 2.5rem;
+}
+
+.project-page__title {
+    font: 650 3.125rem / 1.08 var(--font-sans);
+    letter-spacing: -0.035em;
+}
+
+.project-page__head .project-meta {
+    margin-top: 0.75rem;
+}
+
+.project-page__intro {
+    display: grid;
+    gap: 1rem;
+}
+
+.project-page__lead {
+    font-size: clamp(1.15rem, 2vw, 1.375rem);
+    line-height: 1.45;
+}
+
 .project-page__more {
     display: grid;
     gap: 0.75rem;
+    margin-top: 4rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--line);
 }
@@ -23,4 +65,19 @@
 .project-page__more span {
     color: var(--muted);
     font-weight: 400;
+}
+
+@media (max-width: 56rem) {
+    .project-page {
+        padding-top: 1rem;
+    }
+
+    .project-page__head {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+    }
+
+    .project-page__title {
+        font-size: 2.125rem;
+    }
 }

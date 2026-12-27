@@ -118,8 +118,8 @@ export const WalksBetweenPages: Story = {
     beforeEach: at('/?lang=en'),
     play: async ({ canvas, userEvent }) => {
         const [project] = cvs.en.projects.items;
-        await userEvent.click(canvas.getByRole('link', { name: project.name }));
-        await expect(await canvas.findByRole('heading', { level: 2, name: project.name })).toBeVisible();
+        await userEvent.click(canvas.getByRole('link', { name: project.home.link }));
+        await expect(await canvas.findByRole('heading', { level: 1, name: project.name })).toBeVisible();
         await expect(address()).toBe('/projects/lsvt-ui/?lang=en');
 
         await userEvent.click(canvas.getByRole('link', { name: '← Back to projects' }));
