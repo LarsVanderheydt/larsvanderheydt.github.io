@@ -10,4 +10,8 @@ export const resolveLang = (param: string | null, stored: string | null): Lang =
     return 'en';
 };
 
+// What the address alone promises, as someone who gets the link sees it.
+export const addressShowsLang = (search: string, lang: Lang): boolean =>
+    resolveLang(new URLSearchParams(search).get(langStorageKey), null) === lang;
+
 export const otherLang = (lang: Lang): Lang => (lang === 'en' ? 'nl' : 'en');

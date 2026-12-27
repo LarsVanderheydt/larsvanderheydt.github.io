@@ -18,14 +18,18 @@ const currentPage = (): Page => pageFromPath(location.pathname) ?? 'home';
 export const usePage = (): Page => {
     const [page, setPage] = useState<Page>(currentPage);
     const shown = useRef(page);
+    // Trails `shown` until the view transition swaps the page, and `scrollY` belongs to this one.
+    const rendered = useRef(page);
     const scrolls = useRef<Partial<Record<Page, number>>>({});
 
     useEffect(() => {
         const show = (to: Page, hash: string, via: Navigation['via']): void => {
+            scrolls.current[rendered.current] = scrollY;
             const scroll = scrollAfter({ from: shown.current, to, hash, via, saved: scrolls.current[to] });
             shown.current = to;
             const apply = (): void => {
                 flushSync(() => setPage(to));
+                rendered.current = to;
                 if (scroll === 'browser') return;
                 if ('top' in scroll) window.scrollTo({ top: scroll.top, behavior: 'instant' });
                 else
@@ -53,7 +57,6 @@ export const usePage = (): Page => {
                 window.scrollTo({ top: 0 });
                 return;
             }
-            scrolls.current[shown.current] = scrollY;
             history.pushState(null, '', address);
             show(next, url.hash, 'link');
         };

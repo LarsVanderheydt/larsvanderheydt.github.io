@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { langStorageKey, otherLang, resolveLang } from './lang';
+import { addressShowsLang, langStorageKey, otherLang, resolveLang } from './lang';
 import type { Lang } from './lang';
 
 const readStored = (): string | null => {
@@ -33,6 +33,15 @@ export const useLang = (): { lang: Lang; toggle: () => void } => {
 
     useEffect(() => {
         document.documentElement.lang = lang;
+    }, [lang]);
+
+    // Each history entry keeps the language it was left in; the visitor's latest choice wins, so the address follows it.
+    useEffect(() => {
+        const onPop = (): void => {
+            if (!addressShowsLang(location.search, lang)) writeParam(lang);
+        };
+        window.addEventListener('popstate', onPop);
+        return () => window.removeEventListener('popstate', onPop);
     }, [lang]);
 
     const toggle = (): void => {

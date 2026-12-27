@@ -98,6 +98,48 @@ export const WalksBetweenPages: Story = {
     },
 };
 
+export const ReturnsToTheLastPosition: Story = {
+    beforeEach: at('/?lang=en'),
+    play: async ({ canvas, userEvent }) => {
+        const home = { level: 1, name: cvs.en.home.headline } as const;
+        const about = { level: 1, name: cvs.en.about.title } as const;
+        await canvas.findByRole('heading', home);
+        scrollTo({ top: 400, behavior: 'instant' });
+        await userEvent.click(within(canvas.getByRole('banner')).getByRole('link', { name: cvs.en.labels.about }));
+        await canvas.findByRole('heading', about);
+
+        history.back();
+        await canvas.findByRole('heading', home);
+        await waitFor(() => expect(Math.abs(scrollY - 400)).toBeLessThan(10));
+
+        scrollTo({ top: 100, behavior: 'instant' });
+        history.forward();
+        await canvas.findByRole('heading', about);
+        history.back();
+        await canvas.findByRole('heading', home);
+        await waitFor(() => expect(Math.abs(scrollY - 100)).toBeLessThan(10));
+    },
+};
+
+export const KeepsTheChosenLanguage: Story = {
+    beforeEach: at('/?lang=nl'),
+    play: async ({ canvas, userEvent }) => {
+        await userEvent.click(within(canvas.getByRole('banner')).getByRole('link', { name: cvs.nl.labels.about }));
+        await canvas.findByRole('heading', { level: 1, name: cvs.nl.about.title });
+        await userEvent.click(canvas.getByRole('button', { name: 'English' }));
+        await expect(address()).toBe('/about/?lang=en');
+
+        history.back();
+        await expect(await canvas.findByRole('heading', { level: 1, name: cvs.en.home.headline })).toBeInTheDocument();
+        await expect(address()).toBe('/?lang=en');
+
+        await userEvent.click(canvas.getByRole('button', { name: 'Nederlands' }));
+        history.forward();
+        await expect(await canvas.findByRole('heading', { level: 1, name: cvs.nl.about.title })).toBeInTheDocument();
+        await expect(address()).toBe('/about/?lang=nl');
+    },
+};
+
 export const ForwardsAnOldSectionLink: Story = {
     beforeEach: at('/?lang=en'),
     play: async ({ canvas }) => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isLang, otherLang, resolveLang } from './lang';
+import { addressShowsLang, isLang, otherLang, resolveLang } from './lang';
 
 describe('resolveLang', () => {
     it('lets a ?lang= link win over a stored choice', () => {
@@ -16,6 +16,20 @@ describe('resolveLang', () => {
     it('defaults to English', () => {
         expect(resolveLang(null, null)).toBe('en');
         expect(resolveLang('fr', 'de')).toBe('en');
+    });
+});
+
+describe('addressShowsLang', () => {
+    it.each([
+        ['?lang=nl', 'nl', true],
+        ['?lang=nl', 'en', false],
+        ['?lang=en', 'nl', false],
+        ['', 'en', true],
+        ['', 'nl', false],
+        ['?lang=fr', 'nl', false],
+        ['?ref=mail&lang=nl', 'nl', true],
+    ] as const)('says whether "%s" shows %s: %s', (search, lang, shows) => {
+        expect(addressShowsLang(search, lang)).toBe(shows);
     });
 });
 
