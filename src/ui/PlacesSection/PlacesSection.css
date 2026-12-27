@@ -6,6 +6,33 @@
     padding-top: 0.75rem;
 }
 
+/* Room for what sticks out under the map when it is at the end of the list. */
+@media (width > 56rem) {
+    .places {
+        --wrapped-text: 0rem;
+    }
+
+    .places:has(.places__spot) {
+        padding-bottom: calc(2.5rem + var(--wrapped-text));
+    }
+
+    .places:has(.places__spot):has(.globe__trips) {
+        padding-bottom: calc(5rem + var(--wrapped-text));
+    }
+
+    /* The browser would scroll along when the stops in the list above go, and move the button just pressed. */
+    .places:has(.globe:hover),
+    .places:has(.globe:focus-within) {
+        overflow-anchor: none;
+    }
+}
+
+@media (56rem < width < 64rem) {
+    .places {
+        --wrapped-text: 2.25rem;
+    }
+}
+
 .places__now {
     min-height: 1.6rem;
     margin-top: 0.5rem;

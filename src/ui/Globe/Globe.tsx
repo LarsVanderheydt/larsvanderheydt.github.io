@@ -123,97 +123,103 @@ export function Globe(props: GlobeProps) {
     return (
         <div className="globe">
             {!hasFailed && (
-                <>
-                    <div className="globe__stage">
-                        <canvas
-                            ref={canvas}
-                            className="globe__map"
-                            // Not an image: a screen reader keeps the arrow keys to itself on one.
-                            // oxlint-disable-next-line jsx-a11y/no-interactive-element-to-noninteractive-role -- it takes keys
-                            role="application"
-                            aria-label={labels.canvas}
-                            aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"
-                        />
-                    </div>
-                    <div className="globe__bar">
-                        {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- buttons, not a set of form fields */}
-                        <div className="globe__buttons" role="group" aria-label={labels.viewsLabel}>
-                            {viewOrder.map((view) => (
+                <div className="globe__stage">
+                    <canvas
+                        ref={canvas}
+                        className="globe__map"
+                        // Not an image: a screen reader keeps the arrow keys to itself on one.
+                        // oxlint-disable-next-line jsx-a11y/no-interactive-element-to-noninteractive-role -- it takes keys
+                        role="application"
+                        aria-label={labels.canvas}
+                        aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"
+                    />
+                </div>
+            )}
+            <div className="globe__under">
+                {!hasFailed && (
+                    <>
+                        <div className="globe__bar">
+                            {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- buttons, not a set of form fields */}
+                            <div className="globe__buttons" role="group" aria-label={labels.viewsLabel}>
+                                {viewOrder.map((view) => (
+                                    <button
+                                        key={view}
+                                        type="button"
+                                        className="pill-button"
+                                        aria-pressed={!trip && state.view === view}
+                                        onClick={() => chooseView(view)}
+                                    >
+                                        {labels.views[view]}
+                                    </button>
+                                ))}
+                            </div>
+                            {!trip && state.view === 'globe' && !isStill && (
                                 <button
-                                    key={view}
                                     type="button"
                                     className="pill-button"
-                                    aria-pressed={!trip && state.view === view}
-                                    onClick={() => chooseView(view)}
+                                    onClick={() => engine.current?.setTurning(!isTurning)}
                                 >
-                                    {labels.views[view]}
+                                    {isTurning ? labels.pause : labels.turn}
                                 </button>
-                            ))}
+                            )}
                         </div>
-                        {!trip && state.view === 'globe' && !isStill && (
+                        {!trip && state.view === 'norway' && (
+                            // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- buttons, not a set of form fields
+                            <div className="globe__buttons globe__trips" role="group" aria-label={labels.tripsLabel}>
+                                {trips.map(({ id }) => (
+                                    <button key={id} type="button" className="pill-button" onClick={() => openTrip(id)}>
+                                        {labels.openTrip[id]}
+                                    </button>
+                                ))}
+                            </div>
+                        )}
+                    </>
+                )}
+                {trip && (
+                    <div className="globe__trip">
+                        <p aria-live="polite">
+                            <span className="globe__stop">
+                                {isBack
+                                    ? `${labels.backIn} ${names[trip.stops[0].id]}`
+                                    : names[trip.stops[state.step].id]}
+                            </span>{' '}
+                            <span className="globe__step">
+                                {isBack
+                                    ? labels.endOfTrip
+                                    : `${labels.stop} ${state.step + 1} ${labels.of} ${trip.stops.length}`}
+                            </span>
+                        </p>
+                        <div className="globe__steps">
+                            {/* aria-disabled, so the focus stays on the button at either end. */}
                             <button
                                 type="button"
                                 className="pill-button"
-                                onClick={() => engine.current?.setTurning(!isTurning)}
+                                aria-disabled={state.step === 0}
+                                onClick={() => state.step > 0 && goTo(trip.id, state.step - 1)}
                             >
-                                {isTurning ? labels.pause : labels.turn}
+                                {labels.previous}
                             </button>
-                        )}
-                    </div>
-                    {!trip && state.view === 'norway' && (
-                        // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- buttons, not a set of form fields
-                        <div className="globe__buttons globe__trips" role="group" aria-label={labels.tripsLabel}>
-                            {trips.map(({ id }) => (
-                                <button key={id} type="button" className="pill-button" onClick={() => openTrip(id)}>
-                                    {labels.openTrip[id]}
-                                </button>
-                            ))}
+                            <button
+                                ref={next}
+                                type="button"
+                                className="pill-button"
+                                aria-disabled={state.step === lastStep}
+                                onClick={() => state.step < lastStep && goTo(trip.id, state.step + 1)}
+                            >
+                                {labels.next}
+                            </button>
                         </div>
-                    )}
-                </>
-            )}
-            {trip && (
-                <div className="globe__trip">
-                    <p aria-live="polite">
-                        <span className="globe__stop">
-                            {isBack ? `${labels.backIn} ${names[trip.stops[0].id]}` : names[trip.stops[state.step].id]}
-                        </span>{' '}
-                        <span className="globe__step">
-                            {isBack
-                                ? labels.endOfTrip
-                                : `${labels.stop} ${state.step + 1} ${labels.of} ${trip.stops.length}`}
-                        </span>
-                    </p>
-                    <div className="globe__steps">
-                        {/* aria-disabled, so the focus stays on the button at either end. */}
-                        <button
-                            type="button"
-                            className="pill-button"
-                            aria-disabled={state.step === 0}
-                            onClick={() => state.step > 0 && goTo(trip.id, state.step - 1)}
-                        >
-                            {labels.previous}
-                        </button>
-                        <button
-                            ref={next}
-                            type="button"
-                            className="pill-button"
-                            aria-disabled={state.step === lastStep}
-                            onClick={() => state.step < lastStep && goTo(trip.id, state.step + 1)}
-                        >
-                            {labels.next}
-                        </button>
+                        {!hasFailed && <p className="globe__note">{labels.notExact}</p>}
                     </div>
-                    {!hasFailed && <p className="globe__note">{labels.notExact}</p>}
-                </div>
-            )}
-            {children}
-            {!hasFailed && hasHint && (
-                <p className="globe__hint">
-                    {labels.dragHint}
-                    {state.view === 'europe' && ` ${outside} ${labels.outsideEurope}`}
-                </p>
-            )}
+                )}
+                {children}
+                {!hasFailed && hasHint && (
+                    <p className="globe__hint">
+                        {labels.dragHint}
+                        {state.view === 'europe' && ` ${outside} ${labels.outsideEurope}`}
+                    </p>
+                )}
+            </div>
         </div>
     );
 }

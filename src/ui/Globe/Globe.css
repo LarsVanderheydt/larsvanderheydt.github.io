@@ -1,3 +1,16 @@
+/* The buttons under a sticky map stay put only if its height never changes, so what is under it may stick out. */
+@media (width > 56rem) {
+    .globe {
+        position: sticky;
+        top: 1rem;
+        margin-bottom: var(--open-trip, 0);
+    }
+
+    .globe__stage + .globe__under {
+        height: 3.75rem;
+    }
+}
+
 .globe__stage {
     position: relative;
     overflow: hidden;

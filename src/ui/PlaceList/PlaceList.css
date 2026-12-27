@@ -79,10 +79,13 @@
     line-height: 1.35;
 }
 
+.place-list__open {
+    padding-top: 0.15rem;
+}
+
 .place-list__stops {
     columns: 2;
     column-gap: 1.5rem;
-    margin-top: 0.15rem;
     counter-reset: stop;
 }
 

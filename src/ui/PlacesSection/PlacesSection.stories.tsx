@@ -90,6 +90,53 @@ export const KeepsTheViewButtonsUnderThePointer: Story = {
     },
 };
 
+// The width of the page and a window of a laptop, with page above and below the section to scroll through.
+const onALaptop: Story = {
+    globals: { viewport: { value: 'laptop' } },
+    parameters: {
+        viewport: { options: { laptop: { name: 'Laptop', styles: { width: '1440px', height: '900px' } } } },
+    },
+    decorators: [
+        (Story) => (
+            <div className="page" style={{ paddingBlock: '100vh' }}>
+                <Story />
+            </div>
+        ),
+    ],
+};
+
+export const KeepsTheViewButtonsInPlaceAroundATrip: Story = {
+    ...onALaptop,
+    play: async ({ canvas, userEvent }) => {
+        const norway = canvas.getByRole('button', { name: globe.views.norway });
+        await userEvent.click(norway);
+        // The map is at the end of the list here, which a trip makes longer.
+        scrollBy({ top: norway.getBoundingClientRect().top - 500, behavior: 'instant' });
+        const { top } = norway.getBoundingClientRect();
+        await userEvent.click(canvas.getByRole('button', { name: globe.openTrip.west }));
+        await expect(canvas.getByRole('button', { name: 'back to Bergen' })).toBeInTheDocument();
+        await expect(norway.getBoundingClientRect().top).toBeCloseTo(top, 1);
+        await userEvent.click(norway);
+        await expect(canvas.queryByRole('button', { name: 'back to Bergen' })).toBeNull();
+        await expect(norway.getBoundingClientRect().top).toBeCloseTo(top, 1);
+    },
+};
+
+export const StaysPutForAPickLowInTheList: Story = {
+    ...onALaptop,
+    play: async ({ canvas, canvasElement, userEvent }) => {
+        await waitFor(() => expect(canvasElement.querySelector('.globe__overlay')).toBeInTheDocument());
+        const orlando = canvas.getByRole('button', { name: 'Orlando' });
+        orlando.scrollIntoView({ block: 'center', behavior: 'instant' });
+        const { top } = orlando.getBoundingClientRect();
+        await userEvent.click(orlando);
+        await expect(canvas.getByText('Orlando, Florida, USA')).toBeVisible();
+        // A scroll to the map would be smooth, and so on its way by now.
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        await expect(orlando.getBoundingClientRect().top).toBeCloseTo(top, 1);
+    },
+};
+
 // A picture that is on the site already stands in for the photo.
 const photo = {
     src: '/projects/ds-pulse-component.png',

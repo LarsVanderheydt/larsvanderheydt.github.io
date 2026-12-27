@@ -4,6 +4,14 @@ import type { Lang } from '../../i18n/lang';
 import type { GlobeState } from '../Globe/GlobeProps';
 import './PlaceList.css';
 
+// The stops make the list longer. The map beside it needs to know by how much, or it slides down along the longer list.
+const reportHeight = (stops: HTMLElement | null): (() => void) | undefined => {
+    const parent = stops?.closest<HTMLElement>('.places');
+    if (!stops || !parent) return undefined;
+    parent.style.setProperty('--open-trip', `${stops.getBoundingClientRect().height}px`);
+    return () => parent.style.removeProperty('--open-trip');
+};
+
 const regions: Region[] = ['norway', 'belgium', 'europe', 'america'];
 
 type Props = {
@@ -97,16 +105,18 @@ export function PlaceList({ places, trips, about, lang, state, onPick, onTripSte
                 {trip.year && <span className="place-list__note"> {trip.year}</span>}
                 {trip.id === 'west' && <p className="place-list__how">{west.how}</p>}
                 {isOpen && (
-                    <ol className="place-list__stops">
-                        {trip.stops.map((stop, step) => (
-                            <li key={stop.id}>{stopButton(trip, step, names[stop.id])}</li>
-                        ))}
-                    </ol>
-                )}
-                {isOpen && trip.loop && (
-                    <p className="place-list__end">
-                        {west.and} {stopButton(trip, trip.stops.length, west.back)}
-                    </p>
+                    <div className="place-list__open" ref={reportHeight}>
+                        <ol className="place-list__stops">
+                            {trip.stops.map((stop, step) => (
+                                <li key={stop.id}>{stopButton(trip, step, names[stop.id])}</li>
+                            ))}
+                        </ol>
+                        {trip.loop && (
+                            <p className="place-list__end">
+                                {west.and} {stopButton(trip, trip.stops.length, west.back)}
+                            </p>
+                        )}
+                    </div>
                 )}
                 {trip.mountain && (
                     <p className="place-list__end">
