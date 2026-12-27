@@ -1,0 +1,40 @@
+.do-dont {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+}
+
+.do-dont h3 {
+    margin-bottom: 0.25rem;
+    font-size: 1rem;
+    font-weight: 650;
+}
+
+.do-dont li {
+    display: grid;
+    grid-template-columns: 1.25rem 1fr;
+    gap: 0.5rem;
+    padding-block: 0.65rem;
+    border-top: 1px solid var(--line);
+    line-height: 1.45;
+}
+
+.do-dont li:first-child {
+    border-top: 0;
+}
+
+.do-dont__mark {
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.do-dont__do .do-dont__mark {
+    color: var(--ok);
+}
+
+@media (max-width: 56rem) {
+    .do-dont {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+}

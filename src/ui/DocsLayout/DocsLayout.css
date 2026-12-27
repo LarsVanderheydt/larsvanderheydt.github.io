@@ -1,0 +1,25 @@
+.docs-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    gap: 4.5rem;
+    padding-block: 1rem 5rem;
+    border-top: 1px solid var(--line);
+}
+
+.docs-layout__aside {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+    padding-top: 3rem;
+}
+
+@media (max-width: 56rem) {
+    .docs-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .docs-layout__aside {
+        position: static;
+    }
+}

@@ -58,7 +58,7 @@ export const nl: Cv = {
         ],
         dialog: {
             question: 'Software engineer. Wil je het cv?',
-            projects: 'Bekijk projecten',
+            projects: 'Projecten',
             cv: 'Lees mijn cv',
             legend: 'Spoel dit venster terug',
             close: 'Sluiten, terug naar Tokens',
@@ -138,7 +138,7 @@ export const nl: Cv = {
         meta: {
             title: 'Over mij · Lars Vanderheydt',
             description:
-                'Waar Lars Vanderheydt vandaan komt en wat hij doet als hij niet achter zijn toetsenbord zit: sport, bordspellen, talen, en wat er voor de software kwam.',
+                'Waar Lars Vanderheydt vandaan komt en wat hij doet als hij niet achter zijn toetsenbord zit: sport, bordspellen, talen, en wat er vóór de software kwam.',
         },
         title: 'Weg van het toetsenbord',
         rows: {
@@ -159,7 +159,7 @@ export const nl: Cv = {
                 ],
             },
             beforeSoftware: {
-                title: 'Voor de software',
+                title: 'Vóór de software',
                 body: [
                     'In het middelbaar volgde ik elektriciteit, met een extra jaar groene energie. Dat jaar ging vooral over windturbines.',
                 ],
