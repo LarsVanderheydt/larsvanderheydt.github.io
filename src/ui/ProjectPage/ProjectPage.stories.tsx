@@ -14,11 +14,12 @@ export const LsvtUi: StoryObj<typeof ProjectPage> = {
     play: async ({ canvas }) => {
         await expect(canvas.getByRole('heading', { level: 2, name: '@lsvt/ui' })).toBeVisible();
         await expect(canvas.getByRole('link', { name: '← Back to projects' })).toHaveAttribute('href', '/#projects');
-        await expect(canvas.getAllByRole('link', { name: 'Browse the components in Storybook' })).toHaveLength(1);
-        await expect(canvas.getByRole('link', { name: 'See the package on GitHub' })).toHaveAttribute(
-            'href',
-            'https://github.com/LarsVanderheydt/lsvt-ui',
-        );
+        await expect(
+            canvas.getAllByRole('link', { name: 'Browse the components in Storybook (opens in a new tab)' }),
+        ).toHaveLength(1);
+        await expect(
+            canvas.getByRole('link', { name: 'See the package on GitHub (opens in a new tab)' }),
+        ).toHaveAttribute('href', 'https://github.com/LarsVanderheydt/lsvt-ui');
     },
 };
 

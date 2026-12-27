@@ -12,7 +12,10 @@ export default meta;
 export const Default: StoryObj<typeof Footer> = {
     play: async ({ canvas }) => {
         await expect(canvas.getByRole('link', { name: cv.email })).toHaveAttribute('href', `mailto:${cv.email}`);
-        await expect(canvas.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', cv.links[0].href);
+        await expect(canvas.getByRole('link', { name: 'LinkedIn (opens in a new tab)' })).toHaveAttribute(
+            'href',
+            cv.links[0].href,
+        );
     },
 };
 

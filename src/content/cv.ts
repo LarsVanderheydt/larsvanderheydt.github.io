@@ -166,6 +166,8 @@ export type Cv = {
         // Written in the other language, since it points at the PDF in that language.
         otherLanguageCv: string;
         contact: string;
+        // Read out after the name of a link to another site.
+        newTab: string;
         mainNav: string;
         about: string;
         cv: string;

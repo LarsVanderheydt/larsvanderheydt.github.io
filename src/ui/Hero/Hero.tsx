@@ -4,6 +4,7 @@ import { useCv } from '../../i18n/CvContext';
 import type { Lang } from '../../i18n/lang';
 import type { Theme } from '../../theme/theme';
 import { HeroFacts } from '../HeroFacts/HeroFacts';
+import { SiteLink } from '../SiteLink/SiteLink';
 import './Hero.css';
 
 const HeroAurora = lazy(() => import('../../shaders/HeroAurora/HeroAurora'));
@@ -45,7 +46,7 @@ export function Hero({ theme, cvPdf, otherCvPdf }: Props) {
                                     <br />
                                     {cv.links.map((l) => (
                                         <span key={l.label}>
-                                            <a href={l.href}>{l.label}</a> ·{' '}
+                                            <SiteLink href={l.href}>{l.label}</SiteLink> ·{' '}
                                         </span>
                                     ))}
                                     {cv.location}

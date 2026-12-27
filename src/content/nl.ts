@@ -1,3 +1,4 @@
+import { siteUrl } from '../routing/siteLink';
 import type { Cv } from './cv';
 
 export const nl: Cv = {
@@ -14,6 +15,7 @@ export const nl: Cv = {
         downloadCv: 'Cv downloaden (pdf)',
         otherLanguageCv: 'English CV (PDF)',
         contact: 'Contact',
+        newTab: 'opent in een nieuw tabblad',
         mainNav: 'Hoofdmenu',
         about: 'Over mij',
         cv: 'Cv',
@@ -792,7 +794,7 @@ export const nl: Cv = {
             group: 'onderdeel van de Visma-groep',
             note: 'Online boekhouding voor meer dan 150.000 bedrijven: een Java-kernapp, met 29 React-micro-frontends in een aparte frontend-monorepo.',
         },
-        siteUrl: 'https://larsvanderheydt.github.io/',
+        siteUrl,
         projects: {
             label: 'Projecten',
             line: 'Een design system (@lsvt/ui), een tracker voor de adoptie van een design system (ds-pulse) en een tracker voor het gebruik van UI-teksten (text-pulse). Meer op',

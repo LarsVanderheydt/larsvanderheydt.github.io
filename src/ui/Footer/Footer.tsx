@@ -1,4 +1,5 @@
 import { useCv } from '../../i18n/CvContext';
+import { SiteLink } from '../SiteLink/SiteLink';
 import './Footer.css';
 
 // The home page already has a contact section, so it leaves the links out.
@@ -19,7 +20,7 @@ export function Footer({ hasLinks = true }: Props) {
                     </li>
                     {cv.links.map((l) => (
                         <li key={l.label}>
-                            <a href={l.href}>{l.label}</a>
+                            <SiteLink href={l.href}>{l.label}</SiteLink>
                         </li>
                     ))}
                 </ul>

@@ -18,7 +18,7 @@ export const Default: StoryObj<typeof AboutSection> = {
             'Board games',
             'Languages',
         ]);
-        await expect(canvas.getByRole('link', { name: 'See which ones I own' })).toHaveAttribute(
+        await expect(canvas.getByRole('link', { name: 'See which ones I own (opens in a new tab)' })).toHaveAttribute(
             'href',
             expect.stringContaining('https://boardgamegeek.com/'),
         );

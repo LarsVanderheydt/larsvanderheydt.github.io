@@ -2,6 +2,7 @@ import type { Project } from '../../content/cv';
 import { useCv } from '../../i18n/CvContext';
 import { pagePaths } from '../../routing/page';
 import { Screenshot } from '../Screenshot/Screenshot';
+import { SiteLink } from '../SiteLink/SiteLink';
 import './ProjectSummary.css';
 
 type Props = { project: Project };
@@ -37,9 +38,9 @@ export function ProjectSummary({ project }: Props) {
                         {labels.readMore} {project.name} <span aria-hidden="true">→</span>
                     </a>
                     {project.links?.map((link) => (
-                        <a key={link.href} className="project-link" href={link.href}>
+                        <SiteLink key={link.href} className="project-link" href={link.href}>
                             {link.label} <span aria-hidden="true">→</span>
-                        </a>
+                        </SiteLink>
                     ))}
                     {project.note && <span className="project-note">{project.note}</span>}
                 </p>

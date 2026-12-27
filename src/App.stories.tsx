@@ -3,7 +3,11 @@ import { expect, waitFor, within } from 'storybook/test';
 
 import { App } from './App';
 import { cvs } from './content/cv';
+import { pageMeta } from './content/pageMeta';
 import { langStorageKey } from './i18n/lang';
+import { pagePaths } from './routing/page';
+import type { Page } from './routing/page';
+import { isOtherSite } from './routing/siteLink';
 
 // Shows the app at an address of the site, and puts Storybook's own address back afterwards.
 // Stories share one localStorage: a language left there would decide what a story without ?lang= opens in.
@@ -18,6 +22,28 @@ const at = (address: string) => () => {
 };
 
 const address = (): string => location.pathname + location.search + location.hash;
+
+// Opens a page the way Back does, and waits until it is the one on screen.
+const walkTo = async (page: Page): Promise<void> => {
+    history.pushState(null, '', `${pagePaths[page]}?lang=en`);
+    dispatchEvent(new PopStateEvent('popstate'));
+    await waitFor(() => expect(document.title).toBe(pageMeta(cvs.en, page).title));
+};
+
+const linksOn = async (canvasElement: HTMLElement, page: Page) => {
+    await walkTo(page);
+    return [...canvasElement.querySelectorAll('a')].map((link) => {
+        const href = link.getAttribute('href') ?? '';
+        const name = link.ariaLabel ?? link.textContent;
+        return {
+            page,
+            href,
+            isOther: isOtherSite(href),
+            opensNewTab: link.target === '_blank',
+            saysSo: name.endsWith(`(${cvs.en.labels.newTab})`),
+        };
+    });
+};
 
 const meta: Meta<typeof App> = {
     title: 'Page',
@@ -166,5 +192,18 @@ export const ForwardsAnOldSectionLink: Story = {
         location.hash = '#skills';
         await expect(await canvas.findByRole('region', { name: cvs.en.sections.skills.title })).toBeInTheDocument();
         await expect(address()).toBe('/cv/?lang=en#skills');
+    },
+};
+
+export const OpensOnlyOtherSitesInANewTab: Story = {
+    beforeEach: at('/?lang=en'),
+    play: async ({ canvasElement }) => {
+        const pages = Object.keys(pagePaths) as Page[];
+        const links = await pages.reduce<ReturnType<typeof linksOn>>(
+            async (seen, page) => [...(await seen), ...(await linksOn(canvasElement, page))],
+            Promise.resolve([]),
+        );
+        await expect(new Set(links.filter((l) => l.isOther).map((l) => l.page))).toEqual(new Set(pages));
+        await expect(links.filter((l) => l.opensNewTab !== l.isOther || l.saysSo !== l.isOther)).toEqual([]);
     },
 };

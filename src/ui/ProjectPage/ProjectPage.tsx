@@ -2,6 +2,7 @@ import { useCv } from '../../i18n/CvContext';
 import { pagePaths } from '../../routing/page';
 import type { ProjectId } from '../../routing/page';
 import { ProjectEntry } from '../ProjectEntry/ProjectEntry';
+import { SiteLink } from '../SiteLink/SiteLink';
 import '../CompanyPage/CompanyPage.css';
 import './ProjectPage.css';
 
@@ -30,9 +31,9 @@ export function ProjectPage({ id }: Props) {
                 {project.links && (
                     <p className="project-links">
                         {project.links.map((link) => (
-                            <a key={link.href} className="project-link" href={link.href}>
+                            <SiteLink key={link.href} className="project-link" href={link.href}>
                                 {link.label} <span aria-hidden="true">→</span>
-                            </a>
+                            </SiteLink>
                         ))}
                     </p>
                 )}

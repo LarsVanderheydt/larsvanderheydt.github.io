@@ -10,6 +10,7 @@ import { HomeHero } from '../HomeHero/HomeHero';
 import { PrSidebar } from '../PrSidebar/PrSidebar';
 import { ProjectList } from '../ProjectList/ProjectList';
 import { RichText } from '../RichText/RichText';
+import { SiteLink } from '../SiteLink/SiteLink';
 import './HomePage.css';
 
 export function HomePage() {
@@ -52,9 +53,9 @@ export function HomePage() {
                     <CopyField value={cv.email} href={`mailto:${cv.email}`} labels={home.contact} />
                     <p className="home-page__links">
                         {cv.links.toReversed().map((link) => (
-                            <a key={link.href} href={link.href}>
+                            <SiteLink key={link.href} href={link.href}>
                                 {link.label}
-                            </a>
+                            </SiteLink>
                         ))}
                     </p>
                 </DocSection>

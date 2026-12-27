@@ -1,3 +1,4 @@
+import { siteUrl } from '../routing/siteLink';
 import type { Cv } from './cv';
 
 export const en: Cv = {
@@ -14,6 +15,7 @@ export const en: Cv = {
         downloadCv: 'Download CV (PDF)',
         otherLanguageCv: 'Nederlandstalig cv (PDF)',
         contact: 'Contact',
+        newTab: 'opens in a new tab',
         mainNav: 'Main',
         about: 'About',
         cv: 'CV',
@@ -764,7 +766,7 @@ export const en: Cv = {
             group: 'part of the Visma group',
             note: 'Cloud accounting for 150,000+ businesses: a Java core app, with 29 React micro-frontends in a separate frontend monorepo.',
         },
-        siteUrl: 'https://larsvanderheydt.github.io/',
+        siteUrl,
         projects: {
             label: 'Projects',
             line: 'A design system (@lsvt/ui), a design-system adoption tracker (ds-pulse) and a UI text usage tracker (text-pulse). More on',

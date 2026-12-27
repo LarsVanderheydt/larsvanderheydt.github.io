@@ -43,7 +43,7 @@ The site is public: no colleague names, internal links or customer data.
 ```
 src/
   content/   cv.ts (types), en.ts and nl.ts: every word on the page; plainText.ts for the two text files
-  routing/   which page an address shows, old links, and where a page opens
+  routing/   which page an address shows, old links, where a page opens, and which links open a new tab (SiteLink)
   i18n/      language resolution (pure, tested), the useLang hook and the CvContext the sections read
   theme/     light/dark resolution (pure, tested) and the useTheme hook
   shaders/   WebGL/WebGPU effects, lazy-loaded; telemetry off, still under reduced motion

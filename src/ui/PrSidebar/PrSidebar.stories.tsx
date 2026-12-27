@@ -25,12 +25,11 @@ export default meta;
 export const Default: StoryObj<typeof PrSidebar> = {
     play: async ({ canvas, canvasElement }) => {
         await expect(canvas.getByRole('complementary', { name: 'Reviewers and checks' })).toBeVisible();
-        await expect(canvas.getByRole('link', { name: 'LarsVanderheydt on GitHub' })).toHaveAttribute(
-            'href',
-            'https://github.com/LarsVanderheydt',
-        );
+        await expect(
+            canvas.getByRole('link', { name: 'LarsVanderheydt on GitHub (opens in a new tab)' }),
+        ).toHaveAttribute('href', 'https://github.com/LarsVanderheydt');
         await expect(canvas.getByText('Review requested')).toBeVisible();
-        await expect(canvas.getByRole('link', { name: 'All checks have passed' })).toBeVisible();
+        await expect(canvas.getByRole('link', { name: 'All checks have passed (opens in a new tab)' })).toBeVisible();
         await expect(
             canvas
                 .getAllByRole('listitem')

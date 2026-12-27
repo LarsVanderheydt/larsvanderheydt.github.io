@@ -1,6 +1,7 @@
 import { GithubIcon, PassedIcon, PullRequestIcon, UsersIcon } from '@storybook/icons';
 
 import type { Home } from '../../content/cv';
+import { SiteLink } from '../SiteLink/SiteLink';
 import './PrSidebar.css';
 
 type Props = { label: string; reviewers: Home['reviewers']; checks: Home['checks'] };
@@ -22,9 +23,9 @@ export function PrSidebar({ label, reviewers, checks }: Props) {
                         <p className="pr-sidebar__who">
                             <strong>{author.name}</strong> <span>{author.role}</span>
                         </p>
-                        <a className="pr-sidebar__github" href={author.href} aria-label={author.linkLabel}>
+                        <SiteLink className="pr-sidebar__github" href={author.href} aria-label={author.linkLabel}>
                             <GithubIcon size={18} aria-hidden="true" />
-                        </a>
+                        </SiteLink>
                     </li>
                     <li>
                         <span className="pr-sidebar__avatar pr-sidebar__avatar--team" aria-hidden="true">
@@ -43,7 +44,7 @@ export function PrSidebar({ label, reviewers, checks }: Props) {
                 </h2>
                 <p className="pr-sidebar__passed">
                     <PassedIcon size={16} aria-hidden="true" />
-                    <a href={checks.href}>{checks.passed}</a>
+                    <SiteLink href={checks.href}>{checks.passed}</SiteLink>
                 </p>
                 <ul className="pr-sidebar__checks">
                     {Object.entries(checks.reasons).map(([name, reason]) => (

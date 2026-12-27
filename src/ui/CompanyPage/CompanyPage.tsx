@@ -1,5 +1,6 @@
 import { useCv } from '../../i18n/CvContext';
 import { pagePaths } from '../../routing/page';
+import { SiteLink } from '../SiteLink/SiteLink';
 import { StatList } from '../StatList/StatList';
 import './CompanyPage.css';
 
@@ -31,7 +32,7 @@ export function CompanyPage() {
                 <ul>
                     {company.sources.map((s) => (
                         <li key={s.href}>
-                            <a href={s.href}>{s.label}</a>
+                            <SiteLink href={s.href}>{s.label}</SiteLink>
                         </li>
                     ))}
                 </ul>

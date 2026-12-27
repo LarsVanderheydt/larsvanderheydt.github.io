@@ -1,5 +1,6 @@
 import { useCv } from '../../i18n/CvContext';
 import { Section } from '../Section/Section';
+import { SiteLink } from '../SiteLink/SiteLink';
 import './PersonalSection.css';
 
 export function PersonalSection() {
@@ -11,7 +12,7 @@ export function PersonalSection() {
                 {cv.personal.map((p) => (
                     <div key={p.label}>
                         <dt>{p.label}</dt>
-                        <dd>{p.href ? <a href={p.href}>{p.value}</a> : p.value}</dd>
+                        <dd>{p.href ? <SiteLink href={p.href}>{p.value}</SiteLink> : p.value}</dd>
                     </div>
                 ))}
             </dl>
