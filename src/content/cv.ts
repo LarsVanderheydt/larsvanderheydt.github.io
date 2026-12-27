@@ -1,10 +1,16 @@
 import type { Lang } from '../i18n/lang';
 import type { ProjectId } from '../routing/page';
+import type { CheckName } from './checks';
 import { en } from './en';
 import { nl } from './nl';
 
 // Bracketed writing prompts (`[Why: …`, `[Waarom: …`) and bare `[n]` number placeholders still wait for Lars's own words.
 const promptPattern = /\[\p{L}+:|^\s*\[n\]\s*$/iu;
+
+// Copy with links inside it: plain strings and links, printed one after the other.
+export type RichText = (string | { text: string; href: string })[];
+
+export type PageMeta = { title: string; description: string };
 
 export type Work = {
     title: string;
@@ -64,6 +70,8 @@ export type Project = {
     name: string;
     kind: string;
     period: string;
+    // The home page's text for the project.
+    line: string;
     what: string;
     why: string;
     how: { title: string; body: string }[];
@@ -102,6 +110,48 @@ export type CvPdf = {
     projects: { label: string; line: string };
 };
 
+// The looks of the home page's dialog, oldest first.
+export type EraId = 'bevel' | 'gloss' | 'flat' | 'tokens';
+
+export type Era = { label: string; caption: string };
+
+export type Reviewer = { name: string; role: string };
+
+export type Home = {
+    meta: PageMeta;
+    eyebrow: string;
+    headline: string;
+    intro: RichText;
+    dialog: { question: string; projects: string; cv: string; legend: string; close: string };
+    eras: Record<EraId, Era>;
+    doDont: {
+        title: string;
+        lead: RichText;
+        doTitle: string;
+        dos: [RichText, RichText, RichText];
+        dontTitle: string;
+        donts: [RichText, RichText, RichText];
+    };
+    contact: { copy: string; copied: string; copyFailed: string };
+    // The two files vite.config.ts writes from this content.
+    agents: { title: string; body: string; summaryFile: string; cvFile: string };
+    sidebar: string;
+    reviewers: {
+        title: string;
+        author: Reviewer & { href: string; linkLabel: string };
+        team: Reviewer & { state: string };
+    };
+    checks: { title: string; passed: string; href: string; reasons: Record<CheckName, string> };
+};
+
+export type AboutRowId = 'from' | 'sport' | 'boardGames' | 'beforeSoftware' | 'languages';
+
+export type About = {
+    meta: PageMeta;
+    title: string;
+    rows: Record<AboutRowId, { title: string; body: RichText }>;
+};
+
 export type SectionId = 'experience' | 'work' | 'projects' | 'strengths' | 'skills' | 'ai' | 'personal';
 
 export type Cv = {
@@ -119,6 +169,10 @@ export type Cv = {
         // Written in the other language, since it points at the PDF in that language.
         otherLanguageCv: string;
         contact: string;
+        mainNav: string;
+        about: string;
+        cv: string;
+        backToProjects: string;
         projectWhy: string;
         projectHow: string;
         builtWith: string;
@@ -138,6 +192,8 @@ export type Cv = {
     status: { employer: string; move: string };
     location: string;
     pitch: string;
+    home: Home;
+    about: About;
     intro: string;
     company: CompanyPage;
     email: string;

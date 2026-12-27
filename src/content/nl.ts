@@ -14,6 +14,10 @@ export const nl: Cv = {
         downloadCv: 'Cv downloaden (pdf)',
         otherLanguageCv: 'English CV (PDF)',
         contact: 'Contact',
+        mainNav: 'Hoofdmenu',
+        about: 'Over mij',
+        cv: 'Cv',
+        backToProjects: 'Terug naar de projecten',
         projectWhy: 'Waarom ik het bouwde',
         projectHow: 'Hoe het werkt',
         builtWith: 'Gebouwd met',
@@ -39,6 +43,133 @@ export const nl: Cv = {
     location: 'Oslo, Noorwegen',
     pitch: 'Ik maak grote codebases veiliger om aan te passen: de checks, tooling en AI-workflows waarmee productteams sneller opleveren, met minder verrassingen.',
     intro: 'Acht jaar software bouwen, de laatste vier bij Tripletex, onderdeel van de Visma-groep. Eerst tech lead van het bankteam, in een zwaar bank- en boekhouddomein; nu zorg ik voor de setup en de pipeline waarop elk team bouwt.',
+    home: {
+        meta: {
+            title: 'Lars Vanderheydt, Software Engineer',
+            description:
+                'Software engineer in Oslo, verhuist naar Vlaanderen. Werkt aan buildpipelines, testtooling, een design system en tools die de git-geschiedenis van een codebase lezen.',
+        },
+        eyebrow: 'Software engineer',
+        headline: 'Ik bouw pipelines en tooling waar een team op kan rekenen, zodat ze met een gerust hart live gaan.',
+        intro: [
+            'Ik werk aan het deel van software dat je pas opmerkt als het misloopt: de checks voor een merge, tests die elke keer hetzelfde antwoord geven, fouten die je kunt lezen. Daarnaast bouw ik ',
+            { text: 'een design system', href: '/projects/lsvt-ui/' },
+            ' en tools die vragen over een codebase beantwoorden vanuit haar eigen geschiedenis. Ik woon in Oslo en verhuis naar Vlaanderen.',
+        ],
+        dialog: {
+            question: 'Software engineer. Wil je het cv?',
+            projects: 'Bekijk projecten',
+            cv: 'Lees mijn cv',
+            legend: 'Spoel dit venster terug',
+            close: 'Sluiten, terug naar Tokens',
+        },
+        eras: {
+            bevel: { label: 'Reliëf', caption: 'Duw maar hard. Vroeger duwde een knop terug.' },
+            gloss: { label: 'Glanzend', caption: 'De knop ziet er nat uit. Dat was de bedoeling.' },
+            flat: { label: 'Plat', caption: 'Is dat een knop? Moeilijk te zeggen.' },
+            tokens: {
+                label: 'Tokens',
+                caption: 'Deze haalt zijn kleuren van de pagina. Wissel van thema en hij kleurt mee.',
+            },
+        },
+        doDont: {
+            title: 'Wel en niet',
+            lead: [
+                'De vorm komt van de docspagina’s van ',
+                { text: 'mijn componentenbibliotheek', href: 'https://larsvanderheydt.github.io/storybook/' },
+                '.',
+            ],
+            doTitle: 'Wel',
+            dos: [
+                ['De build laten falen als een regel ertoe doet.'],
+                ['Een lintregel in de gedeelde config zetten, dan heeft elke app hem.'],
+                [
+                    { text: 'Tellen waar iets gebruikt wordt', href: '/projects/text-pulse/' },
+                    ' voor je het verwijdert.',
+                ],
+            ],
+            dontTitle: 'Niet',
+            donts: [
+                ['Een waarschuwing toevoegen die niemand leest.'],
+                [
+                    { text: 'Een component kopiëren', href: '/projects/ds-pulse/' },
+                    ' naar je app om één kleur te veranderen.',
+                ],
+                [
+                    'Code van een agent mergen voor iemand ',
+                    { text: 'de diff gelezen heeft', href: '/projects/agent-review-pipeline/' },
+                    '.',
+                ],
+            ],
+        },
+        contact: { copy: 'Kopieer adres', copied: 'Gekopieerd', copyFailed: 'Kopiëren mislukt, selecteer het adres' },
+        agents: {
+            title: 'Voor agents',
+            body: 'Lees je deze site met een taalmodel? In deze twee bestanden staan dezelfde feiten als platte tekst, in het Engels.',
+            summaryFile: 'Een korte samenvatting, met links.',
+            cvFile: 'Het volledige cv.',
+        },
+        sidebar: 'Reviewers en checks',
+        reviewers: {
+            title: 'Reviewers',
+            author: {
+                name: 'LarsVanderheydt',
+                role: 'Auteur',
+                href: 'https://github.com/LarsVanderheydt',
+                linkLabel: 'LarsVanderheydt op GitHub',
+            },
+            team: { name: 'recruiting-team', role: 'Eender welk team', state: 'Review gevraagd' },
+        },
+        checks: {
+            title: 'Checks',
+            passed: 'Alle checks zijn geslaagd',
+            href: 'https://github.com/LarsVanderheydt/larsvanderheydt.github.io/actions',
+            reasons: {
+                TypeScript: 'Vangt een verkeerde waarde op voor de code draait.',
+                Lint: 'Zegt wat een reviewer anders had moeten zeggen.',
+                Format: 'Geen discussies over spaties in de review.',
+                'Unit tests': 'Elke functie doet nog altijd wat ze belooft.',
+                'Storybook tests': 'Componenten worden getest in een echte browser.',
+                Build: 'Geen build, geen deploy.',
+            },
+        },
+    },
+    about: {
+        meta: {
+            title: 'Over mij · Lars Vanderheydt',
+            description:
+                'Waar Lars Vanderheydt vandaan komt en wat hij doet als hij niet achter zijn toetsenbord zit: sport, bordspellen, talen, en wat er voor de software kwam.',
+        },
+        title: 'Weg van het toetsenbord',
+        rows: {
+            from: {
+                title: 'Thuis',
+                body: ['Opgegroeid in Oostende, aan zee. Ik woon sinds 2022 in Oslo en verhuis terug naar Vlaanderen.'],
+            },
+            sport: { title: 'Sport', body: ['CrossFit sinds 2024.'] },
+            boardGames: {
+                title: 'Bordspellen',
+                body: [
+                    'Een hele plank vol. ',
+                    {
+                        text: 'Kijk welke ik heb',
+                        href: 'https://boardgamegeek.com/collection/user/Lsvt?subtype=boardgame&own=1&ff=1',
+                    },
+                    ' op BoardGameGeek.',
+                ],
+            },
+            beforeSoftware: {
+                title: 'Voor de software',
+                body: [
+                    'In het middelbaar volgde ik elektriciteit, met een extra jaar groene energie. Dat jaar ging vooral over windturbines.',
+                ],
+            },
+            languages: {
+                title: 'Talen',
+                body: ['Nederlands van thuis uit, Engels op het werk, en genoeg Noors om in te werken.'],
+            },
+        },
+    },
     company: {
         linkText: 'Tripletex',
         back: 'Terug naar het cv',
@@ -239,6 +370,7 @@ export const nl: Cv = {
                 name: '@lsvt/ui',
                 kind: 'Design system',
                 period: '2026',
+                line: 'Zo vind ik dat een bedrijf zijn design system moet bouwen: met een duidelijke mening, maar flexibel. Het team achter het design system heeft het laatste woord, zodat de hele app één geheel blijft. Het is een React-bibliotheek op npm, met regels en lintchecks voor elke component.',
                 what: 'Een React-componentenbibliotheek met een eigen Storybook, tests en een regelpagina voor elke component, gepubliceerd op npm onder de MIT-licentie.',
                 why: 'Ik wilde een plek om te testen hoe een design system moet werken als de code grotendeels met een AI-assistent geschreven wordt. Een assistent kan geen collega vragen wanneer je een component gebruikt, dus elk component krijgt een pagina met regels, en een linter bewaakt de meeste daarvan.',
                 how: [
@@ -297,6 +429,7 @@ export const nl: Cv = {
                 name: 'ds-pulse',
                 kind: 'Analyse van design systems',
                 period: '2026',
+                line: 'Hoe weet het team achter een design system of het goed bezig is? ds-pulse leest de git-geschiedenis en telt waar elke component gebruikt wordt, en waar mensen eromheen werken.',
                 what: 'Meet hoe een design system ingang vindt doorheen de git-geschiedenis van een bedrijf, commit per commit, zodat je ziet waar het gebruik groeit, stilvalt of omzeild wordt.',
                 why: 'Domeinteams hebben dashboards en een datawarehouse; het platformteam had niets voor zijn design system. ds-pulse geeft elke rol een snel overzicht, en via de MCP-server vraagt iedereen een AI-assistent om een eigen dashboard, zonder een querytaal te leren. Omdat het de volledige git-geschiedenis leest, zie je of een component gebruikt en weer verlaten werd, of nooit gebruikt is.',
                 how: [
@@ -348,6 +481,7 @@ export const nl: Cv = {
                 name: 'text-pulse',
                 kind: 'Analyse van UI-teksten',
                 period: '2026',
+                line: 'Vindt UI-tekstsleutels die nergens meer gebruikt worden, en zegt welke je veilig kunt verwijderen.',
                 what: 'De tegenhanger van ds-pulse voor UI-teksten: toont waar elke tekstsleutel gebruikt, geïmporteerd of samengesteld wordt, en welke sleutels nergens meer gebruikt worden.',
                 why: 'In een codebase met bijna 25 jaar geschiedenis durft niemand een tekstsleutel te verwijderen: hij kan tijdens het draaien uit stukken opgebouwd worden, dus ongebruikte tekst stapelt zich op en wordt toch vertaald. Twee eerdere pogingen van backendontwikkelaars liepen vast. text-pulse toont waar elke sleutel gebruikt, geïmporteerd of opgebouwd wordt, en beoordeelt elke ongebruikte sleutel als veilig te verwijderen of eerst na te kijken, zodat de opkuis elke keer slaagt. Het is een zusje van ds-pulse, met hetzelfde snelle overzicht en een MCP-server, omdat tekstsleutels anders in de code zitten dan componenten.',
                 how: [
@@ -384,6 +518,7 @@ export const nl: Cv = {
                 name: 'Agent review pipeline',
                 kind: 'AI-ontwikkelworkflow',
                 period: '2026',
+                line: 'Hoe ik met AI-codeeragents werk. Ik schrijf de briefing, en ik lees de diff na voor er iets gemerged wordt.',
                 what: 'Mijn eigen opzet om software te bouwen met AI-codeeragents. Ik schrijf de briefing; agents maken een plan, bouwen en proberen de wijziging kapot te maken; er wordt niets gemerged voor de checks slagen en ik het nagelezen heb.',
                 why: 'AI-agents schrijven snel code, maar code die niemand gecontroleerd heeft is een risico, geen winst. Ik wilde de snelheid én de controle over mijn werk houden. Daarom start het werk vanuit een briefing die ik zelf schrijf, heeft een tweede agent als enige taak te zoeken wat er fout is, draaien dezelfde lint-, type- en testchecks als bij code die ik met de hand schrijf, en lees ik de diff na voor er iets gemerged wordt. Als de opzet iets fout doet, pas ik de opzet aan, zodat dezelfde fout niet terugkomt.',
                 fact: {

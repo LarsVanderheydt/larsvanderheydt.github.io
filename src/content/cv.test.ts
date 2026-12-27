@@ -1,11 +1,23 @@
 import { describe, expect, it } from 'vitest';
 
-import { projectIds } from '../routing/page';
+import { pageFromPath, projectIds } from '../routing/page';
 import { cvs, unfilledPrompts, unfilledPromptsMessage } from './cv';
-import type { Cv } from './cv';
+import type { Cv, RichText } from './cv';
 
 const period = /^\d{4}(–(\d{4}|now|nu))?$/;
 const languages = Object.entries(cvs);
+
+const hrefsIn = (text: RichText): string[] => text.flatMap((part) => (typeof part === 'string' ? [] : [part.href]));
+
+const richTexts = ({ home, about }: Cv): RichText[] => [
+    home.intro,
+    home.doDont.lead,
+    ...home.doDont.dos,
+    ...home.doDont.donts,
+    ...Object.values(about.rows).map((row) => row.body),
+];
+
+const isSitePage = (href: string): boolean => href.startsWith('/') && pageFromPath(href) !== null;
 
 describe.each(languages)('cv content (%s)', (_, cv) => {
     it('uses unique work titles, since they are React keys and anchors', () => {
@@ -41,6 +53,11 @@ describe.each(languages)('cv content (%s)', (_, cv) => {
         ).toEqual([]);
         expect(cv.pdf.siteUrl).toMatch(/^https:\/\//);
         expect(cv.email).toMatch(/^[^@\s]+@[^@\s]+\.[a-z]+$/);
+    });
+
+    it('links the home and About copy only to pages of this site or https', () => {
+        const hrefs = [...richTexts(cv).flatMap(hrefsIn), cv.home.reviewers.author.href, cv.home.checks.href];
+        expect(hrefs.filter((href) => !isSitePage(href) && !href.startsWith('https://'))).toEqual([]);
     });
 
     it('links the company page from a word that is in the intro', () => {
@@ -85,6 +102,9 @@ describe.each(languages)('cv content (%s)', (_, cv) => {
 const sameYears = (value: string): string => value.replace('nu', 'now');
 
 const shape = (cv: Cv): unknown => ({
+    copyLinks: richTexts(cv).map(hrefsIn),
+    home: [Object.keys(cv.home.eras), cv.home.reviewers.author.href, cv.home.checks.href],
+    about: Object.keys(cv.about.rows),
     work: cv.work.map((w) => [sameYears(w.period), w.details.length, w.tags.length, w.pdf?.bullets.length]),
     roles: cv.roles.map((r) => [r.company, sameYears(r.period), r.details.length]),
     company: [
@@ -98,6 +118,7 @@ const shape = (cv: Cv): unknown => ({
         p.id,
         p.name,
         p.period,
+        p.line !== '',
         p.how.length,
         p.fact?.value,
         p.tags.length,

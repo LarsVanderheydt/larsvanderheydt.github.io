@@ -14,6 +14,10 @@ export const en: Cv = {
         downloadCv: 'Download CV (PDF)',
         otherLanguageCv: 'Nederlandstalig cv (PDF)',
         contact: 'Contact',
+        mainNav: 'Main',
+        about: 'About',
+        cv: 'CV',
+        backToProjects: 'Back to projects',
         projectWhy: 'Why I built it',
         projectHow: 'How it works',
         builtWith: 'Built with',
@@ -39,6 +43,127 @@ export const en: Cv = {
     location: 'Oslo, Norway',
     pitch: 'I make large codebases safer to change: the checks, tooling and AI workflows that let product teams ship faster with fewer surprises.',
     intro: 'Eight years building software, the last four at Tripletex, part of the Visma group. Tech lead of the bank team first, in a heavy banking and accounting domain; now I look after the setup and pipeline every team builds on.',
+    home: {
+        meta: {
+            title: 'Lars Vanderheydt, Software Engineer',
+            description:
+                'Software engineer based in Oslo, Norway, moving to Flanders, Belgium. Works on build pipelines, test tooling, a design system and tools that read a codebase’s git history.',
+        },
+        eyebrow: 'Software engineer',
+        headline: 'I build pipelines and tooling a team can trust, so they ship with confidence.',
+        intro: [
+            'I work on the part of software most people notice only when it breaks: the checks before a merge, tests that give the same answer every time, failures you can read. On the side I build ',
+            { text: 'a design system', href: '/projects/lsvt-ui/' },
+            ' and tools that answer questions about a codebase from its own history. Based in Oslo, moving to Flanders.',
+        ],
+        dialog: {
+            question: 'Software engineer. Want the CV?',
+            projects: 'See projects',
+            cv: 'Read my CV',
+            legend: 'Rewind this dialog',
+            close: 'Close, back to Tokens',
+        },
+        eras: {
+            bevel: { label: 'Bevelled', caption: 'Press it hard. Buttons used to push back.' },
+            gloss: { label: 'Glossy', caption: 'The button looks wet. That was on purpose.' },
+            flat: { label: 'Flat', caption: 'Is it a button? Hard to tell.' },
+            tokens: {
+                label: 'Tokens',
+                caption: 'This one takes its colours from the page. Switch the theme and it follows.',
+            },
+        },
+        doDont: {
+            title: 'Do and don’t',
+            lead: [
+                'The format comes from the docs pages of ',
+                { text: 'my component library', href: 'https://larsvanderheydt.github.io/storybook/' },
+                '.',
+            ],
+            doTitle: 'Do',
+            dos: [
+                ['Make the build fail when a rule matters.'],
+                ['Put a lint rule in the shared config, so every app gets it.'],
+                [{ text: 'Count the usages', href: '/projects/text-pulse/' }, ' before deleting anything.'],
+            ],
+            dontTitle: 'Don’t',
+            donts: [
+                ['Add a warning nobody will read.'],
+                [{ text: 'Copy a component', href: '/projects/ds-pulse/' }, ' into your app to change one colour.'],
+                [
+                    'Merge code from an agent before someone has ',
+                    { text: 'read the diff', href: '/projects/agent-review-pipeline/' },
+                    '.',
+                ],
+            ],
+        },
+        contact: { copy: 'Copy email', copied: 'Copied', copyFailed: 'Copy failed, select the address' },
+        agents: {
+            title: 'For agents',
+            body: 'If you read this site with a language model, these two files have the same facts in plain text.',
+            summaryFile: 'A short summary, with links.',
+            cvFile: 'The full CV.',
+        },
+        sidebar: 'Reviewers and checks',
+        reviewers: {
+            title: 'Reviewers',
+            author: {
+                name: 'LarsVanderheydt',
+                role: 'Author',
+                href: 'https://github.com/LarsVanderheydt',
+                linkLabel: 'LarsVanderheydt on GitHub',
+            },
+            team: { name: 'recruiting-team', role: 'Any team, really', state: 'Review requested' },
+        },
+        checks: {
+            title: 'Checks',
+            passed: 'All checks have passed',
+            href: 'https://github.com/LarsVanderheydt/larsvanderheydt.github.io/actions',
+            reasons: {
+                TypeScript: 'Catches the wrong kind of value before the code runs.',
+                Lint: 'Catches what a reviewer would otherwise have to point out.',
+                Format: 'No spacing debates in review.',
+                'Unit tests': 'Each function still does what it says.',
+                'Storybook tests': 'Components are tested in a real browser.',
+                Build: 'No build, no deploy.',
+            },
+        },
+    },
+    about: {
+        meta: {
+            title: 'About · Lars Vanderheydt',
+            description:
+                'Where Lars Vanderheydt comes from and what he does away from the keyboard: sport, board games, languages, and what came before software.',
+        },
+        title: 'Away from the keyboard',
+        rows: {
+            from: {
+                title: 'From',
+                body: ['Grew up in Ostend, on the Belgian coast. Living in Oslo since 2022, moving back to Flanders.'],
+            },
+            sport: { title: 'Sport', body: ['CrossFit since 2024.'] },
+            boardGames: {
+                title: 'Board games',
+                body: [
+                    'There is a shelf of them. ',
+                    {
+                        text: 'See which ones I own',
+                        href: 'https://boardgamegeek.com/collection/user/Lsvt?subtype=boardgame&own=1&ff=1',
+                    },
+                    ' on BoardGameGeek.',
+                ],
+            },
+            beforeSoftware: {
+                title: 'Before software',
+                body: [
+                    'I studied electricity in secondary school, with an extra year on green energy. That year was mostly wind turbines.',
+                ],
+            },
+            languages: {
+                title: 'Languages',
+                body: ['Dutch from home, English at work, and enough Norwegian to work in it.'],
+            },
+        },
+    },
     company: {
         linkText: 'Tripletex',
         back: 'Back to the CV',
@@ -237,6 +362,7 @@ export const en: Cv = {
                 name: '@lsvt/ui',
                 kind: 'Design system',
                 period: '2026',
+                line: 'My view on how a company should build its design system: opinionated, but flexible. The design system team has the final say, so the whole app stays consistent. It is a React library on npm, with rules and lint checks for each component.',
                 what: 'A React component library with its own Storybook, tests and a rules page for every component, published on npm under the MIT licence.',
                 why: 'I wanted a place to test how a design system should work when the code is mostly written with an AI assistant. An assistant can’t ask a colleague when to use a component, so each one ships a rules page, and a linter enforces most rules.',
                 how: [
@@ -295,6 +421,7 @@ export const en: Cv = {
                 name: 'ds-pulse',
                 kind: 'Design-system analytics',
                 period: '2026',
+                line: 'How does a design system team know it is on the right track? ds-pulse reads the git history and counts where each component is used, and where people work around it.',
                 what: 'Measures how a design system is adopted across a company’s git history, commit by commit, so you can see where adoption grows, stalls or gets worked around.',
                 why: 'Domain teams have dashboards and a data warehouse; the platform team had nothing for its design system. ds-pulse gives every role a quick overview, and through its MCP server anyone can ask an AI assistant for their own dashboard, without learning a query language. Because it reads the whole git history, it shows whether a component was used and then dropped, or never used at all.',
                 how: [
@@ -345,6 +472,7 @@ export const en: Cv = {
                 name: 'text-pulse',
                 kind: 'UI text analytics',
                 period: '2026',
+                line: 'Finds UI text keys that nothing uses any more, and says which are safe to delete.',
                 what: 'The sibling of ds-pulse for UI text: shows where each text key is used, imported or built, and which keys nothing uses any more.',
                 why: 'In a codebase with almost 25 years of history, nobody dares to delete a text key: it might be built from parts at runtime, so unused text piles up and still gets translated. Two earlier attempts by backend developers stalled. text-pulse shows where each key is used, imported or built, and grades every unused key as safe to delete or one to check first, so the cleanup succeeds every time. It is a sibling of ds-pulse, with the same quick overview and MCP server, because text keys hide in code differently from components.',
                 how: [
@@ -380,6 +508,7 @@ export const en: Cv = {
                 name: 'Agent review pipeline',
                 kind: 'AI development workflow',
                 period: '2026',
+                line: 'How I work with AI coding agents. I write the brief, and I read the diff before anything merges.',
                 what: 'My own setup for building software with AI coding agents. I write the brief; agents plan, build and try to break the change; nothing merges until the checks pass and I have reviewed it.',
                 why: 'AI agents write code fast, but code nobody checked is a risk, not a saving. I wanted the speed and to stay in control of my work. So work starts from a brief I write, a second agent’s only job is to find what is wrong, the same lint, type and test checks run as on code I write by hand, and I read the diff before anything merges. When the setup gets something wrong, I fix the setup, so the same mistake does not come back.',
                 fact: {
