@@ -131,7 +131,7 @@ const shape = (cv: Cv): unknown => ({
     projects: cv.projects.items.map((p) => [
         p.id,
         p.name,
-        p.period,
+        sameYears(p.period),
         p.home.body.length,
         p.how.length,
         p.fact?.value,

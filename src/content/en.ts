@@ -274,9 +274,9 @@ export const en: Cv = {
         linkText: 'Tripletex',
         back: 'Back to the CV',
         title: 'Tripletex',
-        lead: 'One of Norway’s leading cloud accounting systems, used by 150,000 businesses. Part of the Visma group, and where I have worked since 2022.',
+        lead: 'One of Norway’s leading cloud accounting systems, used by over 160,000 businesses. Part of the Visma group, and where I have worked since 2022.',
         stats: [
-            { value: '150,000', label: 'Norwegian businesses use it (2025)' },
+            { value: '160,000+', label: 'Norwegian businesses use it (2026)' },
             { value: '€140M', label: 'revenue in 2025, up 19% on the year before' },
             { value: '~300', label: 'employees, 135+ of them in product and development' },
             { value: '2002', label: 'founded; part of Visma since 2016' },
@@ -284,7 +284,7 @@ export const en: Cv = {
         sections: [
             {
                 title: 'What it does',
-                body: 'Small and medium-sized businesses and their accountants use Tripletex for bookkeeping, invoicing, payroll, bank, VAT and year-end. It talks directly to Norwegian banks and to the tax authorities. When Visma bought it in 2016 it had about 10,000 customers; now it has fifteen times as many.',
+                body: 'Small and medium-sized businesses and their accountants use Tripletex for bookkeeping, invoicing, payroll, bank, VAT and year-end. It talks directly to Norwegian banks and to the tax authorities. When Visma bought it in 2016 it had about 10,000 customers; now it has sixteen times as many.',
                 stats: [],
             },
             {
@@ -319,6 +319,7 @@ export const en: Cv = {
                 label: 'Visma press release, 150,000 customers (November 2025)',
                 href: 'https://publish.ne.cision.com/Release/ViewReleaseHtml/82E61C8B666E36B0',
             },
+            { label: 'Tripletex, over 160,000 customers (December 2026)', href: 'https://www.tripletex.no/' },
             { label: 'kode24: Tripletex as an employer', href: 'https://partner.kode24.no/tripletex' },
             {
                 label: 'Visma annual report 2025',
@@ -466,11 +467,11 @@ export const en: Cv = {
                 id: 'lsvt-ui',
                 name: '@lsvt/ui',
                 kind: 'Design system',
-                period: '2026',
+                period: '2026–now',
                 home: {
                     lead: 'My view on how a company should build its design system: opinionated, but flexible. The design system team has the final say, so the whole app stays consistent.',
                     body: [
-                        'I wanted to test how that works when the code is mostly written with an AI assistant. An assistant can’t ask a colleague when to use a component, so each one ships a rules page, and a linter enforces most rules.',
+                        'I wanted to test how that works when the code is mostly written with an AI assistant. An assistant can’t ask a colleague when to use a component, so each one ships a rules page, and a linter enforces many of the rules.',
                     ],
                     link: 'How @lsvt/ui works',
                 },
@@ -483,7 +484,7 @@ export const en: Cv = {
                     },
                     {
                         title: 'Rules a linter enforces',
-                        body: 'Most rules come with an ESLint or Stylelint check, so breaking one shows up in the editor instead of in review.',
+                        body: 'Many rules come with an ESLint or Stylelint check, so breaking one shows up in the editor instead of in review.',
                     },
                     {
                         title: 'Stories that test themselves',
@@ -531,7 +532,7 @@ export const en: Cv = {
                 id: 'ds-pulse',
                 name: 'ds-pulse',
                 kind: 'Design-system analytics',
-                period: '2026',
+                period: '2026–now',
                 home: {
                     lead: 'How does a design system team know it is on the right track?',
                     body: [
@@ -589,7 +590,7 @@ export const en: Cv = {
                 id: 'text-pulse',
                 name: 'text-pulse',
                 kind: 'UI text analytics',
-                period: '2026',
+                period: '2026–now',
                 home: {
                     lead: 'Nobody dares to delete a text key: it might be built from parts at runtime, so unused text piles up and still gets translated.',
                     body: [
@@ -602,7 +603,7 @@ export const en: Cv = {
                 how: [
                     {
                         title: 'Reads code like a compiler',
-                        body: 'It parses TypeScript, Java and JSP, and follows a key built from parts through its types, so a key made from a known set of values still counts as used.',
+                        body: 'It parses TypeScript, Java and JSP, and follows a key built from parts through its types, so a key made from a known set of values still counts as used. It also reads the texts in Kotlin and JSON5 files.',
                     },
                     {
                         title: 'A verdict with its confidence',
@@ -631,7 +632,7 @@ export const en: Cv = {
                 id: 'agent-review-pipeline',
                 name: 'Agent review pipeline',
                 kind: 'AI development workflow',
-                period: '2026',
+                period: '2026–now',
                 home: {
                     lead: 'How I work with AI coding agents. Code nobody checked is a risk, not a saving.',
                     body: [
@@ -860,7 +861,7 @@ export const en: Cv = {
         employer: {
             company: 'Tripletex',
             group: 'part of the Visma group',
-            note: 'Cloud accounting for 150,000+ businesses: a Java core app, with 29 React micro-frontends in a separate frontend monorepo.',
+            note: 'Cloud accounting for 160,000+ businesses: a Java core app, with 29 React micro-frontends in a separate frontend monorepo.',
         },
         siteUrl,
         projects: {

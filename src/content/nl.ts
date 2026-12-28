@@ -283,9 +283,9 @@ export const nl: Cv = {
         linkText: 'Tripletex',
         back: 'Terug naar het cv',
         title: 'Tripletex',
-        lead: 'Een van de grootste online boekhoudpakketten van Noorwegen, gebruikt door 150.000 bedrijven. Onderdeel van de Visma-groep, en waar ik sinds 2022 werk.',
+        lead: 'Een van de grootste online boekhoudpakketten van Noorwegen, gebruikt door meer dan 160.000 bedrijven. Onderdeel van de Visma-groep, en waar ik sinds 2022 werk.',
         stats: [
-            { value: '150.000', label: 'Noorse bedrijven gebruiken het (2025)' },
+            { value: '160.000+', label: 'Noorse bedrijven gebruiken het (2026)' },
             { value: '€140 mln', label: 'omzet in 2025, 19% meer dan het jaar ervoor' },
             { value: '~300', label: 'medewerkers, waarvan 135+ in product en ontwikkeling' },
             { value: '2002', label: 'opgericht; sinds 2016 deel van Visma' },
@@ -293,7 +293,7 @@ export const nl: Cv = {
         sections: [
             {
                 title: 'Wat het doet',
-                body: 'Kleine en middelgrote bedrijven en hun boekhouders gebruiken Tripletex voor boekhouding, facturatie, loonverwerking, bank, btw en jaarafsluiting. Het praat rechtstreeks met Noorse banken en met de belastingdienst. Toen Visma het in 2016 kocht, had het zo’n 10.000 klanten; nu zijn het er vijftien keer zoveel.',
+                body: 'Kleine en middelgrote bedrijven en hun boekhouders gebruiken Tripletex voor boekhouding, facturatie, loonverwerking, bank, btw en jaarafsluiting. Het praat rechtstreeks met Noorse banken en met de belastingdienst. Toen Visma het in 2016 kocht, had het zo’n 10.000 klanten; nu zijn het er zestien keer zoveel.',
                 stats: [],
             },
             {
@@ -328,6 +328,7 @@ export const nl: Cv = {
                 label: 'Persbericht Visma, 150.000 klanten (november 2025)',
                 href: 'https://publish.ne.cision.com/Release/ViewReleaseHtml/82E61C8B666E36B0',
             },
+            { label: 'Tripletex, meer dan 160.000 klanten (december 2026)', href: 'https://www.tripletex.no/' },
             { label: 'kode24: Tripletex als werkgever', href: 'https://partner.kode24.no/tripletex' },
             {
                 label: 'Jaarverslag Visma 2025',
@@ -477,11 +478,11 @@ export const nl: Cv = {
                 id: 'lsvt-ui',
                 name: '@lsvt/ui',
                 kind: 'Design system',
-                period: '2026',
+                period: '2026–nu',
                 home: {
                     lead: 'Hoe een bedrijf volgens mij zijn design system moet bouwen: met duidelijke keuzes, maar flexibel. Het team achter het design system heeft het laatste woord, zodat de hele app één geheel blijft.',
                     body: [
-                        'Ik wilde testen hoe dat werkt als de code grotendeels met een AI-assistent geschreven wordt. Een assistent kan geen collega vragen wanneer je een component gebruikt, dus elke component krijgt een pagina met regels, en een linter bewaakt de meeste daarvan.',
+                        'Ik wilde testen hoe dat werkt als de code grotendeels met een AI-assistent geschreven wordt. Een assistent kan geen collega vragen wanneer je een component gebruikt, dus elke component krijgt een pagina met regels, en een linter bewaakt veel van die regels.',
                     ],
                     link: 'Hoe @lsvt/ui werkt',
                 },
@@ -494,7 +495,7 @@ export const nl: Cv = {
                     },
                     {
                         title: 'Regels die een linter afdwingt',
-                        body: 'De meeste regels hebben een ESLint- of Stylelint-check, zodat een overtreding al in de editor opvalt en niet pas in de review.',
+                        body: 'Veel regels hebben een ESLint- of Stylelint-check, zodat een overtreding al in de editor opvalt en niet pas in de review.',
                     },
                     {
                         title: 'Stories die zichzelf testen',
@@ -545,7 +546,7 @@ export const nl: Cv = {
                 id: 'ds-pulse',
                 name: 'ds-pulse',
                 kind: 'Analyse van design systems',
-                period: '2026',
+                period: '2026–nu',
                 home: {
                     lead: 'Hoe weet het team achter een design system of het goed bezig is?',
                     body: [
@@ -604,7 +605,7 @@ export const nl: Cv = {
                 id: 'text-pulse',
                 name: 'text-pulse',
                 kind: 'Analyse van UI-teksten',
-                period: '2026',
+                period: '2026–nu',
                 home: {
                     lead: 'Niemand durft een tekstsleutel te verwijderen: misschien stelt de code hem pas in runtime samen. Zo stapelt ongebruikte tekst zich op, en die wordt nog altijd vertaald.',
                     body: [
@@ -617,7 +618,7 @@ export const nl: Cv = {
                 how: [
                     {
                         title: 'Leest code zoals een compiler',
-                        body: 'Het parset TypeScript, Java en JSP, en volgt een sleutel die uit stukken wordt samengesteld via zijn types, zodat een sleutel uit een gekende reeks waarden toch als gebruikt telt.',
+                        body: 'Het parset TypeScript, Java en JSP, en volgt een sleutel die uit stukken wordt samengesteld via zijn types, zodat een sleutel uit een gekende reeks waarden toch als gebruikt telt. Het leest ook de teksten in Kotlin- en JSON5-bestanden.',
                     },
                     {
                         title: 'Een oordeel met zijn betrouwbaarheid',
@@ -647,7 +648,7 @@ export const nl: Cv = {
                 id: 'agent-review-pipeline',
                 name: 'Agent review pipeline',
                 kind: 'AI-ontwikkelworkflow',
-                period: '2026',
+                period: '2026–nu',
                 home: {
                     lead: 'Hoe ik werk met AI-agents die code schrijven. Code die niemand gecontroleerd heeft, is een risico, geen winst.',
                     body: [
@@ -897,7 +898,7 @@ export const nl: Cv = {
         employer: {
             company: 'Tripletex',
             group: 'onderdeel van de Visma-groep',
-            note: 'Online boekhouding voor meer dan 150.000 bedrijven: een Java-kernapp, met 29 React-micro-frontends in een aparte frontend-monorepo.',
+            note: 'Online boekhouding voor meer dan 160.000 bedrijven: een Java-kernapp, met 29 React-micro-frontends in een aparte frontend-monorepo.',
         },
         siteUrl,
         projects: {
