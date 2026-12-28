@@ -132,6 +132,25 @@ export const Column280Dutch: Story = {
     play: fitsItsColumn,
 };
 
+// Whether the row of looks just fits its column depends on the font; that no choice moves a look does not.
+export const KeepsTheLooksInPlaceInANarrowColumn: Story = {
+    decorators: [inColumn(280)],
+    play: async ({ canvas, canvasElement, userEvent }) => {
+        const [bevelled, glossy, flat] = canvas.getAllByRole('radio');
+        const boxes = () => canvas.getAllByRole('radio').map((radio) => radio.getBoundingClientRect().toJSON());
+        const before = boxes();
+        await userEvent.click(bevelled);
+        await settled(canvasElement);
+        await expect(boxes()).toEqual(before);
+        await userEvent.click(glossy);
+        await settled(canvasElement);
+        await expect(boxes()).toEqual(before);
+        await userEvent.click(flat);
+        await settled(canvasElement);
+        await expect(boxes()).toEqual(before);
+    },
+};
+
 export const ArrowKeysAnnounceTheLook: Story = {
     play: async ({ canvas, canvasElement, userEvent }) => {
         canvas.getByRole('radio', { name: 'Tokens' }).focus();

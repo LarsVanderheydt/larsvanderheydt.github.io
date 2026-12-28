@@ -58,7 +58,7 @@ export function EraDialog({ eras, title, question, primary, secondary, legend, c
                 <legend>{legend}</legend>
                 <div className="era__looks">
                     {looks.map(([look, { label }]) => (
-                        <label key={look}>
+                        <label key={look} data-label={label}>
                             <input
                                 ref={look === 'tokens' ? tokens : undefined}
                                 type="radio"

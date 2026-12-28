@@ -315,4 +315,14 @@
         padding-inline: 0.6rem;
         line-height: 1.2;
     }
+
+    /* The chosen label is bolder: each keeps the room for that, or a choice could wrap the row and move the captions. */
+    .era__looks label::after {
+        content: attr(data-label);
+        display: block;
+        height: 0;
+        overflow: hidden;
+        font-weight: 500;
+        visibility: hidden;
+    }
 }
