@@ -109,6 +109,8 @@ export const KeepsTheViewButtonsInPlaceAroundATrip: Story = {
     ...onALaptop,
     play: async ({ canvas, userEvent }) => {
         const norway = canvas.getByRole('button', { name: globe.views.norway });
+        // In view first: a click gives focus, and focus out of view starts a smooth scroll that runs on into the test.
+        norway.scrollIntoView({ block: 'center', behavior: 'instant' });
         await userEvent.click(norway);
         // The map is at the end of the list here, which a trip makes longer.
         scrollBy({ top: norway.getBoundingClientRect().top - 500, behavior: 'instant' });
