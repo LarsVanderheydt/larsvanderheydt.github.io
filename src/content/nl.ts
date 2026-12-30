@@ -283,7 +283,7 @@ export const nl: Cv = {
         linkText: 'Tripletex',
         back: 'Terug naar het cv',
         title: 'Tripletex',
-        lead: 'Een van de grootste online boekhoudpakketten van Noorwegen, gebruikt door meer dan 160.000 bedrijven. Onderdeel van de Visma-groep, en waar ik sinds 2022 werk.',
+        lead: 'Een van de toonaangevende online boekhoudpakketten van Noorwegen, gebruikt door meer dan 160.000 bedrijven. Onderdeel van de Visma-groep, en waar ik sinds 2022 werk.',
         stats: [
             { value: '160.000+', label: 'Noorse bedrijven gebruiken het (2026)' },
             { value: '€140 mln', label: 'omzet in 2025, 19% meer dan het jaar ervoor' },
@@ -382,7 +382,7 @@ export const nl: Cv = {
             details: [
                 'Verplicht op elke PR: typecheck, ESLint, Stylelint, unit- en browsertests, Storybook-build en de end-to-end-tests van de gewijzigde app; een merge queue draait ze opnieuw vóór main.',
                 'Checks draaien alleen voor wat een wijziging raakt: per PR een typecheck op een mediaan van 3 van de 47 packages.',
-                'Valt een PR uit de merge queue, dan krijgt de auteur meteen een bericht met de mislukte run.',
+                'Valt een PR uit de merge queue, dan krijgt de auteur een privébericht met de mislukte run.',
                 'Elke pagina-app heeft een end-to-end-test die de pagina laadt; een unittest laat de build falen als een nieuwe app er geen heeft.',
                 'Productie deployt alleen wat een merge veranderde en meldt dat automatisch aan Slack.',
                 'Zeven productieworkflows per app geschrapt; deploymeldingen zeggen nu precies wat er live ging.',
@@ -394,7 +394,7 @@ export const nl: Cv = {
                 bullets: [
                     'Verplicht op elke PR: typecheck, ESLint, Stylelint, unit- en browsertests, Storybook-build en de end-to-end-tests van de gewijzigde app; een merge queue draait ze opnieuw vóór main',
                     'Checks draaien alleen voor wat een wijziging raakt: per PR een typecheck op een mediaan van 3 van de 47 packages',
-                    'Valt een PR uit de merge queue, dan krijgt de auteur meteen een bericht met de mislukte run',
+                    'Valt een PR uit de merge queue, dan krijgt de auteur een privébericht met de mislukte run',
                     'Elke pagina-app heeft een end-to-end-test die de pagina laadt; een unittest laat de build falen als een nieuwe app er geen heeft',
                 ],
             },
@@ -871,7 +871,7 @@ export const nl: Cv = {
             period: '2015–2018',
         },
     ],
-    languages: ['Nederlands (moedertaal)', 'Engels (vloeiend)', 'Noors (goede kennis)'],
+    languages: ['Nederlands (moedertaal)', 'Engels (vloeiend)', 'Noors (praktische kennis)'],
     pdf: {
         headings: {
             profile: 'Profiel',
