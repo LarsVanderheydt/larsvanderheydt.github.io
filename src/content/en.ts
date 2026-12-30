@@ -41,7 +41,7 @@ export const en: Cv = {
     status: { employer: 'Visma group', move: 'moving to Flanders' },
     location: 'Oslo, Norway',
     pitch: 'I make large codebases safer to change: the checks, tooling and AI workflows that let product teams ship faster with fewer surprises.',
-    intro: 'Eight years building software, the last four at Tripletex, part of the Visma group. Tech lead of the bank team first, in a heavy banking and accounting domain; now I look after the setup and pipeline every team builds on.',
+    intro: 'Building software since 2018, at Tripletex since 2022, part of the Visma group. Tech lead of the bank team first, in a heavy banking and accounting domain; now I look after the setup and pipeline every team builds on.',
     home: {
         meta: {
             title: 'Lars Vanderheydt, Software Engineer',
@@ -110,7 +110,7 @@ export const en: Cv = {
             title: 'About · Lars Vanderheydt',
             description: 'Where I’ve lived and where I’ve been so far, on a globe, and my favourite board games.',
         },
-        lead: 'I grew up in Ostend, on the Belgian coast. I’ve lived in Oslo since 2022, and in 2027 I’m moving back to Flanders. This page is about what I do when I’m not working: discovering new places and playing a lot of board games.',
+        lead: 'I grew up in Ostend, on the Belgian coast. I’ve lived in Oslo since 2022, and I’m moving back to Flanders in the course of 2027. This page is about what I do when I’m not working: discovering new places and playing a lot of board games.',
         placesTitle: 'Places',
         placesIntro: 'Where I’ve lived and where I’ve been so far.',
         placesHint: 'Pick a place or a trip to see it on the map.',
@@ -846,7 +846,7 @@ export const en: Cv = {
         lineLabels: { contact: 'Contact', languages: 'Languages', coreSkills: 'Core skills' },
         status: 'Visma group (Tripletex, Oslo) · moving to Flanders',
         profile:
-            'Software engineer with eight years of experience. At Tripletex I raise the standard of the shared setup every product team builds on and keep the pipeline that checks their work secure and reliable, so teams ship with confidence. I work with AI agents every day, through my own review pipeline, and own every change that merges. Before that I was tech lead of the bank team: complex bank integrations in a heavy domain, with cleanup and innovation planned next to new features, built in React and Java. TypeScript first: React today, Angular before.',
+            'Software engineer since 2018. At Tripletex I raise the standard of the shared setup every product team builds on and keep the pipeline that checks their work secure and reliable, so teams ship with confidence. I work with AI agents every day, through my own review pipeline, and own every change that merges. Before that I was tech lead of the bank team: complex bank integrations in a heavy domain, with cleanup and innovation planned next to new features, built in React and Java. TypeScript first: React today, Angular before.',
         coreSkills: [
             'TypeScript',
             'React',

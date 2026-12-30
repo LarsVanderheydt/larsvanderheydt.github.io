@@ -41,7 +41,7 @@ export const nl: Cv = {
     status: { employer: 'Visma-groep', move: 'ik verhuis naar Vlaanderen' },
     location: 'Oslo, Noorwegen',
     pitch: 'Ik maak grote codebases veiliger om aan te passen: de checks, tooling en AI-workflows waarmee productteams sneller opleveren, met minder verrassingen.',
-    intro: 'Acht jaar software bouwen, de laatste vier bij Tripletex, onderdeel van de Visma-groep. Eerst tech lead van het bankteam, in een zwaar bank- en boekhouddomein; nu zorg ik voor de setup en de pipeline waarop elk team bouwt.',
+    intro: 'Ik bouw software sinds 2018, sinds 2022 bij Tripletex, onderdeel van de Visma-groep. Eerst tech lead van het bankteam, in een zwaar bank- en boekhouddomein; nu zorg ik voor de setup en de pipeline waarop elk team bouwt.',
     home: {
         meta: {
             title: 'Lars Vanderheydt, Software Engineer',
@@ -117,7 +117,7 @@ export const nl: Cv = {
             description:
                 'Waar ik gewoond heb en waar ik al geweest ben, op een wereldbol, en mijn favoriete bordspellen.',
         },
-        lead: 'Ik ben opgegroeid in Oostende, aan zee. Sinds 2022 woon ik in Oslo, en in 2027 verhuis ik terug naar Vlaanderen. Deze pagina gaat over wat ik doe als ik niet werk: nieuwe plekken ontdekken en veel bordspellen spelen.',
+        lead: 'Ik ben opgegroeid in Oostende, aan zee. Sinds 2022 woon ik in Oslo, en in de loop van 2027 verhuis ik terug naar Vlaanderen. Deze pagina gaat over wat ik doe als ik niet werk: nieuwe plekken ontdekken en veel bordspellen spelen.',
         placesTitle: 'Plaatsen',
         placesIntro: 'Waar ik gewoond heb en waar ik al geweest ben.',
         placesHint: 'Kies een plaats of een reis om ze op de kaart te zien.',
@@ -883,7 +883,7 @@ export const nl: Cv = {
         lineLabels: { contact: 'Contact', languages: 'Talen', coreSkills: 'Kernvaardigheden' },
         status: 'Visma-groep (Tripletex, Oslo) · verhuist naar Vlaanderen',
         profile:
-            'Software engineer met acht jaar ervaring. Bij Tripletex leg ik de lat hoger voor de gedeelde setup waarop elk productteam bouwt, en hou ik de pipeline die hun werk controleert veilig en betrouwbaar, zodat teams met vertrouwen opleveren. Ik werk elke dag met AI-agents, via mijn eigen reviewpipeline, en sta in voor elke wijziging die gemerged wordt. Daarvoor was ik tech lead van het bankteam: complexe bankintegraties in een zwaar domein, met opruimwerk en innovatie gepland naast nieuwe features, gebouwd in React en Java. TypeScript eerst: vandaag React, vroeger Angular.',
+            'Software engineer sinds 2018. Bij Tripletex leg ik de lat hoger voor de gedeelde setup waarop elk productteam bouwt, en hou ik de pipeline die hun werk controleert veilig en betrouwbaar, zodat teams met vertrouwen opleveren. Ik werk elke dag met AI-agents, via mijn eigen reviewpipeline, en sta in voor elke wijziging die gemerged wordt. Daarvoor was ik tech lead van het bankteam: complexe bankintegraties in een zwaar domein, met opruimwerk en innovatie gepland naast nieuwe features, gebouwd in React en Java. TypeScript eerst: vandaag React, vroeger Angular.',
         coreSkills: [
             'TypeScript',
             'React',
