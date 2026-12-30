@@ -106,7 +106,7 @@ export const renderCvHtml = (cv: Cv, lang: Lang, fonts: PdfFonts): string => {
         w.pdf
             ? [
                   `<div class="work">
-                    <p><strong>${escapeHtml(w.pdf.title)}</strong> <span class="muted">· ${escapeHtml(w.period)}</span></p>
+                    <p><strong>${escapeHtml(w.pdf.title)}</strong> <span class="muted">· ${escapeHtml(w.pdf.period ?? w.period)}</span></p>
                     ${bullets(w.pdf.bullets)}
                 </div>`,
               ]

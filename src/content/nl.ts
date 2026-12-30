@@ -302,7 +302,7 @@ export const nl: Cv = {
                 stats: [
                     { value: '90+', label: 'developers die elk kwartaal code mergen' },
                     { value: '2.000+', label: 'gemergede pull requests per maand in de twee hoofdcodebases' },
-                    { value: '29', label: 'micro-frontends in één frontend-monorepo' },
+                    { value: '30', label: 'micro-frontends in één frontend-monorepo' },
                     { value: '~10', label: 'frontend-productiedeploys per dag' },
                 ],
             },
@@ -376,7 +376,7 @@ export const nl: Cv = {
     work: [
         {
             title: 'Checks die een slechte merge tegenhouden',
-            period: '2026',
+            period: '2026–nu',
             summary:
                 'Eén gedeelde PR- en productiepipeline voor elke app in de monorepo, met checks die een merge tegenhouden in plaats van enkel te waarschuwen.',
             details: [
@@ -438,7 +438,7 @@ export const nl: Cv = {
                 title: 'Eén frontend-monorepo',
                 bullets: [
                     'Zelf voorgesteld en goedgekeurd gekregen; elke micro-frontend verhuisde in twee kwartalen, binnen een deadline die werd vervroegd',
-                    'Nu 29 micro-frontends en 15 gedeelde packages op één gedeelde setup en pipeline',
+                    'Nu 30 micro-frontends en 12 gedeelde packages op één gedeelde setup en pipeline',
                 ],
             },
         },
@@ -456,7 +456,7 @@ export const nl: Cv = {
         },
         {
             title: 'Lesgeven en aanwerven',
-            period: '2024–nu',
+            period: '2024–2025',
             summary:
                 'Een tweedaagse frontendcursus mee opgezet en gegeven voor developers van verschillende kantoren, en sollicitatiegesprekken gevoerd voor het platformteam.',
             details: [
@@ -466,6 +466,7 @@ export const nl: Cv = {
             tags: ['Enablement', 'Mentoring'],
             pdf: {
                 title: 'Lesgeven',
+                period: '2024',
                 bullets: [
                     'Een tweedaagse frontendcursus mee opgezet en gegeven voor developers van verschillende kantoren',
                 ],
@@ -740,7 +741,7 @@ export const nl: Cv = {
             title: 'Platform Engineer',
             period: '2026–nu',
             summary:
-                'Het platformteam is eigenaar van de gedeelde setup en de PR- en productiepipeline waarop elk productteam bouwt, over 29 micro-frontends. Ik trek de lat hoger, hou de pipeline veilig en betrouwbaar, en bouw de tooling waarmee teams van legacycode af raken en met vertrouwen opleveren.',
+                'Het platformteam is eigenaar van de gedeelde setup en de PR- en productiepipeline waarop elk productteam bouwt, over 30 micro-frontends. Ik trek de lat hoger, hou de pipeline veilig en betrouwbaar, en bouw de tooling waarmee teams van legacycode af raken en met vertrouwen opleveren.',
             pdfSummaryEnd:
                 'Ik bouw elke dag met AI-agents, en ik review elke wijziging en sta in voor wat gemerged wordt.',
             details: [
@@ -820,11 +821,11 @@ export const nl: Cv = {
             items: [
                 {
                     name: 'GitHub Actions',
-                    detail: 'De gedeelde PR- en productiepipeline gebouwd voor 29 micro-frontends. Die rolt alleen uit wat veranderde.',
+                    detail: 'De gedeelde PR- en productiepipeline gebouwd voor 30 micro-frontends. Die rolt alleen uit wat veranderde.',
                 },
                 {
                     name: 'pnpm & Turborepo',
-                    detail: 'Mee de monorepo opgezet, nu 29 micro-frontends en 15 gedeelde packages.',
+                    detail: 'Mee de monorepo opgezet, nu 30 micro-frontends en 12 gedeelde packages.',
                 },
                 { name: 'Playwright', detail: 'Debuggen vanuit de trace, native locators, wachten op toestand.' },
                 { name: 'Storybook', detail: 'Componentdocumentatie en interactietests, gebouwd bij elke PR.' },
@@ -898,7 +899,7 @@ export const nl: Cv = {
         employer: {
             company: 'Tripletex',
             group: 'onderdeel van de Visma-groep',
-            note: 'Online boekhouding voor meer dan 160.000 bedrijven: een Java-kernapp, met 29 React-micro-frontends in een aparte frontend-monorepo.',
+            note: 'Online boekhouding voor meer dan 160.000 bedrijven: een Java-kernapp, met 30 React-micro-frontends in een aparte frontend-monorepo.',
         },
         siteUrl,
         projects: {

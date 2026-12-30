@@ -21,7 +21,8 @@ export type Work = {
     details: string[];
     tags: string[];
     // Absent keeps the entry off the PDF, which has room for fewer entries than the site.
-    pdf?: { title: string; bullets: string[] };
+    // Its own period when the PDF tells only part of the entry.
+    pdf?: { title: string; period?: string; bullets: string[] };
 };
 
 export type Strength = {

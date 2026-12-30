@@ -293,7 +293,7 @@ export const en: Cv = {
                 stats: [
                     { value: '90+', label: 'developers merging code every quarter' },
                     { value: '2,000+', label: 'pull requests merged a month in the two main codebases' },
-                    { value: '29', label: 'micro-frontends in one frontend monorepo' },
+                    { value: '30', label: 'micro-frontends in one frontend monorepo' },
                     { value: '~10', label: 'frontend production deploys a day' },
                 ],
             },
@@ -367,7 +367,7 @@ export const en: Cv = {
     work: [
         {
             title: 'Checks that block a bad merge',
-            period: '2026',
+            period: '2026–now',
             summary:
                 'One shared PR and production pipeline for every app in the monorepo, with checks that block a merge instead of only warning.',
             details: [
@@ -429,7 +429,7 @@ export const en: Cv = {
                 title: 'One frontend monorepo',
                 bullets: [
                     'Proposed it and got it approved; every micro-frontend moved in two quarters, on a deadline that was pulled forward',
-                    'Now 29 micro-frontends and 15 shared packages on one shared setup and pipeline',
+                    'Now 30 micro-frontends and 12 shared packages on one shared setup and pipeline',
                 ],
             },
         },
@@ -447,7 +447,7 @@ export const en: Cv = {
         },
         {
             title: 'Teaching and hiring',
-            period: '2024–now',
+            period: '2024–2025',
             summary:
                 'Co-created and ran a two-day frontend course for developers across offices, and interviewed for the platform team.',
             details: [
@@ -457,6 +457,7 @@ export const en: Cv = {
             tags: ['Enablement', 'Mentoring'],
             pdf: {
                 title: 'Teaching',
+                period: '2024',
                 bullets: ['Co-created and ran a two-day frontend course for developers across offices'],
             },
         },
@@ -719,7 +720,7 @@ export const en: Cv = {
             title: 'Platform Engineer',
             period: '2026–now',
             summary:
-                'The platform team owns the shared setup and the PR and production pipeline that every product team builds on, across 29 micro-frontends. I raise its standard, keep the pipeline secure and reliable, and build the tooling that helps teams move off legacy code and ship with confidence.',
+                'The platform team owns the shared setup and the PR and production pipeline that every product team builds on, across 30 micro-frontends. I raise its standard, keep the pipeline secure and reliable, and build the tooling that helps teams move off legacy code and ship with confidence.',
             pdfSummaryEnd: 'I build with AI agents every day, and I review every change and own what merges.',
             details: [
                 'Raise the engineering standard across teams: one shared setup for TypeScript, linting, testing and builds',
@@ -795,11 +796,11 @@ export const en: Cv = {
             items: [
                 {
                     name: 'GitHub Actions',
-                    detail: 'Built the shared PR and production pipeline for 29 micro-frontends. It only deploys what changed.',
+                    detail: 'Built the shared PR and production pipeline for 30 micro-frontends. It only deploys what changed.',
                 },
                 {
                     name: 'pnpm & Turborepo',
-                    detail: 'Helped set up the monorepo, now 29 micro-frontends and 15 shared packages.',
+                    detail: 'Helped set up the monorepo, now 30 micro-frontends and 12 shared packages.',
                 },
                 { name: 'Playwright', detail: 'Debugging from traces, native locators, waiting on state.' },
                 { name: 'Storybook', detail: 'Component docs and interaction tests, built on every PR.' },
@@ -861,7 +862,7 @@ export const en: Cv = {
         employer: {
             company: 'Tripletex',
             group: 'part of the Visma group',
-            note: 'Cloud accounting for 160,000+ businesses: a Java core app, with 29 React micro-frontends in a separate frontend monorepo.',
+            note: 'Cloud accounting for 160,000+ businesses: a Java core app, with 30 React micro-frontends in a separate frontend monorepo.',
         },
         siteUrl,
         projects: {
