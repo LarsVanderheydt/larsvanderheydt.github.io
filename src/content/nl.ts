@@ -507,7 +507,7 @@ export const nl: Cv = {
                     },
                 ],
                 fact: {
-                    value: '22',
+                    value: '23',
                     label: 'componenten en één provider, elk met stories, tests en een pagina met regels',
                 },
                 tags: [

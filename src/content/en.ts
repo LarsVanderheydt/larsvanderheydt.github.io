@@ -495,7 +495,7 @@ export const en: Cv = {
                         body: 'Each docs page lists the contrast of the component’s text on its fill in every theme, computed from the theme tokens.',
                     },
                 ],
-                fact: { value: '22', label: 'components and one provider, each with stories, tests and a rules page' },
+                fact: { value: '23', label: 'components and one provider, each with stories, tests and a rules page' },
                 tags: [
                     'React',
                     'TypeScript',
